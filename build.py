@@ -27,11 +27,6 @@ MAX_PER_CATEGORY = 12
 
 # category -> list of (source name, feed URL, publisher homepage)
 FEEDS = {
-    "Malta": [
-        ("Times of Malta", "https://rss.timesofmalta.com/", "https://timesofmalta.com"),
-        ("MaltaToday", "https://www.maltatoday.com.mt/rss", "https://www.maltatoday.com.mt"),
-        ("The Malta Independent", "https://www.independent.com.mt/rss", "https://www.independent.com.mt"),
-    ],
     "World": [
         ("NPR", "https://feeds.npr.org/1004/rss.xml", "https://www.npr.org/sections/world/"),
         ("BBC News", "https://feeds.bbci.co.uk/news/world/rss.xml", "https://www.bbc.com/news/world"),
@@ -87,7 +82,7 @@ FEEDS = {
 CATEGORIES = list(FEEDS.keys())
 
 CATEGORY_COLOURS = {
-    "Malta": "#b80000", "World": "#0b3d91", "Politics": "#5b2d8e",
+    "World": "#0b3d91", "Politics": "#5b2d8e",
     "Business": "#0f6b4f", "Technology": "#0057b8", "Sport": "#e07b00",
     "Entertainment": "#c2185b", "Health": "#00838f", "Science": "#33691e",
     "Lifestyle": "#8e24aa", "Weather": "#0277bd",
@@ -315,8 +310,7 @@ def render(stories_by_cat, weather, now):
     all_stories = [s for cat in CATEGORIES for s in stories_by_cat[cat]]
     dated = [s for s in all_stories if s["published"]]
     latest = sorted(dated, key=lambda s: s["published"], reverse=True)[:10] or all_stories[:10]
-    malta_live = [s for s in stories_by_cat["Malta"] if s["published"]]
-    top = (malta_live or latest or all_stories)[0]
+    top = (latest or all_stories)[0]
     ticker_items = latest[:8]
 
     updated = now.strftime("%A %d %B %Y · %H:%M UTC")
@@ -364,70 +358,79 @@ def render(stories_by_cat, weather, now):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plutopress — World news as it happens</title>
-<meta name="description" content="Plutopress: Malta and world news headlines from trusted publishers, updated hourly. Every story links to its original source.">
+<meta name="description" content="Plutopress: world news headlines from trusted publishers, updated hourly. Every story links to its original source.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23b80000'/%3E%3Cellipse cx='50' cy='50' rx='20' ry='46' fill='none' stroke='white' stroke-width='6'/%3E%3Cpath d='M4 50h92M12 28h76M12 72h76' stroke='white' stroke-width='6' fill='none'/%3E%3C/svg%3E">
 <style>
-*{{box-sizing:border-box}} body{{margin:0;background:#ffffff;color:#141414;
+*{{box-sizing:border-box}} body{{margin:0;background:#ffffff;color:#101828;
 font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}}
 a{{color:inherit}} .wrap{{max-width:1180px;margin:0 auto;padding:0 18px}}
 .topbar{{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
-padding:10px 0;font-size:13px;color:#555;border-bottom:1px solid #eee}}
-.masthead{{text-align:center;padding:26px 0 14px}}
+padding:10px 0;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#667085;border-bottom:1px solid #eaecf0}}
+.masthead{{text-align:center;padding:34px 0 20px}}
 .logo{{display:flex;align-items:center;justify-content:center;gap:14px}}
-.globe{{width:54px;height:54px;flex:0 0 auto}}
+.globe{{width:58px;height:58px;flex:0 0 auto;filter:drop-shadow(0 6px 14px rgba(184,0,0,.28))}}
 .wordmark{{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,8vw,68px);
-font-weight:900;letter-spacing:.02em;line-height:1}}
+font-weight:900;letter-spacing:-.015em;line-height:1}}
 .wordmark .press{{color:#b80000}}
-.tagline{{margin:8px 0 0;color:#444;font-size:clamp(14px,2.5vw,18px)}}
-.ticker{{background:#b80000;color:#fff;overflow:hidden;white-space:nowrap}}
-.ticker-inner{{display:inline-block;padding:9px 0;animation:scroll 90s linear infinite}}
+.tagline{{margin:12px auto 0;color:#475467;font-size:clamp(14px,2.5vw,17px);letter-spacing:.01em}}
+.tagline::before,.tagline::after{{content:"";display:inline-block;width:44px;height:1px;background:#d0d5dd;vertical-align:middle;margin:0 14px}}
+.ticker{{background:linear-gradient(90deg,#7a0000,#b80000 45%,#7a0000);color:#fff;overflow:hidden;white-space:nowrap;box-shadow:0 8px 24px rgba(184,0,0,.22)}}
+.ticker-inner{{display:inline-block;padding:11px 0;animation:scroll 90s linear infinite;font-size:14.5px}}
 .ticker a{{color:#fff;text-decoration:none;font-weight:600;margin:0 14px}}
 .ticker .dot{{opacity:.7}} @keyframes scroll{{from{{transform:translateX(0)}}to{{transform:translateX(-50%)}}}}
-nav{{position:sticky;top:0;background:#fff;z-index:10;border-bottom:2px solid #141414;
-box-shadow:0 2px 10px rgba(0,0,0,.05)}}
+nav{{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);z-index:10;border-bottom:1px solid #eaecf0;
+box-shadow:0 10px 30px rgba(16,24,40,.06)}}
 .nav-row{{display:flex;gap:4px;overflow-x:auto;padding:8px 0;scrollbar-width:none}}
 .nav-row::-webkit-scrollbar{{display:none}}
 .nav-btn{{border:0;background:none;font:inherit;font-weight:700;font-size:15px;
 padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}}
-.nav-btn:hover{{background:#f3f3f3}} .nav-btn.active{{background:#141414;color:#fff}}
+.nav-btn:hover{{background:#f2f4f7}} .nav-btn.active{{background:#b80000;color:#fff;box-shadow:0 6px 16px rgba(184,0,0,.28)}}
 .search-row{{display:flex;gap:10px;align-items:center;padding:16px 0 4px}}
-.search-row input{{flex:1;font:inherit;padding:12px 16px;border:1px solid #ccc;border-radius:999px}}
+.search-row input{{flex:1;font:inherit;padding:13px 18px;border:1px solid #d0d5dd;border-radius:999px;background:#fcfcfd;box-shadow:inset 0 1px 2px rgba(16,24,40,.04);outline:none}}
+.search-row input:focus{{border-color:#b80000;box-shadow:0 0 0 4px rgba(184,0,0,.12);background:#fff}}
 .updated{{color:#666;font-size:13px;white-space:nowrap}}
 .hero{{display:grid;grid-template-columns:2fr 1fr;gap:26px;padding:22px 0 6px}}
-.top-story{{background:#fff7f7;border:1px solid #f0dede;border-radius:20px;padding:26px}}
-.top-story .kicker{{color:#b80000;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin:0}}
+.top-story{{background:linear-gradient(145deg,#16090b,#3d0505 58%,#7a0000);color:#fff;border-radius:26px;padding:34px;box-shadow:0 24px 50px rgba(61,5,5,.28);position:relative;overflow:hidden}}
+.top-story::after{{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border:1px solid rgba(255,255,255,.18);border-radius:50%;box-shadow:0 0 0 34px rgba(255,255,255,.035),0 0 0 72px rgba(255,255,255,.025)}}
+.top-story .kicker{{color:#ffb3b3;position:relative;z-index:1;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin:0}}
 .top-story h1{{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,4.5vw,44px);
-line-height:1.12;margin:10px 0}} .top-story h1 a{{text-decoration:none}}
+line-height:1.08;margin:12px 0;position:relative;z-index:1}} .top-story h1 a{{text-decoration:none}}
 .top-story h1 a:hover{{text-decoration:underline}}
-.top-story p{{font-size:17px;line-height:1.55;color:#333}}
-.latest{{border:1px solid #e7e7e7;border-radius:20px;padding:20px}}
+.top-story p{{font-size:17px;line-height:1.6;color:#f2dede;position:relative;z-index:1}}
+.top-story .meta{{color:#e5caca}}
+.top-story .read{{color:#fff;background:#b80000;padding:10px 16px;border-radius:999px;display:inline-block}}
+.top-story .read:hover{{background:#d60000;text-decoration:none}}
+.latest{{border:1px solid #eaecf0;border-radius:26px;padding:24px;background:#fcfcfd;box-shadow:0 14px 36px rgba(16,24,40,.06)}}
 .latest h2{{margin:0 0 12px;font-size:18px;text-transform:uppercase;letter-spacing:.06em}}
 .latest ol{{margin:0;padding-left:20px}} .latest li{{margin:0 0 12px;line-height:1.35}}
 .latest a{{font-weight:650;text-decoration:none}} .latest a:hover{{text-decoration:underline}}
 .latest span{{display:block;color:#777;font-size:12.5px;margin-top:2px}}
-.section{{padding:26px 0 4px}} .section-title{{font-family:Georgia,serif;font-size:30px;
-border-left:6px solid #b80000;padding-left:12px;margin:0 0 18px}}
+.section{{padding:34px 0 4px}} .section-title{{font-family:Georgia,serif;font-size:32px;letter-spacing:-.01em;
+border-left:6px solid #b80000;padding-left:14px;margin:0 0 20px;display:flex;align-items:center;gap:18px}}
+.section-title::after{{content:"";height:1px;background:#eaecf0;flex:1}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:18px}}
-.card{{background:#fff;border:1px solid #e7e7e7;border-radius:18px;overflow:hidden;
-display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(0,0,0,.04)}}
-.tile{{height:74px;display:flex;align-items:flex-end;padding:12px 16px;color:#fff;
+.card{{background:#fff;border:1px solid #eaecf0;border-radius:22px;overflow:hidden;
+display:flex;flex-direction:column;box-shadow:0 8px 28px rgba(16,24,40,.06);transition:transform .22s ease,box-shadow .22s ease}}
+.card:hover{{transform:translateY(-5px);box-shadow:0 20px 42px rgba(16,24,40,.13)}}
+.tile{{height:82px;background-image:linear-gradient(135deg,rgba(255,255,255,.22),transparent 55%),radial-gradient(circle at 88% 12%,rgba(255,255,255,.35),transparent 34%);display:flex;align-items:flex-end;padding:12px 16px;color:#fff;
 font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:13px}}
-.card-body{{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}}
+.card-body{{padding:19px;display:flex;flex-direction:column;gap:8px;flex:1}}
 .kicker{{margin:0;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}}
 .card h3{{font-family:Georgia,"Times New Roman",serif;font-size:21px;line-height:1.25;margin:0}}
 .card h3 a{{text-decoration:none}} .card h3 a:hover{{text-decoration:underline}}
-.summary{{margin:0;color:#444;line-height:1.5;font-size:15px}}
+.summary{{margin:0;color:#475467;line-height:1.5;font-size:15px}}
 .meta{{margin:auto 0 0;color:#777;font-size:13px}}
 .read{{font-weight:750;color:#b80000;text-decoration:none;font-size:14.5px}}
 .read:hover{{text-decoration:underline}}
-.weather-band{{background:#eaf4fb;border-radius:20px;padding:24px;margin:30px 0}}
+.weather-band{{background:linear-gradient(145deg,#eaf4fb,#f7fbff);border:1px solid #d6e9f7;border-radius:26px;padding:26px;margin:8px 0 30px;box-shadow:0 14px 36px rgba(2,119,189,.09)}}
 .weather-now{{font-size:18px}} .days{{display:grid;
 grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px}}
-.day{{background:#fff;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:5px}}
+.day{{background:#fff;border:1px solid #e3eef7;border-radius:16px;padding:15px;box-shadow:0 6px 18px rgba(16,24,40,.05);display:flex;flex-direction:column;gap:5px}}
 .day b{{font-size:19px}} .day small{{color:#0277bd}}
 .no-results{{display:none;text-align:center;color:#666;padding:40px 0;font-size:17px}}
-footer{{border-top:2px solid #141414;margin-top:44px;padding:28px 0 44px;color:#555;line-height:1.6}}
-footer .wordmark{{font-size:30px;color:#141414}}
+footer{{background:#101828;margin-top:56px;padding:42px 0 50px;color:#d0d5dd;line-height:1.65}}
+footer .wrap{{max-width:1180px}}
+footer .wordmark{{font-size:32px;color:#fff}}
 .hidden{{display:none!important}}
 @media(max-width:820px){{.hero{{grid-template-columns:1fr}}.updated{{display:none}}}}
 </style>
@@ -473,7 +476,7 @@ footer .wordmark{{font-size:30px;color:#141414}}
 </main>
 <footer><div class="wrap">
   <div class="wordmark">PLUTO<span class="press">PRESS</span></div>
-  <p>Plutopress gathers headlines from trusted publishers around Malta and the world and
+  <p>Plutopress gathers headlines from trusted publishers around the world and
   links you to the original article. Headlines and summaries belong to their publishers;
   Plutopress does not copy full articles.</p>
   <p>© {now.year} Plutopress · plutopress.news · Updated hourly · Last updated {esc(updated)}</p>
