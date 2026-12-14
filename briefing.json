@@ -1,7 +1,199 @@
 {
-  "edition": "Plutopress Verified Briefing — Morning edition, Monday 14 December 2026",
-  "generated_at": "2026-12-14T08:50:49+01:00",
+  "edition": "Plutopress Verified Briefing — Midday edition, Monday 14 December 2026",
+  "generated_at": "2026-12-14T13:34:53+01:00",
   "stories": [
+    {
+      "headline": "Israel launches long-awaited state inquiry into October 7 failures",
+      "brief": "Israel's new cabinet voted unanimously on Monday to set up a state commission of inquiry into the failures around Hamas's 7 October 2023 attack, in which about 1,200 people were killed and 251 taken hostage. Prime Minister Gadi Eisenkot, who took office last week, made the inquiry a campaign promise after Benjamin Netanyahu's government resisted one for three years. The five-member commission is to examine Gaza policy from 2014 to January 2026, including intelligence and readiness before the attack. Netanyahu's Likud party has attacked the commission as political and biased.",
+      "confirmed": "The unanimous cabinet vote, the five-member format and the 2014 to January 2026 scope, reported by Reuters and CNN.",
+      "unconfirmed": "Who will chair and sit on the commission, and how long it will take, are not yet settled; legal experts expect it could run for years.",
+      "category": "Politics",
+      "status": "Confirmed by multiple sources",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/middle-east/israels-new-government-launches-long-awaited-october-7-inquest-2026-12-14/"
+        },
+        {
+          "name": "CNN",
+          "url": "https://www.cnn.com/2026/12/14/middleeast/eisenkot-establishes-commission-october-7-intl?cid=external-feeds_iluminar_meta"
+        },
+        {
+          "name": "Globes",
+          "url": "https://en.globes.co.il/en/article-state-commission-of-inquiry-to-investigate-october-7-massacre-1001567336"
+        }
+      ]
+    },
+    {
+      "headline": "Britain says Russia's FSB was behind June cyberattack on energy sector",
+      "brief": "Britain says it is almost certain Russia's FSB security service carried out a cyberattack on the UK energy sector in June, the first such Russian state-inspired attack on British energy infrastructure. Prime Minister Andy Burnham announced sanctions on the FSB's Centre 16 unit as he travelled to the G20 summit in Miami, while saying Britain does not seek escalation with Moscow. Officials say the impact was limited and energy supply was never threatened. Moscow has denied any intention to attack the UK and called the allegations groundless.",
+      "confirmed": "Burnham's attribution, the limited impact and the new sanctions on Centre 16, reported by Reuters and the Associated Press.",
+      "unconfirmed": "Britain has not published technical details of the attack, and Russia disputes the attribution, so the underlying evidence remains undisclosed.",
+      "category": "Politics",
+      "status": "Confirmed by multiple sources",
+      "sources": [
+        {
+          "name": "Reuters via Sowetan",
+          "url": "https://www.sowetan.co.za:443/news/world/2026-12-14-uk-almost-certain-russia-behind-energy-cyberattack-says-burnham/"
+        },
+        {
+          "name": "Associated Press via CSI",
+          "url": "https://www.csi.com/pf/story/0001/20261214/a8646cad0806bb776a974cf14f9840ba"
+        },
+        {
+          "name": "The Times",
+          "url": "https://www.thetimes.com/uk/defence/article/russia-hack-britain-energy-network-putin-hh2jm688q"
+        }
+      ]
+    },
+    {
+      "headline": "Rescuers race to reach dozens trapped after India coal mine blast",
+      "brief": "Rescue teams are trying to reach dozens of workers trapped underground after an explosion on Sunday evening at the Chinakuri No. 3 colliery near Asansol in West Bengal. India's coal minister put the number awaiting evacuation at about 40, while the mine operator told the Press Trust of India that 48 remained trapped and two of five workers brought out had died. The Indian Air Force, national disaster teams and Coal India specialists have been mobilised, with dangerous gas levels hampering the advance. A build-up of methane is suspected, but the cause has not been officially confirmed.",
+      "confirmed": "The Sunday-evening blast at Chinakuri No. 3, the rescue mobilisation and two deaths among five workers brought out, reported by Reuters and Al Jazeera via PTI.",
+      "unconfirmed": "The exact number still trapped is unsettled, with official figures ranging from about 40 to 48, and the cause of the explosion is not yet confirmed.",
+      "category": "World",
+      "status": "Still developing",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/india/india-mobilises-air-force-rescue-teams-after-mine-blast-traps-40-workers-2026-12-14/"
+        },
+        {
+          "name": "Al Jazeera via CDS News",
+          "url": "https://cdsnews.com/article/forty-indian-coal-miners-feared-trapped-after-mine-explosion-585676/"
+        }
+      ]
+    },
+    {
+      "headline": "Thousands evacuated by boat from gang-held Haitian city of Carrefour",
+      "brief": "Haiti evacuated thousands of people by boat on Saturday from Carrefour, a city of about 500,000 on the edge of Port-au-Prince, as Haitian and Salvadoran forces pressed an offensive against gangs that have controlled it for years. Families crowded the small Kwawolli port for repeated boat trips to the capital's main port, with onward transport planned to Léogâne, where schools are being used as shelters. The United Nations migration agency counted more than 2,800 people displaced from the area between 1 and 9 December, before Saturday's evacuation. Officials gave no estimate of how many people were taken out on Saturday.",
+      "confirmed": "The boat evacuation, its route to Port-au-Prince and planned onward move to Léogâne, reported by CNN and witnessed by Reuters.",
+      "unconfirmed": "There is no official count of Saturday's evacuees, and casualty figures from the offensive have not been independently confirmed.",
+      "category": "World",
+      "status": "Still developing",
+      "sources": [
+        {
+          "name": "CNN",
+          "url": "https://www.cnn.com/2026/12/12/americas/haiti-thousands-evacuated-battles-gangs-intl-latam?cid=external-feeds_iluminar_meta"
+        },
+        {
+          "name": "Reuters via WNCY",
+          "url": "https://wncy.com/2026/12/12/haitians-fleeing-gang-violence-ferried-to-safety-as-fighting-displaces-thousands/"
+        }
+      ]
+    },
+    {
+      "headline": "Meta's Facebook, Instagram and WhatsApp recover after global outage",
+      "brief": "Meta's Facebook, Instagram, WhatsApp and AI agent Muse were recovering on Monday after an outage that hit tens of thousands of users around the world. Downdetector recorded more than 34,000 Instagram problem reports in the United States late on Sunday, falling to just over 400 by early Monday, with thousands more reports in Britain, Spain, India and Australia. Business tools including Facebook Ads Manager and parts of the WhatsApp Business Platform were also disrupted before Meta marked the issues resolved. Meta has not explained what caused the outage.",
+      "confirmed": "The scale of user reports, the business tools affected and Meta's status page marking issues resolved, reported by Reuters.",
+      "unconfirmed": "The cause of the outage remains unknown, and Meta had not commented publicly on what triggered it.",
+      "category": "Technology",
+      "status": "Confirmed by multiple sources",
+      "sources": [
+        {
+          "name": "Reuters via Euronext",
+          "url": "https://live.euronext.com/en/financial-news/metas-instagram-facebook-whatsapp-recover-after-outage-hits-thousands-users"
+        },
+        {
+          "name": "The Business Standard",
+          "url": "https://www.tbsnews.net/world/meta-faces-fifth-service-disruption-year-facebook-instagram-whatsapp-go-down-1632641"
+        }
+      ]
+    },
+    {
+      "headline": "Microsoft Azure outage forces IndiGo to cancel about 12% of flights",
+      "brief": "A Microsoft Azure cloud outage disrupted systems at IndiGo, India's largest airline, forcing it to cancel roughly 12% of its Monday flights. Microsoft said part of its Azure Storage infrastructure failed across several regions from Sunday evening for about 11 hours, tracing the fault to host-agent software that kept crashing, with signs of memory corruption. India's civil aviation ministry said systems were back online and services were stabilising, with affected passengers offered refunds or free changes. Cancellation counts reported through the day ranged from about 270 to just under 300 flights.",
+      "confirmed": "The Azure Storage failure, its roughly 11-hour duration and IndiGo cancellations of about 12% of Monday's schedule, reported by Reuters and India's civil aviation ministry.",
+      "unconfirmed": "The final cancellation and passenger totals were still moving in Monday updates, and Microsoft's full review of the trigger is still to come.",
+      "category": "Technology",
+      "status": "Still developing",
+      "sources": [
+        {
+          "name": "YourStory",
+          "url": "https://yourstory.com/2026/12/microsoft-azure-outage-disrupts-270-indigo-flights"
+        },
+        {
+          "name": "Hindu BusinessLine",
+          "url": "https://www.thehindubusinessline.com/economy/logistics/microsoft-service-outage-2-indigo-flights-cancelled-5-delayed-at-raipur-airport/article71812943.ece"
+        }
+      ]
+    },
+    {
+      "headline": "Explosive drones kill six Colombian soldiers in two attacks",
+      "brief": "Two attacks with explosive-carrying drones killed six Colombian soldiers and wounded nine others on Sunday, the army said. The deadlier strike hit troops on a raid in Ábrego, near the Venezuelan border, killing six soldiers and wounding four, while a second strike wounded five soldiers at the Santa Rosa military unit. Nobody has claimed responsibility, and the army has not officially named the group behind either attack. The Ábrego area is disputed between the ELN guerrillas and dissidents of the former FARC.",
+      "confirmed": "The toll of six dead and nine wounded across the two Sunday attacks, reported by the Associated Press and AFP from the army's account.",
+      "unconfirmed": "Who carried out the attacks is unconfirmed; some reporting points to the ELN, but authorities have not officially attributed them.",
+      "category": "World",
+      "status": "Still developing",
+      "sources": [
+        {
+          "name": "Associated Press via Apprise",
+          "url": "https://apprise.news/article/separate-drone-attacks-in-colombia-kill-6-soldiers-and-wound-9-others-2e9fff4a86b1"
+        },
+        {
+          "name": "ThisDay",
+          "url": "https://thisday.com.ng/six-soldiers-killed-in-drone-attack-near-colombia-venezuela-border/"
+        }
+      ]
+    },
+    {
+      "headline": "Ecuador declares 90-day emergency as El Niño flooding kills 63",
+      "brief": "Ecuador has declared a 90-day national emergency over heavy rain and flooding linked to El Niño, allowing President Daniel Noboa to mobilise about $980 million through loans and speed up emergency buying. Officials say 63 deaths associated with El Niño have been recorded since August, including three people who died in the south-western coastal region this weekend. Floods have destroyed 281 homes, 89 kilometres of roads and 17 bridges, according to official figures. The end of the school year has been brought forward to 8 January, and the UN weather agency calls this year's El Niño the strongest since modern records began in 1950.",
+      "confirmed": "The 90-day declaration, the roughly $980 million mobilisation and the official toll of 63 deaths since August, reported by AFP and Euronews.",
+      "unconfirmed": "Damage and casualty figures may still rise as flooding continues, and no date has been set for the next school term.",
+      "category": "World",
+      "status": "Confirmed by multiple sources",
+      "sources": [
+        {
+          "name": "AFP via The Business Standard",
+          "url": "https://www.tbsnews.net/environment/climate-change/ecuador-declares-90-day-national-emergency-over-el-nino-1632721"
+        },
+        {
+          "name": "Euronews via HeadlinesXtra",
+          "url": "https://headlinesxtra.com/2026/12/14/ecuador-90-day-national-emergency-el-nino-flooding-december-2026/"
+        }
+      ]
+    },
+    {
+      "headline": "Former Canadian prime minister Paul Martin dies aged 88",
+      "brief": "Paul Martin, Canada's 21st prime minister, has died aged 88, his family and the Canadian government announced on Sunday evening. As finance minister in the 1990s he eliminated the federal deficit, and he helped create the Group of 20 before leading the country from December 2003 to February 2006. Prime Minister Mark Carney, speaking at the G20 summit in Florida, paid tribute to him as a great Canadian. Martin is survived by his wife Sheila and their three sons, and the family will hold a private ceremony.",
+      "confirmed": "Martin's death at 88, his 2003 to 2006 premiership and his deficit and G20 record, reported by the Associated Press, Reuters and CNN.",
+      "unconfirmed": "The cause of death was not disclosed in the family's announcement, and public funeral arrangements are still to be shared.",
+      "category": "Politics",
+      "status": "Confirmed by multiple sources",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/americas/former-canadian-prime-minister-paul-martin-dies-2026-12-13/"
+        },
+        {
+          "name": "Associated Press via WCIA",
+          "url": "https://www.wcia.com/news/national/ap-former-canadian-prime-minister-paul-martin-dies-at-88-his-sons-say/"
+        },
+        {
+          "name": "CNN",
+          "url": "https://www.cnn.com/2026/12/13/americas/paul-martin-canada-obit-intl-hnk?cid=external-feeds_iluminar_meta"
+        }
+      ]
+    },
+    {
+      "headline": "Wembanyama's 46 points power Spurs' 24-point comeback over Clippers",
+      "brief": "Victor Wembanyama scored 46 points with 15 rebounds and eight assists as the San Antonio Spurs beat the Los Angeles Clippers 111-106 in overtime on Sunday night. San Antonio trailed by 24 points in the second quarter and by 18 at half-time before completing their largest comeback of the season, despite missing injured guards Dylan Harper and De'Aaron Fox. Carter Bryant's late three-pointer in overtime sealed the win after Brandon Ingram had tied the game in the final seconds of regulation. Darius Garland led the Clippers with 28 points.",
+      "confirmed": "The 111-106 overtime score, Wembanyama's 46 points, 15 rebounds and eight assists, and the 24-point deficit, reported by Reuters and NBC Sports.",
+      "unconfirmed": "Nothing material is in dispute; the only open point is how long San Antonio's injured guards will remain sidelined.",
+      "category": "Sport",
+      "status": "Confirmed by multiple sources",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/sports/basketball/spurs-make-largest-comeback-their-season-top-clippers-ot--flm-2026-12-14/"
+        },
+        {
+          "name": "NBC Sports",
+          "url": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-13/brandon-ingram-scores-22-in-ot-loss-to-spurs"
+        }
+      ]
+    },
     {
       "headline": "G20 summit opens in Florida with trade and Ukraine in focus",
       "brief": "World leaders gather on Monday and Tuesday at Donald Trump's Doral resort near Miami for the G20 summit. Trump is due to sign a trade agreement with Vietnam and meet several leaders, with a dinner with China's Xi Jinping planned for Tuesday night. Ukraine's Volodymyr Zelenskiy was not invited and Russia's Vladimir Putin may join by video, drawing criticism from European leaders. Britain's Andy Burnham has vowed to challenge Russia over Ukraine if Putin dials in.",
