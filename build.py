@@ -372,7 +372,7 @@ def enrich_images(stories_by_cat):
                 futures[fut]["image"] = upgrade_image(better)
 
 
-def render(stories_by_cat, weather, now, briefing=None, archive=None):
+def render(stories_by_cat, weather, now, briefing=None, archive=None, on_this_day=None):
     all_stories = [s for cat in CATEGORIES for s in stories_by_cat[cat]]
     dated = [s for s in all_stories if s["published"]]
     latest = sorted(dated, key=lambda s: s["published"], reverse=True)[:10] or all_stories[:10]
@@ -441,8 +441,19 @@ def render(stories_by_cat, weather, now, briefing=None, archive=None):
   <section class="section" data-section="Briefing" id="briefing">
     <h2 class="section-title" style="border-color:#b80000">Plutopress Verified Briefing</h2>
     <p class="brief-intro">{esc(briefing.get('edition',''))} — cross-checked across top portals and written by Plutopress. Every claim links to its sources.</p>
-    <div class="audio-brief"><strong>🎧 60-second audio briefing</strong><button class="audio-btn" id="audioBtn" type="button">▶ Play top stories</button></div>
     <div class="brief-grid">{''.join(items)}</div>
+  </section>"""
+
+    on_this_day_html = ""
+    if on_this_day:
+        entries = "".join(
+            f"""<li><strong>{esc(str(e.get('year','')))}</strong> {esc(e.get('text',''))}</li>"""
+            for e in on_this_day[:5])
+        on_this_day_html = f"""
+  <section class="section" data-section="History" id="history">
+    <h2 class="section-title" style="border-color:#8e24aa">On This Day in History</h2>
+    <p class="brief-intro">{now.strftime('%d %B')} through the years, from Wikipedia.</p>
+    <div class="history-band"><ul>{entries}</ul></div>
   </section>"""
 
     archive_html = ""
@@ -541,7 +552,7 @@ footer{{background:#101828;margin-top:56px;padding:42px 0 50px;color:#d0d5dd;lin
 footer .wrap{{max-width:1180px}}
 footer .wordmark{{font-size:32px;color:#fff}}
 .hidden{{display:none!important}}
-.archive-day{{margin:14px 0;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;background:#fff}}.archive-day summary{{cursor:pointer;font-weight:700;font-size:17px}}.archive-day .brief-grid{{margin-top:14px}}.trust{{margin:12px 0 4px;font-size:13px;font-weight:700;color:#475467}}.trust-bar{{height:8px;background:#f1f5f9;border-radius:99px;margin-top:6px;overflow:hidden}}.trust-bar i{{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#16a34a);border-radius:99px}}.timeline{{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 14px;margin:12px 0}}.timeline-title{{margin:0 0 6px;font-weight:800;color:#9a3412}}.timeline ul{{margin:0;padding-left:18px}}.timeline li{{margin:4px 0}}.audio-brief{{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#101828;color:#fff;border-radius:16px;padding:14px 18px;margin:0 0 20px}}.audio-btn{{background:#b80000;color:#fff;border:0;border-radius:99px;padding:10px 20px;font-weight:800;cursor:pointer;font-size:15px}}.share-row{{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;font-size:13px;font-weight:700;color:#475467}}.share-btn{{border:1px solid #e5e7eb;background:#fff;border-radius:99px;padding:7px 14px;font-weight:700;cursor:pointer;font-size:13px}}.share-btn:hover{{background:#b80000;color:#fff;border-color:#b80000}}.brief-intro{{color:#475467;font-size:16px;margin:-6px 0 20px}}
+.archive-day{{margin:14px 0;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;background:#fff}}.archive-day summary{{cursor:pointer;font-weight:700;font-size:17px}}.archive-day .brief-grid{{margin-top:14px}}.trust{{margin:12px 0 4px;font-size:13px;font-weight:700;color:#475467}}.trust-bar{{height:8px;background:#f1f5f9;border-radius:99px;margin-top:6px;overflow:hidden}}.trust-bar i{{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#16a34a);border-radius:99px}}.timeline{{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 14px;margin:12px 0}}.timeline-title{{margin:0 0 6px;font-weight:800;color:#9a3412}}.timeline ul{{margin:0;padding-left:18px}}.timeline li{{margin:4px 0}}.audio-brief{{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#101828;color:#fff;border-radius:16px;padding:14px 18px;margin:0 0 20px}}.audio-btn{{background:#b80000;color:#fff;border:0;border-radius:99px;padding:10px 20px;font-weight:800;cursor:pointer;font-size:15px}}.share-row{{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;font-size:13px;font-weight:700;color:#475467}}.share-btn{{border:1px solid #e5e7eb;background:#fff;border-radius:99px;padding:7px 14px;font-weight:700;cursor:pointer;font-size:13px}}.share-btn:hover{{background:#b80000;color:#fff;border-color:#b80000}}.history-band{{background:linear-gradient(145deg,#faf5ff,#fff);border:1px solid #e9d5ff;border-radius:20px;padding:20px 26px}}.history-band ul{{margin:0;padding-left:20px}}.history-band li{{margin:10px 0;font-size:16px;line-height:1.5}}.brief-intro{{color:#475467;font-size:16px;margin:-6px 0 20px}}
 .brief-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}}
 .brief-card{{background:linear-gradient(160deg,#fff,#fff7f7);border:1px solid #f0dede;border-radius:22px;padding:22px;box-shadow:0 10px 30px rgba(184,0,0,.07)}}
 .brief-card h3{{font-family:Georgia,serif;font-size:22px;line-height:1.25;margin:6px 0 10px}}
@@ -604,6 +615,7 @@ footer .wordmark{{font-size:32px;color:#fff}}
   </div>
 
   {briefing_html}
+  {on_this_day_html}
   {archive_html}
 
   {''.join(sections)}
@@ -675,13 +687,6 @@ document.querySelectorAll('.share-btn').forEach(btn=>btn.addEventListener('click
   else if(kind==='x')window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url),'_blank');
   else if(kind==='copy'){{try{{await navigator.clipboard.writeText(text+' '+url);btn.textContent='Copied ✓';setTimeout(()=>btn.textContent='Copy link',2000);}}catch(e){{prompt('Copy this link:',url);}}}}
 }}));
-const audioBtn=document.getElementById('audioBtn');
-if(audioBtn){{const heads=[...document.querySelectorAll('#briefing .brief-card h3')].slice(0,5).map(h=>h.textContent);
-audioBtn.addEventListener('click',()=>{{if(speechSynthesis.speaking){{speechSynthesis.cancel();audioBtn.textContent='▶ Play top stories';return;}}
-const text='Welcome to the Plutopress sixty second briefing. Top stories: '+heads.join('. Next: ')+'. Every story is cross checked and linked to its sources on Plutopress.';
-const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=0.98;
-u.onend=()=>audioBtn.textContent='▶ Play top stories';
-audioBtn.textContent='⏹ Stop';speechSynthesis.speak(u);}});}}
 const backdrop=document.getElementById('modalBackdrop');
 function openStory(card){{
   document.getElementById('modalKicker').textContent=card.dataset.category;
@@ -708,6 +713,18 @@ document.addEventListener('keydown',e=>{{if(e.key==='Escape')closeStory();}});
 </html>
 """
 
+
+
+def fetch_on_this_day(now):
+    try:
+        url = f"https://api.wikimedia.org/feed/v1/wikipedia/en/onthisday/selected/{now.month:02d}/{now.day:02d}"
+        req = urllib.request.Request(url, headers={"User-Agent": "Plutopress/1.0 (plutopress.news)"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        return [{"year": e.get("year"), "text": e.get("text", "")} for e in data.get("selected", []) if e.get("text")]
+    except Exception as exc:
+        print(f"  ! on-this-day failed: {exc}", file=sys.stderr)
+        return []
 
 def main():
     now = datetime.now(timezone.utc)
@@ -749,7 +766,7 @@ def main():
             archive = json.loads(archive_path.read_text(encoding="utf-8"))
         except Exception as exc:
             print(f"  ! briefing-archive.json unreadable: {exc}", file=sys.stderr)
-    page = render(stories_by_cat, weather, now, briefing, archive)
+    page = render(stories_by_cat, weather, now, briefing, archive, fetch_on_this_day(now))
     (ROOT / "index.html").write_text(page, encoding="utf-8")
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
