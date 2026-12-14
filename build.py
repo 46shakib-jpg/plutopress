@@ -774,6 +774,9 @@ def main():
     audio = ROOT / "briefing-audio.mp3"
     if audio.exists():
         shutil.copyfile(audio, dist / "briefing-audio.mp3")
+    menus = ROOT / "menus"
+    if menus.exists():
+        shutil.copytree(menus, dist / "menus", dirs_exist_ok=True)
     cname = ROOT / "CNAME"
     if cname.exists():
         shutil.copyfile(cname, dist / "CNAME")
