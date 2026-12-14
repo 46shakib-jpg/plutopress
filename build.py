@@ -75,8 +75,6 @@ FEEDS = {
         ("The Guardian", "https://www.theguardian.com/lifeandstyle/rss", "https://www.theguardian.com/lifeandstyle"),
         ("BBC News", "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml", "https://www.bbc.com/news/entertainment_and_arts"),
     ],
-    # Weather has no RSS here: it is filled from Open-Meteo below.
-    "Weather": [],
 }
 
 CATEGORIES = list(FEEDS.keys())
@@ -85,7 +83,7 @@ CATEGORY_COLOURS = {
     "World": "#0b3d91", "Politics": "#5b2d8e",
     "Business": "#0f6b4f", "Technology": "#0057b8", "Sport": "#e07b00",
     "Entertainment": "#c2185b", "Health": "#00838f", "Science": "#33691e",
-    "Lifestyle": "#8e24aa", "Weather": "#0277bd",
+    "Lifestyle": "#8e24aa",
 }
 
 WEATHER_CODES = {
@@ -382,8 +380,6 @@ def render(stories_by_cat, weather, now, briefing=None, archive=None):
     ticker_items = latest[:8]
 
     updated = now.strftime("%A %d %B %Y · %H:%M UTC")
-    weather_chip = (f"Valletta {weather['temp']}°C · {esc(weather['desc'])}"
-                    if weather["ok"] else "Valletta weather")
 
     nav = ('<button class="nav-btn" data-filter="Briefing">Briefing</button>' if briefing and briefing.get("stories") else "") + "".join(
         f'<button class="nav-btn" data-filter="{esc(c)}">{esc(c)}</button>' for c in CATEGORIES)
@@ -397,8 +393,6 @@ def render(stories_by_cat, weather, now, briefing=None, archive=None):
 
     sections = []
     for cat in CATEGORIES:
-        if cat == "Weather":
-            continue
         cards = "\n".join(card_html(s, now) for s in stories_by_cat[cat])
         sections.append(f"""
     <section class="section" data-section="{esc(cat)}">
@@ -406,19 +400,6 @@ def render(stories_by_cat, weather, now, briefing=None, archive=None):
       <div class="grid">{cards}</div>
     </section>""")
 
-    if weather["ok"]:
-        day_cards = "".join(
-            f"""<div class="day"><strong>{esc(d['label'])}</strong><span>{esc(d['desc'])}</span>
-            <b>{d['max']}° / {d['min']}°</b>
-            <small>{('Rain ' + str(d['rain']) + '%') if d['rain'] is not None else ''}</small></div>"""
-            for d in weather["days"])
-        weather_body = f"""
-      <p class="weather-now">Valletta now: <strong>{weather['temp']}°C</strong> · {esc(weather['desc'])}
-      · Humidity {weather['humidity']}% · Wind {weather['wind']} km/h</p>
-      <div class="days">{day_cards}</div>
-      <p class="meta">Forecast: {esc(weather["source"])} · <a href="{esc(weather["source_url"])}" target="_blank" rel="noopener noreferrer">{esc(weather["source_url"])}</a></p>"""
-    else:
-        weather_body = '<p class="weather-now">Valletta forecast is temporarily unavailable. It will return on the next hourly update.</p>'
 
     def brief_cards(stories):
         items = []
@@ -575,7 +556,7 @@ footer .wordmark{{font-size:32px;color:#fff}}
 </style>
 </head>
 <body>
-<div class="wrap topbar"><span>{esc(updated)}</span><span>{weather_chip}</span></div>
+<div class="wrap topbar"><span>{esc(updated)}</span></div>
 <header class="wrap masthead">
   <div class="logo">
     <svg class="globe" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#b80000"/><ellipse cx="50" cy="50" rx="20" ry="46" fill="none" stroke="#fff" stroke-width="5"/><path d="M4 50h92M12 28h76M12 72h76" stroke="#fff" stroke-width="5" fill="none"/></svg>
@@ -609,10 +590,6 @@ footer .wordmark{{font-size:32px;color:#fff}}
 
   {''.join(sections)}
 
-  <section class="section" data-section="Weather">
-    <h2 class="section-title" style="border-color:{CATEGORY_COLOURS['Weather']}">Weather</h2>
-    <div class="weather-band">{weather_body}</div>
-  </section>
 
   <p class="no-results" id="noResults">No headlines match your search. Try another word, or choose “All”.</p>
 </main>
@@ -655,14 +632,14 @@ function apply(){{
   sections.forEach(s=>{{
     const cat=s.dataset.section;
     const hasCards=[...s.querySelectorAll('.card')].some(c=>!c.classList.contains('hidden'));
-    const showWeather=cat==='Weather'&&!q&&(filter==='All'||filter==='Weather');
+    const showWeather=false;
     const briefCards=[...s.querySelectorAll('.brief-card')];
     briefCards.forEach(c=>c.classList.toggle('hidden',!!q&&!c.dataset.search.includes(q)));
     const showBriefing=cat==='Briefing'&&(filter==='All'||filter==='Briefing')&&briefCards.some(c=>!c.classList.contains('hidden'));
     s.classList.toggle('hidden',!(hasCards||showWeather||showBriefing));
   }});
   hero.classList.toggle('hidden',filter!=='All'||!!q);
-  noResults.style.display=(visible===0&&filter!=='Weather'&&filter!=='Briefing'&&!document.querySelector('.brief-card:not(.hidden)'))?'block':'none';
+  noResults.style.display=(visible===0&&filter!=='Briefing'&&!document.querySelector('.brief-card:not(.hidden)'))?'block':'none';
 }}
 buttons.forEach(b=>b.addEventListener('click',()=>{{
   buttons.forEach(x=>x.classList.remove('active')); b.classList.add('active');
@@ -708,7 +685,6 @@ def main():
             cat, stories, rep = fut.result()
             stories_by_cat[cat] = stories
             report.extend(rep)
-    stories_by_cat["Weather"] = []
 
     for cat, source, url, count, error in sorted(report):
         if error:
@@ -717,12 +693,11 @@ def main():
             print(f"  ✓ {cat:13} {source:24} {count} stories")
 
     for cat in CATEGORIES:
-        if cat != "Weather" and not stories_by_cat.get(cat):
+        if not stories_by_cat.get(cat):
             print(f"  ! {cat}: no live stories — using publisher fallback links")
             stories_by_cat[cat] = fallback_stories(cat)
 
-    weather = fetch_weather()
-    print(f"  {'✓' if weather['ok'] else '✗'} Weather       {weather['source']} Valletta")
+    weather = {"ok": False}
 
     enrich_images(stories_by_cat)
     briefing = None
