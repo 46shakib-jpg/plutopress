@@ -1,7 +1,199 @@
 {
-  "edition": "Plutopress Verified Briefing — Evening edition, Monday 14 December 2026",
-  "generated_at": "2026-12-14T18:39:03+01:00",
+  "edition": "Plutopress Verified Briefing — Late edition, Monday 14 December 2026",
+  "generated_at": "2026-12-14T22:42:40+01:00",
   "stories": [
+    {
+      "headline": "Trump signs Vietnam trade deal and says India pact is next at G20",
+      "brief": "President Donald Trump said on Monday he was signing two trade deals at the G20 summit in Florida, one with Vietnam and one with India. The White House said Trump and Vietnamese leader To Lam signed a joint statement substantially concluding a reciprocal trade agreement under which Vietnam will eliminate tariffs on substantially all American industrial and agricultural exports once it is finalised. The Times reported Vietnam would also strengthen intellectual-property protections and buy more than $2.6 billion of American farm goods. India's position was less clear, after its commerce secretary said earlier that legal finalisation could take another two to three months.",
+      "confirmed": "Trump's two-deal announcement, reported by Reuters and The Times, and the signed Vietnam joint statement and its tariff terms in the White House fact sheet.",
+      "unconfirmed": "Whether a full India agreement was actually signed on Monday, and its final tariff rates and start date, had not been published; Indian officials had cautioned that signing would take time.",
+      "category": "Business",
+      "status": "Still developing",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/india/trump-says-he-will-sign-trade-deal-with-india-g20-2026-12-14/"
+        },
+        {
+          "name": "The Times",
+          "url": "https://www.thetimes.com/us/news-today/article/g20-summit-live-putin-appearance-andy-burnham-latest-news-v0vp0vw2d"
+        },
+        {
+          "name": "White House",
+          "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-bolsters-united-states-economic-relationship-with-vietnam-in-historic-trade-deal-strengthening-american-workers/"
+        }
+      ]
+    },
+    {
+      "headline": "EU agrees 22nd Russia sanctions package targeting banks, crypto and satellites",
+      "brief": "European Union countries have agreed a 22nd package of sanctions against Russia over the war in Ukraine, targeting cryptocurrency and payment companies, banks and the military-industrial complex. More than 160 individuals and entities face travel bans, transaction bans and asset freezes, including firms developing Rassvet, Moscow's answer to the Starlink satellite system. The package also bans transactions with any cryptocurrency platform in Kyrgyzstan, described by an EU official as a major hub for evading sanctions. A visa ban for Russian combatants and a bar on athletes and cultural officials representing the Russian state in the bloc are also included.",
+      "confirmed": "The political agreement, the 160-plus designations, the Rassvet and Kyrgyzstan crypto measures and the visa and athlete bans, reported by Reuters and in the Reuters sanctions summary republished by MarineLink.",
+      "unconfirmed": "Formal adoption was still expected later in the week, and the full legal lists only become binding once published in the EU Official Journal.",
+      "category": "Politics",
+      "status": "Confirmed by multiple sources",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/business/aerospace-defense/eu-states-agree-new-sanctions-against-russia-target-moscows-answer-starlink-2026-12-14/"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/eu-countries-politically-agree-22nd-package-russia-sanctions-diplomats-say-2026-12-14/"
+        },
+        {
+          "name": "Reuters via MarineLink",
+          "url": "https://www.marinelink.com/news/eu-agrees-nd-package-russian-sanctions-545050"
+        }
+      ]
+    },
+    {
+      "headline": "US Supreme Court leaves Ten Commandments classroom laws in place",
+      "brief": "The US Supreme Court on Monday declined to hear challenges to Texas and Louisiana laws requiring public schools to display the Ten Commandments in classrooms, leaving the measures in force. The justices gave no explanation and noted no dissents, so the decision sets no new nationwide precedent. It leaves standing Fifth Circuit rulings in favour of the laws, despite a 1980 Supreme Court decision that struck down a similar Kentucky law. Legal experts said the constitutional question is likely to return to the court in a later case.",
+      "confirmed": "The refusal to hear the appeals, the absence of explanation or noted dissents, and that no nationwide precedent was set, reported by the Associated Press, Reuters and USA Today.",
+      "unconfirmed": "How the court would rule on the underlying constitutional question remains unresolved, and incoming Texas attorney general Nathan Johnson has said he will not defend that state's law.",
+      "category": "Politics",
+      "status": "Confirmed by multiple sources",
+      "sources": [
+        {
+          "name": "Associated Press via WVLT",
+          "url": "https://www.wvlt.tv/2026/12/14/supreme-court-declines-hear-challenge-laws-requiring-ten-commandments-public-schools/"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/us/us-supreme-court-leaves-rulings-allowing-ten-commandments-public-schools-place-2026-12-14/"
+        },
+        {
+          "name": "USA Today",
+          "url": "https://www.usatoday.com/story/news/politics/2026/12/14/supreme-court-10-commandments-public-schools-texas/93189524007/"
+        }
+      ]
+    },
+    {
+      "headline": "South Korea's top court finalises nine-year sentence for ex-minister over martial law",
+      "brief": "South Korea's Supreme Court on Monday upheld a nine-year prison sentence for former interior minister Lee Sang-min over his role in former president Yoon Suk Yeol's failed martial-law declaration in December 2024. Lee was convicted of playing a key role in an insurrection by passing on orders to cut power and water to critical media outlets, and of perjury for denying it during Yoon's impeachment trial. He was acquitted of abuse of power and of a separate perjury charge. Lee is the first person to receive a final top-court sentence on insurrection charges from the martial-law case, while Yoon's own appeal ruling is due next month.",
+      "confirmed": "The nine-year final sentence, the media power-and-water orders, the perjury conviction and the acquittals, reported by the Korea JoongAng Daily, UPI and Seoul Economic Daily.",
+      "unconfirmed": "Nothing material in the verdict is in dispute; the open question is Yoon's appellate ruling next month after his life sentence in February.",
+      "category": "World",
+      "status": "Confirmed by multiple sources",
+      "sources": [
+        {
+          "name": "Korea JoongAng Daily",
+          "url": "https://www.koreajoongangdaily.com/korea/supreme-court-finalizes-9year-sentence-for-exinterior-minister-over-martial-law-involvement/13021512"
+        },
+        {
+          "name": "Seoul Economic Daily",
+          "url": "https://en.sedaily.com/society/2026/12/14/ex-interior-minister-lee-sang-min-gets-final-9-year-term"
+        }
+      ]
+    },
+    {
+      "headline": "Taliban ban women from Afghanistan polio teams as cases more than double",
+      "brief": "A new polio vaccination campaign began in several Afghan provinces on Monday, but health workers say women have been banned from administering vaccines, putting the drive's reach at risk. Female staff have been crucial in conservative areas where men often cannot enter private homes or speak directly with women in a household. The World Health Organization said stricter enforcement of restrictions on women's work is now affecting the programme and that it is assessing how to limit disruption. Afghanistan has registered 50 polio cases this year, up from 21 last year, and with Pakistan is one of only two countries where wild poliovirus remains endemic.",
+      "confirmed": "The ban reported by female health workers, the WHO response, the campaign provinces and the 50-versus-21 case figures, reported by the Associated Press and AFP reporting.",
+      "unconfirmed": "Afghanistan's health ministry and programme officials did not comment, and how far the ban applies nationwide and how coverage will be maintained is still unclear.",
+      "category": "Health",
+      "status": "Still developing",
+      "sources": [
+        {
+          "name": "Associated Press via Reflector",
+          "url": "https://www.reflector.com/news/national/afghanistans-taliban-authorities-ban-women-health-workers-from-the-polio-vaccination-campaign/article_9bfe071c-bf75-5717-8ba1-1d998d04a5f3.html"
+        },
+        {
+          "name": "AFP via News Central TV",
+          "url": "https://newscentraltv.com/taliban-bans-women-from-afghanistan-polio-campaign/"
+        }
+      ]
+    },
+    {
+      "headline": "Mexico and US will not sign trade pact at G20, Sheinbaum says",
+      "brief": "Mexico and the United States will not sign a bilateral trade pact during this week's G20 summit in Miami, President Claudia Sheinbaum said on Monday. She said both sides agreed on Friday to delay signing and keep working, with new meetings planned next week, after friction over Mexican manufacturing practices. Mexico is seeking lower American tariffs on its cars, steel and aluminium, while Washington's trade representative has called some Mexican practices unreasonable and restrictive. Sheinbaum said she would exchange formal greetings with President Donald Trump but hold no bilateral meeting at the summit.",
+      "confirmed": "The delayed signing, the Friday agreement to keep negotiating and next week's meetings, reported by Reuters, the Associated Press and The Times.",
+      "unconfirmed": "When an interim deal might be reached, and whether car and metals tariffs will fall, remains unresolved; the broader US-Mexico-Canada Agreement review is separate.",
+      "category": "Business",
+      "status": "Confirmed by multiple sources",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/business/autos-transportation/us-mexico-will-not-sign-trade-pact-g20-sheinbaum-says-2026-12-14/"
+        },
+        {
+          "name": "The Times",
+          "url": "https://www.thetimes.com/us/news-today/article/g20-summit-live-putin-appearance-andy-burnham-latest-news-v0vp0vw2d"
+        }
+      ]
+    },
+    {
+      "headline": "Nigeria ranked second-deadliest conflict country as global political violence rises 16%",
+      "brief": "Nigeria was the world's second-deadliest country for armed conflict in 2026 after Ukraine, according to the Armed Conflict Location and Event Data project's 2026 Conflict Index published on Monday. More than 15,400 people were killed in conflict-related violence in Nigeria in the year to 30 November, an average of about 42 a day, driven by jihadist activity, armed banditry and intercommunal clashes. Globally, political violence rose 16% in 2026, with more than 1,200 violent events a day on average and air and drone strikes up 63%, largely because of the war in Ukraine. Myanmar topped the overall index, followed by Nigeria and Yemen.",
+      "confirmed": "Nigeria's ranking and death toll, the 16% global rise and Myanmar's top overall ranking, in ACLED's index and reported from it by multiple outlets.",
+      "unconfirmed": "The figures are ACLED's recorded estimates for 1 December 2025 to 30 November 2026 and may undercount violence in areas with limited reporting.",
+      "category": "World",
+      "status": "Confirmed by multiple sources",
+      "sources": [
+        {
+          "name": "ACLED",
+          "url": "https://acleddata.com/series/acled-conflict-index"
+        },
+        {
+          "name": "The Daily Circular",
+          "url": "https://thedailycircular.ng/2026/12/14/nigeria-conflict-deaths-acled/"
+        }
+      ]
+    },
+    {
+      "headline": "AJ Bell says customer data accessed in cyber-attack, assets secure",
+      "brief": "British investment platform AJ Bell has disclosed a cyber-attack in which information relating to a small number of its roughly 800,000 customers was accessible to an unauthorised third party. The firm said customer assets and investments remain secure, some online services were temporarily suspended over the weekend and have been restored, and it is contacting affected customers. It has informed the Financial Conduct Authority, the Information Commissioner's Office and the National Cyber Security Centre. The disclosure comes less than a week after rival Hargreaves Lansdown revealed its own hack, and AJ Bell shares fell about 3% on Monday.",
+      "confirmed": "The unauthorised access to a small number of customers' information, that assets remain secure, the regulator notifications and the share fall, reported by The Times and Guardian live coverage.",
+      "unconfirmed": "What information was accessed, how many customers are affected, who was responsible and whether the attack is linked to the Hargreaves Lansdown breach are all still unknown.",
+      "category": "Technology",
+      "status": "Still developing",
+      "sources": [
+        {
+          "name": "The Times",
+          "url": "https://www.thetimes.com/business/technology/article/aj-bell-is-latest-investment-platform-to-be-hit-by-cyberattack-fknvqr57f"
+        },
+        {
+          "name": "Guardian live coverage via ExecReview",
+          "url": "http://www.execreview.com/2026/12/bp-exits-north-sea-in-3-6bn-deal-facebook-instagram-and-whatsapp-outages-reported-business-live/"
+        }
+      ]
+    },
+    {
+      "headline": "Harry Kane voted BBC Sports Personality of the Year 2026",
+      "brief": "England captain Harry Kane has been voted BBC Sports Personality of the Year for 2026 in a public vote, capping a year in which he won the Ballon d'Or and a league and cup double with Bayern Munich. Kane captained England to the World Cup semi-finals, overtook Peter Shilton as England's most-capped male player and scored 73 goals in 65 appearances for club and country in the 2025-26 season. Sprinter Amy Hunt, who won four European golds, was runner-up, and skeleton racer Matt Weston, a double Winter Olympic champion, finished third. Kane could not attend the Salford ceremony as he recovers from ankle surgery, and he also won the inaugural BBC Men's Footballer of the Year award.",
+      "confirmed": "Kane's public-vote win, Hunt second and Weston third, and his Ballon d'Or and scoring record, reported by The Times and the Associated Press.",
+      "unconfirmed": "Nothing material is in dispute; Kane's return date from ankle surgery is the open question.",
+      "category": "Sport",
+      "status": "Confirmed by multiple sources",
+      "sources": [
+        {
+          "name": "The Times",
+          "url": "https://www.thetimes.com/sport/football/article/harry-kane-sports-personality-of-year-bbc-wlqlxjvnr"
+        },
+        {
+          "name": "Associated Press via theScore",
+          "url": "https://cms.thescore.com/eng_fed/news/3683181"
+        }
+      ]
+    },
+    {
+      "headline": "Bills rally past Packers as 49ers clinch first NFL play-off place",
+      "brief": "The Buffalo Bills overcame a 17-point second-half deficit to beat the Green Bay Packers 40-37 on Sunday night, keeping their lead in the race for the AFC's top seed. Josh Allen threw for 256 yards and four touchdowns and scored the winning touchdown himself late on, taking Buffalo to 11-2 while Green Bay fell to 7-6 and out of the NFC play-off places. Earlier, the San Francisco 49ers beat the Los Angeles Rams 27-12 to improve to 12-1, clinch the NFC West with four games left and become the first team to secure a play-off place. Week 14 closes on Monday night with Pittsburgh at Jacksonville.",
+      "confirmed": "Both results, Buffalo's comeback and 11-2 record, and San Francisco's division title and first play-off berth, reported across NFL Week 14 coverage.",
+      "unconfirmed": "The remaining play-off places are still open, starting with Monday night's Pittsburgh-Jacksonville game.",
+      "category": "Sport",
+      "status": "Confirmed by multiple sources",
+      "sources": [
+        {
+          "name": "Rochester Democrat and Chronicle",
+          "url": "https://www.democratandchronicle.com/story/sports/football/nfl/bills/2026/12/13/nfl-playoff-picture-afc-nfc-standings-seeds-week-14-scores/93223226007/"
+        },
+        {
+          "name": "Sporting Tribune",
+          "url": "https://sportingtribune.com/nfl-week-14-bills-stun-packers-as-chiefs-eagles-suffer-defeats/"
+        }
+      ]
+    },
     {
       "headline": "Russia adds Christmas truce as three Ukraine holiday ceasefires are set",
       "brief": "Russia's defence ministry said on Monday its forces will observe three holiday ceasefires in Ukraine, covering Western Christmas on 24 to 26 December, the New Year on 31 December to 2 January and Orthodox Christmas on 6 to 8 January. President Donald Trump told G20 leaders in Miami that the Christmas pause had only just been added, after last week's agreement on the other two. A record prisoner exchange of 1,702 people from each side is also expected this week. Fighting continued on Monday, and no wider peace deal has been agreed.",
