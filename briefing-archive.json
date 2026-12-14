@@ -1,0 +1,220 @@
+[
+ {
+  "edition": "Plutopress Verified Briefing — First edition, Monday 14 December 2026",
+  "generated_at": "2026-12-14T03:00:32+01:00",
+  "stories": [
+   {
+    "brief": "Explosions early on Saturday destroyed much of the Prva Iskra explosives plant in Barič, near Belgrade, and badly damaged nearby homes. Officials say 14 people died, more than 1,700 were injured, and about 6,000 residents were evacuated. Serbia has begun three days of mourning and tightened security at defence sites while prosecutors investigate. The cause has not been established.",
+    "category": "World",
+    "confirmed": "Death toll of 14, more than 1,700 injured, about 6,000 displaced, and an official investigation, reported by the BBC, AP and CNN.",
+    "headline": "Serbia factory blasts kill 14 and leave thousands displaced",
+    "sources": [
+     {
+      "name": "BBC News (via News Barge)",
+      "url": "https://news-barge.destructuring-bind.org/articles/2026/12/13/bbc--news-articles-cm4gn5dd5w29o/"
+     },
+     {
+      "name": "Associated Press (via Washington Examiner)",
+      "url": "https://www.washingtonexaminer.com/news/world/4832844/serbia-explosives-factory-explosion-death-toll/"
+     },
+     {
+      "name": "CNN",
+      "url": "https://www.cnn.com/2026/12/12/europe/serbia-explosives-factory-intl?cid=external-feeds_iluminar_meta"
+     }
+    ],
+    "status": "Still developing",
+    "unconfirmed": "The cause, including whether sabotage was involved, is unconfirmed. Officials have warned against speculation and the final toll could change."
+   },
+   {
+    "brief": "A shallow earthquake struck Huining county in Gansu province before dawn on Monday. Chinese authorities put the magnitude at 5.8 and said 14 people died and 66 were injured. Rural homes near the epicentre were damaged and rescue teams were sent to the area. Other agencies gave slightly lower magnitude readings.",
+    "category": "World",
+    "confirmed": "The quake struck Gansu early on Monday at a depth of about 10km, with 14 deaths reported by Chinese state media and carried by Reuters and the BBC.",
+    "headline": "Earthquake in north-west China kills at least 14",
+    "sources": [
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/business/environment/earthquake-northwest-china-kills-14-state-media-reports-2026-12-14/"
+     },
+     {
+      "name": "BBC News (via Everywhere News)",
+      "url": "https://www.everywherenews.net/news/articles/c6p9d30727jro"
+     },
+     {
+      "name": "South China Morning Post (via CDS News)",
+      "url": "https://cdsnews.com/article/14-dead-rescuers-mobilised-after-5-8-magnitude-earthquake-in-northwest-china-585559/"
+     }
+    ],
+    "status": "Still developing",
+    "unconfirmed": "The final casualty toll and full damage are not yet confirmed. Magnitude readings differ between agencies."
+   },
+   {
+    "brief": "Leaders meet on Monday and Tuesday at Donald Trump's Doral resort near Miami for the G20 summit. Trade is high on the agenda, including a planned United States deal with Vietnam and talks between Trump and China's Xi Jinping. Ukraine and South Africa are not taking part, while Russia is represented by its foreign minister rather than Vladimir Putin. Whether leaders agree a joint statement or extend the US-China trade truce is still unclear.",
+    "category": "Politics",
+    "confirmed": "The 14-15 December summit at Doral, the planned Vietnam signing, the Trump-Xi meeting, and the absence of Ukraine and South Africa, reported by Reuters and Al Jazeera.",
+    "headline": "World leaders gather in Florida for G20 summit",
+    "sources": [
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/china/what-expect-this-weeks-g20-summit-2026-12-13/"
+     },
+     {
+      "name": "Al Jazeera (via AfriDev Monitor)",
+      "url": "https://www.afridevmonitor.co.za/post/south-africa-ukraine-un-whos-not-on-trumps-g20-invite-list-donald-trump-news-al-jazeera"
+     },
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/asia-pacific/vietnam-cut-tariffs-us-industrial-goods-zero-us-trade-chief-says-2026-12-13/"
+     }
+    ],
+    "status": "Still developing",
+    "unconfirmed": "Any extension of the US-China trade truce, which expires on 10 January, and the final summit outcome are unconfirmed."
+   },
+   {
+    "brief": "Thousands of right-wing demonstrators rallied in Tel Aviv against Israel's new government led by Gadi Eisenkot, who replaced Benjamin Netanyahu last week. Police said five officers were injured and 30 people were detained after a highway was blocked. Netanyahu urged supporters to keep protesting, while Eisenkot has promised inclusion for Arab citizens and an inquiry into the failures before the 7 October 2023 attack. His minority government depends on support or tolerance from Arab-led parties in parliament.",
+    "category": "Politics",
+    "confirmed": "Eisenkot's minority government won parliamentary approval, the Tel Aviv protest took place, and police reported injuries and detentions, reported by Reuters and AP.",
+    "headline": "Protests greet Israel's new Eisenkot government",
+    "sources": [
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/middle-east/netanyahu-says-weve-only-just-begun-after-protest-ends-violence-2026-12-13/"
+     },
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/us/israels-eisenkot-expected-meet-trump-florida-this-month-official-says-2026-12-13/"
+     },
+     {
+      "name": "Associated Press summary (via Reflector)",
+      "url": "https://www.reflector.com/news/national/ap-news-summary-at-11-26-a-m-est/article_6db52055-ac92-5dc1-b17a-f3e212e365b6.html"
+     }
+    ],
+    "status": "Confirmed by multiple sources",
+    "unconfirmed": "How long the fragile coalition can hold together is unconfirmed. Claims made by rival politicians about each other's motives are disputed."
+   },
+   {
+    "brief": "Mourners gathered at Sydney's Bondi Beach on Monday, one year after gunmen attacked a Hanukkah celebration there. Fifteen people were killed on the day and a 16th victim later died from her wounds. Prime Minister Anthony Albanese paid tribute from Florida and said more must be done to fight antisemitism. A royal commission into the attack is due to report this week, while one alleged gunman faces 78 charges.",
+    "category": "World",
+    "confirmed": "The anniversary tributes, 16 total deaths, the royal commission and 78 charges against the surviving alleged gunman, reported by Reuters and the BBC.",
+    "headline": "Australia marks one year since Bondi shooting",
+    "sources": [
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/asia-pacific/australia-marks-anniversary-deadly-bondi-shooting-with-tributes-calls-unity-2026-12-14/"
+     },
+     {
+      "name": "BBC News",
+      "url": "https://www.bbc.com/news/articles/c3dx1e4l99yno"
+     }
+    ],
+    "status": "Confirmed by multiple sources",
+    "unconfirmed": "The royal commission's findings and the outcome of the court case are not yet known."
+   },
+   {
+    "brief": "Canada and India have finished talks on a trade agreement that would cut or remove tariffs on more than 95% of their trade. Prime ministers Mark Carney and Narendra Modi presented the deal in Ottawa as both countries try to reduce dependence on the United States. The two sides aim to more than double two-way trade by 2030 and also signed agreements on energy, defence and security. The trade deal still needs legal review and formal signing, planned for next year.",
+    "category": "Business",
+    "confirmed": "Negotiations have concluded, tariffs would fall on more than 95% of trade, and formal signing is aimed for next year, reported by AP and Reuters.",
+    "headline": "Canada and India agree major trade deal",
+    "sources": [
+     {
+      "name": "Associated Press (via Barchart)",
+      "url": "https://www.barchart.com/story/news/9255269/canada-and-india-reach-free-trade-deal-as-modi-echoes-carneys-davos-message"
+     },
+     {
+      "name": "Reuters (via MWC Radio)",
+      "url": "https://cpanel.mwcradio.com/news/articles/2026/dec/12/canada-concludes-trade-deal-talks-with-india-carney-says/1562390/?refer-section=business"
+     }
+    ],
+    "status": "Confirmed by multiple sources",
+    "unconfirmed": "The full legal text, some tariff quota sizes, and the date the deal takes effect are not yet confirmed."
+   },
+   {
+    "brief": "Republicans won the final two US House contests of the midterm elections, both runoffs in Louisiana on Saturday. Gabe Firment and Blake Miguez took the seats, giving Republicans a net gain of one seat in the state. The results leave Democrats with 260 House seats and Republicans with 175 in the new Congress. Democrats had already secured control of the chamber in November.",
+    "category": "Politics",
+    "confirmed": "Both Louisiana winners and the final 260-175 House balance, reported by AP, Reuters and the BBC via CBS News projections.",
+    "headline": "Last US House races settle Democrats' large majority",
+    "sources": [
+     {
+      "name": "Reuters (via The Business Standard)",
+      "url": "https://www.tbsnews.net/worldbiz/usa/republicans-win-louisiana-runoffs-settle-final-balance-us-house-1631741"
+     },
+     {
+      "name": "Associated Press (via Reflector)",
+      "url": "https://www.reflector.com/news/national/republicans-win-2-louisiana-runoffs-the-last-us-house-contests-of-the-midterms/article_8d6d6d48-0ab6-5f27-aa28-659e6fb17588.html"
+     },
+     {
+      "name": "BBC News (via People Daily)",
+      "url": "https://peopledaily.digital/news/republicans-win-last-2-house-seats-of-midterms-following-louisiana-runoffs"
+     }
+    ],
+    "status": "Confirmed by multiple sources",
+    "unconfirmed": "Results remain subject to formal certification, although the projected winners are clear."
+   },
+   {
+    "brief": "Pope Leo XIV has named the first seven cardinals of his papacy, including the archbishops of New York, Paris, Westminster, Zagreb, Saurimo and Addis Ababa. The seventh is Filippo Iannone, who heads the Vatican office for bishops. They will be formally created as cardinals on 22 February. All seven are under 80, so they would be eligible to vote for a future pope.",
+    "category": "World",
+    "confirmed": "The seven names and the 22 February consistory, reported by AP, Reuters and the BBC.",
+    "headline": "Pope Leo names his first seven cardinals",
+    "sources": [
+     {
+      "name": "Associated Press (via Arc Publishing)",
+      "url": "https://gmg-kprc-prod.cdn.arcpublishing.com/news/world/2026/12/13/pope-leo-xiv-announces-his-first-new-cardinals-adding-7-new-princes-of-the-church/"
+     },
+     {
+      "name": "Reuters (via WTBX)",
+      "url": "https://wtbx.com/2026/12/13/pope-leo-to-appoint-seven-new-cardinals-in-february-including-new-york-archbishop/"
+     },
+     {
+      "name": "BBC News",
+      "url": "https://www.bbc.co.uk/news/articles/cmx20zd9qxzlo"
+     }
+    ],
+    "status": "Confirmed by multiple sources",
+    "unconfirmed": "Nothing material is unconfirmed. How the choices will affect the Church over time is a matter of analysis, not fact."
+   },
+   {
+    "brief": "Paul Martin, Canada's 21st prime minister, has died aged 88, his family and the Canadian government announced on Sunday. As finance minister he helped eliminate Canada's federal deficit, and he also helped create the Group of 20. He led Canada from 2003 to 2006. His family said a private ceremony will be held, with public arrangements to be shared later.",
+    "category": "Politics",
+    "confirmed": "Martin's death at 88 and his service as prime minister from 2003 to 2006, reported by Reuters, AP and CNN.",
+    "headline": "Former Canadian prime minister Paul Martin dies at 88",
+    "sources": [
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/americas/former-canadian-prime-minister-paul-martin-dies-2026-12-13/"
+     },
+     {
+      "name": "Associated Press (via Reflector)",
+      "url": "https://www.reflector.com/news/national/former-canadian-prime-minister-paul-martin-dies-at-88/article_cc903e31-4dd6-53c9-b83f-4510476e9071.html"
+     },
+     {
+      "name": "CNN",
+      "url": "https://www.cnn.com/2026/12/13/americas/paul-martin-canada-obit-intl-hnk?cid=external-feeds_iluminar_meta"
+     }
+    ],
+    "status": "Confirmed by multiple sources",
+    "unconfirmed": "The cause of death was not disclosed in the family announcement reported by AP. Public memorial details are not yet confirmed."
+   },
+   {
+    "brief": "Actor Lee Majors has died aged 87, his wife Faith said in a statement released on Sunday. He became a major television star in the 1970s as Steve Austin in The Six Million Dollar Man and later starred in The Fall Guy. His family said he died peacefully on Saturday, surrounded by love. A celebration of his life is planned for the new year.",
+    "category": "Entertainment",
+    "confirmed": "Majors' death at 87 on Saturday and his best-known roles, reported by AP, Reuters and People.",
+    "headline": "Lee Majors, star of The Six Million Dollar Man, dies at 87",
+    "sources": [
+     {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/us/six-million-dollar-man-star-lee-majors-dies-87-reports-say-2026-12-13/"
+     },
+     {
+      "name": "Associated Press (via WVLT)",
+      "url": "https://www.wvlt.tv:443/2026/12/13/lee-majors-star-six-million-dollar-man-fall-guy-dies-87-reports-say/"
+     },
+     {
+      "name": "People",
+      "url": "https://people.com/lee-majors-dead-the-six-million-dollar-man-actor-was-87-7557695"
+     }
+    ],
+    "status": "Confirmed by multiple sources",
+    "unconfirmed": "The cause of death was not announced."
+   }
+  ]
+ }
+]

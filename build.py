@@ -374,7 +374,7 @@ def enrich_images(stories_by_cat):
                 futures[fut]["image"] = upgrade_image(better)
 
 
-def render(stories_by_cat, weather, now, briefing=None):
+def render(stories_by_cat, weather, now, briefing=None, archive=None):
     all_stories = [s for cat in CATEGORIES for s in stories_by_cat[cat]]
     dated = [s for s in all_stories if s["published"]]
     latest = sorted(dated, key=lambda s: s["published"], reverse=True)[:10] or all_stories[:10]
@@ -385,7 +385,7 @@ def render(stories_by_cat, weather, now, briefing=None):
     weather_chip = (f"Valletta {weather['temp']}°C · {esc(weather['desc'])}"
                     if weather["ok"] else "Valletta weather")
 
-    nav = "".join(
+    nav = ('<button class="nav-btn" data-filter="Briefing">Briefing</button>' if briefing and briefing.get("stories") else "") + "".join(
         f'<button class="nav-btn" data-filter="{esc(c)}">{esc(c)}</button>' for c in CATEGORIES)
     ticker = "".join(
         f'<a href="{esc(s["link"])}" target="_blank" rel="noopener noreferrer">{esc(s["title"])}</a><span class="dot">●</span>'
@@ -420,14 +420,14 @@ def render(stories_by_cat, weather, now, briefing=None):
     else:
         weather_body = '<p class="weather-now">Valletta forecast is temporarily unavailable. It will return on the next hourly update.</p>'
 
-    briefing_html = ""
-    if briefing and briefing.get("stories"):
+    def brief_cards(stories):
         items = []
-        for b in briefing["stories"]:
+        for b in stories:
             sources = " · ".join(
                 f'<a href="{esc(src.get("url",""))}" target="_blank" rel="noopener noreferrer">{esc(src.get("name",""))}</a>'
                 for src in b.get("sources", []))
-            items.append(f"""<article class="brief-card">
+            search_text = (b.get('headline','') + ' ' + b.get('brief','') + ' ' + b.get('category','')).lower()
+            items.append(f"""<article class="brief-card" data-search="{esc(search_text)}">
               <p class="kicker" style="color:#b80000">{esc(b.get('category',''))} · {esc(b.get('status',''))}</p>
               <h3>{esc(b.get('headline',''))}</h3>
               <p class="brief-text">{esc(b.get('brief',''))}</p>
@@ -435,6 +435,10 @@ def render(stories_by_cat, weather, now, briefing=None):
               <p class="brief-meta"><strong>Still unconfirmed:</strong> {esc(b.get('unconfirmed',''))}</p>
               <p class="meta">Sources: {sources}</p>
             </article>""")
+        return items
+    briefing_html = ""
+    if briefing and briefing.get("stories"):
+        items = brief_cards(briefing["stories"])
         briefing_html = f"""
   <section class="section" data-section="Briefing" id="briefing">
     <h2 class="section-title" style="border-color:#b80000">Plutopress Verified Briefing</h2>
@@ -442,6 +446,21 @@ def render(stories_by_cat, weather, now, briefing=None):
     <div class="brief-grid">{''.join(items)}</div>
   </section>"""
 
+    archive_html = ""
+    if archive:
+        days = []
+        for day in archive[:30]:
+            if not day.get("stories"):
+                continue
+            cards = brief_cards(day["stories"])
+            days.append(f"""<details class="archive-day"><summary>{esc(day.get('edition',''))} · {len(cards)} briefs</summary><div class="brief-grid">{''.join(cards)}</div></details>""")
+        if days:
+            archive_html = f"""
+  <section class="section" data-section="Archive" id="archive">
+    <h2 class="section-title" style="border-color:#101828">Briefing Archive</h2>
+    <p class="brief-intro">Previous Plutopress Verified Briefings, kept for readers who want to look back.</p>
+    {''.join(days)}
+  </section>"""
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -523,7 +542,7 @@ footer{{background:#101828;margin-top:56px;padding:42px 0 50px;color:#d0d5dd;lin
 footer .wrap{{max-width:1180px}}
 footer .wordmark{{font-size:32px;color:#fff}}
 .hidden{{display:none!important}}
-.brief-intro{{color:#475467;font-size:16px;margin:-6px 0 20px}}
+.archive-day{{margin:14px 0;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;background:#fff}}.archive-day summary{{cursor:pointer;font-weight:700;font-size:17px}}.archive-day .brief-grid{{margin-top:14px}}.brief-intro{{color:#475467;font-size:16px;margin:-6px 0 20px}}
 .brief-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}}
 .brief-card{{background:linear-gradient(160deg,#fff,#fff7f7);border:1px solid #f0dede;border-radius:22px;padding:22px;box-shadow:0 10px 30px rgba(184,0,0,.07)}}
 .brief-card h3{{font-family:Georgia,serif;font-size:22px;line-height:1.25;margin:6px 0 10px}}
@@ -586,6 +605,7 @@ footer .wordmark{{font-size:32px;color:#fff}}
   </div>
 
   {briefing_html}
+  {archive_html}
 
   {''.join(sections)}
 
@@ -636,10 +656,13 @@ function apply(){{
     const cat=s.dataset.section;
     const hasCards=[...s.querySelectorAll('.card')].some(c=>!c.classList.contains('hidden'));
     const showWeather=cat==='Weather'&&!q&&(filter==='All'||filter==='Weather');
-    s.classList.toggle('hidden',!(hasCards||showWeather));
+    const briefCards=[...s.querySelectorAll('.brief-card')];
+    briefCards.forEach(c=>c.classList.toggle('hidden',!!q&&!c.dataset.search.includes(q)));
+    const showBriefing=cat==='Briefing'&&(filter==='All'||filter==='Briefing')&&briefCards.some(c=>!c.classList.contains('hidden'));
+    s.classList.toggle('hidden',!(hasCards||showWeather||showBriefing));
   }});
   hero.classList.toggle('hidden',filter!=='All'||!!q);
-  noResults.style.display=(visible===0&&filter!=='Weather')?'block':'none';
+  noResults.style.display=(visible===0&&filter!=='Weather'&&filter!=='Briefing'&&!document.querySelector('.brief-card:not(.hidden)'))?'block':'none';
 }}
 buttons.forEach(b=>b.addEventListener('click',()=>{{
   buttons.forEach(x=>x.classList.remove('active')); b.classList.add('active');
@@ -709,7 +732,14 @@ def main():
             briefing = json.loads(briefing_path.read_text(encoding="utf-8"))
         except Exception as exc:
             print(f"  ! briefing.json unreadable: {exc}", file=sys.stderr)
-    page = render(stories_by_cat, weather, now, briefing)
+    archive = None
+    archive_path = ROOT / "briefing-archive.json"
+    if archive_path.exists():
+        try:
+            archive = json.loads(archive_path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            print(f"  ! briefing-archive.json unreadable: {exc}", file=sys.stderr)
+    page = render(stories_by_cat, weather, now, briefing, archive)
     (ROOT / "index.html").write_text(page, encoding="utf-8")
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
