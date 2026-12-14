@@ -159,12 +159,25 @@ def parse_feed(data, source, category):
                     if child.get("rel") in (None, "alternate"):
                         link = child.get("href")
                         break
-        summary = clean_text(child_text(item, ("description", "summary", "subtitle")), 220)
+        raw_desc = child_text(item, ("description", "summary", "subtitle", "encoded"))
+        summary = clean_text(raw_desc, 520)
+        image = ""
+        for child in item.iter():
+            if local(child.tag) in ("content", "thumbnail", "enclosure"):
+                url = child.get("url") or ""
+                typ = (child.get("type") or "") + (child.get("medium") or "")
+                if url.startswith("http") and ("image" in typ or url.lower().split("?")[0].endswith((".jpg", ".jpeg", ".png", ".webp"))):
+                    image = url
+                    break
+        if not image:
+            m = re.search(r'<img[^>]+src=["\'](https?://[^"\']+)', raw_desc or "")
+            if m:
+                image = html.unescape(m.group(1))
         date_raw = child_text(item, ("pubdate", "published", "updated", "date"))
         if title and link.startswith("http"):
             stories.append({
                 "title": title, "link": link, "summary": summary,
-                "source": source, "category": category,
+                "source": source, "category": category, "image": image,
                 "published": parse_date(date_raw),
             })
     return stories
@@ -200,14 +213,14 @@ def fallback_stories(category):
             "link": home,
             "summary": f"Our live feed from {source} is temporarily unavailable. "
                        f"Tap to read the latest {category.lower()} news on the original portal.",
-            "source": source, "category": category, "published": None,
+            "source": source, "category": category, "published": None, "image": "",
         })
     if not out:
         out.append({
             "title": f"Latest {category} news",
             "link": "https://www.bbc.com/news",
             "summary": "Tap to read the latest headlines on the original portal.",
-            "source": "BBC News", "category": category, "published": None,
+            "source": "BBC News", "category": category, "published": None, "image": "",
         })
     return out
 
@@ -293,15 +306,26 @@ def card_html(s, now):
     when = time_ago(s["published"], now)
     meta = esc(s["source"]) + (f" · {when}" if when else "")
     summary = f'<p class="summary">{esc(s["summary"])}</p>' if s["summary"] else ""
+    if s.get("image"):
+        visual = (f'<button class="card-img-btn" type="button" aria-label="Read summary">'
+                  f'<img class="card-img" src="{esc(s["image"])}" alt="" loading="lazy" '
+                  f'referrerpolicy="no-referrer" onerror="this.closest(\'.card\').classList.add(\'no-img\');this.remove()">'
+                  f'<span class="img-badge" style="background:{colour}">{esc(s["category"])}</span></button>')
+    else:
+        visual = f'<div class="tile" style="background:{colour}"><span>{esc(s["category"])}</span></div>'
     return f"""<article class="card" data-category="{esc(s['category'])}"
+      data-title="{esc(s['title'])}" data-summary="{esc(s['summary'])}"
+      data-source="{esc(s['source'])}" data-link="{esc(s['link'])}"
+      data-image="{esc(s.get('image',''))}" data-when="{esc(when)}"
       data-search="{esc((s['title'] + ' ' + s['source'] + ' ' + s['category']).lower())}">
-      <div class="tile" style="background:{colour}"><span>{esc(s['category'])}</span></div>
+      {visual}
       <div class="card-body">
         <p class="kicker" style="color:{colour}">{esc(s['category'])}</p>
-        <h3><a href="{esc(s['link'])}" target="_blank" rel="noopener noreferrer">{esc(s['title'])}</a></h3>
+        <h3><a href="{esc(s['link'])}" class="open-story">{esc(s['title'])}</a></h3>
         {summary}
         <p class="meta">{meta}</p>
-        <a class="read" href="{esc(s['link'])}" target="_blank" rel="noopener noreferrer">Read at {esc(s['source'])} →</a>
+        <div class="card-actions"><button class="read-btn open-story-btn" type="button">Read summary</button>
+        <a class="read" href="{esc(s['link'])}" target="_blank" rel="noopener noreferrer">Full story at {esc(s['source'])} →</a></div>
       </div>
     </article>"""
 
@@ -432,6 +456,26 @@ footer{{background:#101828;margin-top:56px;padding:42px 0 50px;color:#d0d5dd;lin
 footer .wrap{{max-width:1180px}}
 footer .wordmark{{font-size:32px;color:#fff}}
 .hidden{{display:none!important}}
+.card-img-btn{{position:relative;display:block;width:100%;padding:0;border:0;background:#f2f4f7;cursor:pointer}}
+.card-img{{display:block;width:100%;height:190px;object-fit:cover}}
+.img-badge{{position:absolute;left:14px;bottom:14px;color:#fff;font-weight:800;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;padding:6px 10px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.25)}}
+.summary{{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}}
+.card-actions{{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}}
+.read-btn{{font:inherit;font-weight:750;font-size:14px;color:#fff;background:#b80000;border:0;border-radius:999px;padding:8px 14px;cursor:pointer}}
+.read-btn:hover{{background:#d60000}}
+.modal-backdrop{{position:fixed;inset:0;background:rgba(16,24,40,.62);backdrop-filter:blur(6px);z-index:50;display:none;align-items:flex-end;justify-content:center}}
+.modal-backdrop.open{{display:flex}}
+.modal{{background:#fff;width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.3)}}
+@media(min-width:700px){{.modal-backdrop{{align-items:center;padding:24px}}.modal{{border-radius:26px}}}}
+.modal img.hero-img{{width:100%;height:min(360px,45vh);object-fit:cover;display:block}}
+.modal-body{{padding:26px 28px 32px}}
+.modal .kicker{{color:#b80000}}
+.modal h2{{font-family:Georgia,serif;font-size:clamp(26px,4.5vw,38px);line-height:1.15;margin:8px 0 12px}}
+.modal .full-summary{{font-size:17.5px;line-height:1.7;color:#344054}}
+.modal-close{{position:sticky;top:14px;float:right;margin:14px 14px 0 0;width:40px;height:40px;border-radius:50%;border:0;background:rgba(16,24,40,.82);color:#fff;font-size:20px;cursor:pointer;z-index:2}}
+.modal .read{{display:inline-block;background:#b80000;color:#fff;padding:12px 18px;border-radius:999px;margin-top:14px}}
+.modal .read:hover{{background:#d60000;text-decoration:none}}
+
 @media(max-width:820px){{.hero{{grid-template-columns:1fr}}.updated{{display:none}}}}
 </style>
 </head>
@@ -481,6 +525,20 @@ footer .wordmark{{font-size:32px;color:#fff}}
   Plutopress does not copy full articles.</p>
   <p>© {now.year} Plutopress · plutopress.news · Updated hourly · Last updated {esc(updated)}</p>
 </div></footer>
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <article class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <img class="hero-img" id="modalImg" alt="" referrerpolicy="no-referrer">
+    <div class="modal-body">
+      <p class="kicker" id="modalKicker"></p>
+      <h2 id="modalTitle"></h2>
+      <p class="meta" id="modalMeta"></p>
+      <p class="full-summary" id="modalSummary"></p>
+      <a class="read" id="modalLink" href="#" target="_blank" rel="noopener noreferrer">Read the full story at the original publisher →</a>
+      <p class="meta">Summary and photo via the publisher's news feed. Full article © its publisher.</p>
+    </div>
+  </article>
+</div>
 <script>
 const buttons=[...document.querySelectorAll('.nav-btn')];
 const cards=[...document.querySelectorAll('.card')];
@@ -511,6 +569,27 @@ buttons.forEach(b=>b.addEventListener('click',()=>{{
   window.scrollTo({{top:0,behavior:'smooth'}});
 }}));
 search.addEventListener('input',apply);
+const backdrop=document.getElementById('modalBackdrop');
+function openStory(card){{
+  document.getElementById('modalKicker').textContent=card.dataset.category;
+  document.getElementById('modalTitle').textContent=card.dataset.title;
+  document.getElementById('modalMeta').textContent=card.dataset.source+(card.dataset.when?' · '+card.dataset.when:'');
+  document.getElementById('modalSummary').textContent=card.dataset.summary||'Open the full story at the original publisher for the details.';
+  const link=document.getElementById('modalLink');
+  link.href=card.dataset.link;
+  link.textContent='Read the full story at '+card.dataset.source+' →';
+  const img=document.getElementById('modalImg');
+  if(card.dataset.image){{img.src=card.dataset.image;img.style.display='block';}}else{{img.removeAttribute('src');img.style.display='none';}}
+  backdrop.classList.add('open');document.body.style.overflow='hidden';
+}}
+function closeStory(){{backdrop.classList.remove('open');document.body.style.overflow='';}}
+cards.forEach(c=>{{
+  c.querySelectorAll('.open-story,.open-story-btn,.card-img-btn').forEach(el=>el.addEventListener('click',e=>{{e.preventDefault();openStory(c);}}));
+}});
+document.getElementById('modalClose').addEventListener('click',closeStory);
+backdrop.addEventListener('click',e=>{{if(e.target===backdrop)closeStory();}});
+document.addEventListener('keydown',e=>{{if(e.key==='Escape')closeStory();}});
+
 </script>
 </body>
 </html>
