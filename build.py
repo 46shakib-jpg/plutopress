@@ -425,6 +425,13 @@ def render(stories_by_cat, weather, now, briefing=None, archive=None):
               {trust_html}
               {timeline_html}
               <p class="meta">Sources: {sources}</p>
+              <div class="share-row" data-headline="{esc(b.get('headline',''))}">
+                <span>Share:</span>
+                <button type="button" class="share-btn" data-share="whatsapp">WhatsApp</button>
+                <button type="button" class="share-btn" data-share="facebook">Facebook</button>
+                <button type="button" class="share-btn" data-share="x">X</button>
+                <button type="button" class="share-btn" data-share="copy">Copy link</button>
+              </div>
             </article>""")
         return items
     briefing_html = ""
@@ -534,7 +541,7 @@ footer{{background:#101828;margin-top:56px;padding:42px 0 50px;color:#d0d5dd;lin
 footer .wrap{{max-width:1180px}}
 footer .wordmark{{font-size:32px;color:#fff}}
 .hidden{{display:none!important}}
-.archive-day{{margin:14px 0;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;background:#fff}}.archive-day summary{{cursor:pointer;font-weight:700;font-size:17px}}.archive-day .brief-grid{{margin-top:14px}}.trust{{margin:12px 0 4px;font-size:13px;font-weight:700;color:#475467}}.trust-bar{{height:8px;background:#f1f5f9;border-radius:99px;margin-top:6px;overflow:hidden}}.trust-bar i{{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#16a34a);border-radius:99px}}.timeline{{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 14px;margin:12px 0}}.timeline-title{{margin:0 0 6px;font-weight:800;color:#9a3412}}.timeline ul{{margin:0;padding-left:18px}}.timeline li{{margin:4px 0}}.audio-brief{{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#101828;color:#fff;border-radius:16px;padding:14px 18px;margin:0 0 20px}}.audio-btn{{background:#b80000;color:#fff;border:0;border-radius:99px;padding:10px 20px;font-weight:800;cursor:pointer;font-size:15px}}.brief-intro{{color:#475467;font-size:16px;margin:-6px 0 20px}}
+.archive-day{{margin:14px 0;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;background:#fff}}.archive-day summary{{cursor:pointer;font-weight:700;font-size:17px}}.archive-day .brief-grid{{margin-top:14px}}.trust{{margin:12px 0 4px;font-size:13px;font-weight:700;color:#475467}}.trust-bar{{height:8px;background:#f1f5f9;border-radius:99px;margin-top:6px;overflow:hidden}}.trust-bar i{{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#16a34a);border-radius:99px}}.timeline{{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 14px;margin:12px 0}}.timeline-title{{margin:0 0 6px;font-weight:800;color:#9a3412}}.timeline ul{{margin:0;padding-left:18px}}.timeline li{{margin:4px 0}}.audio-brief{{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#101828;color:#fff;border-radius:16px;padding:14px 18px;margin:0 0 20px}}.audio-btn{{background:#b80000;color:#fff;border:0;border-radius:99px;padding:10px 20px;font-weight:800;cursor:pointer;font-size:15px}}.share-row{{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;font-size:13px;font-weight:700;color:#475467}}.share-btn{{border:1px solid #e5e7eb;background:#fff;border-radius:99px;padding:7px 14px;font-weight:700;cursor:pointer;font-size:13px}}.share-btn:hover{{background:#b80000;color:#fff;border-color:#b80000}}.brief-intro{{color:#475467;font-size:16px;margin:-6px 0 20px}}
 .brief-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}}
 .brief-card{{background:linear-gradient(160deg,#fff,#fff7f7);border:1px solid #f0dede;border-radius:22px;padding:22px;box-shadow:0 10px 30px rgba(184,0,0,.07)}}
 .brief-card h3{{font-family:Georgia,serif;font-size:22px;line-height:1.25;margin:6px 0 10px}}
@@ -658,6 +665,16 @@ buttons.forEach(b=>b.addEventListener('click',()=>{{
   window.scrollTo({{top:0,behavior:'smooth'}});
 }}));
 search.addEventListener('input',apply);
+document.querySelectorAll('.share-btn').forEach(btn=>btn.addEventListener('click',async()=>{{
+  const row=btn.closest('.share-row');const headline=row.dataset.headline;
+  const url='https://plutopress.news/#briefing';
+  const text=headline+' — Plutopress Verified Briefing';
+  const kind=btn.dataset.share;
+  if(kind==='whatsapp')window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url),'_blank');
+  else if(kind==='facebook')window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url)+'&quote='+encodeURIComponent(text),'_blank');
+  else if(kind==='x')window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url),'_blank');
+  else if(kind==='copy'){{try{{await navigator.clipboard.writeText(text+' '+url);btn.textContent='Copied ✓';setTimeout(()=>btn.textContent='Copy link',2000);}}catch(e){{prompt('Copy this link:',url);}}}}
+}}));
 const audioBtn=document.getElementById('audioBtn');
 if(audioBtn){{const heads=[...document.querySelectorAll('#briefing .brief-card h3')].slice(0,5).map(h=>h.textContent);
 audioBtn.addEventListener('click',()=>{{if(speechSynthesis.speaking){{speechSynthesis.cancel();audioBtn.textContent='▶ Play top stories';return;}}
