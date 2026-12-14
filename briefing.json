@@ -1,7 +1,203 @@
 {
-  "edition": "Plutopress Verified Briefing — Midday edition, Monday 14 December 2026",
-  "generated_at": "2026-12-14T13:34:53+01:00",
+  "edition": "Plutopress Verified Briefing — Evening edition, Monday 14 December 2026",
+  "generated_at": "2026-12-14T18:39:03+01:00",
   "stories": [
+    {
+      "headline": "Russia adds Christmas truce as three Ukraine holiday ceasefires are set",
+      "brief": "Russia's defence ministry said on Monday its forces will observe three holiday ceasefires in Ukraine, covering Western Christmas on 24 to 26 December, the New Year on 31 December to 2 January and Orthodox Christmas on 6 to 8 January. President Donald Trump told G20 leaders in Miami that the Christmas pause had only just been added, after last week's agreement on the other two. A record prisoner exchange of 1,702 people from each side is also expected this week. Fighting continued on Monday, and no wider peace deal has been agreed.",
+      "confirmed": "The three ceasefire windows announced by Russia's defence ministry and Trump's announcement of the added Christmas truce at the G20, reported by the Associated Press and The Times.",
+      "unconfirmed": "Whether Ukraine has formally accepted identical terms for every window, and whether the pauses will hold on the ground, remains to be tested; a full peace settlement is still unresolved.",
+      "category": "World",
+      "status": "Still developing",
+      "sources": [
+        {
+          "name": "Associated Press via Apprise",
+          "url": "https://apprise.news/article/russia-announces-3-holiday-ceasefires-in-ukraine-warning-it-will-respond-if-kyiv-a34e70fc5dca"
+        },
+        {
+          "name": "The Times",
+          "url": "https://www.thetimes.com/us/news-today/article/g20-summit-live-putin-appearance-andy-burnham-latest-news-v0vp0vw2d"
+        },
+        {
+          "name": "CNN",
+          "url": "https://www.cnn.com/2026/12/11/politics/trump-putin-holiday-ceasefire?cid=external-feeds_iluminar_meta"
+        }
+      ]
+    },
+    {
+      "headline": "China earthquake death toll rises to 62 as search largely ends",
+      "brief": "The death toll from Monday's early-morning earthquake in north-west China has risen to at least 62, with more than 120 people injured, officials said. The quake struck Huining county in Gansu province at 5.13am local time, toppling stone houses in freezing, snowy conditions and damaging nearly 6,400 homes. Provincial officials said search and rescue had largely concluded after two rounds, with 73 people rescued and 455 evacuated from some of the hardest-hit areas. President Xi Jinping, in Miami for the G20, ordered an exhaustive rescue effort and protection for survivors from the cold.",
+      "confirmed": "At least 62 dead, more than 120 injured, the 5.13am Huining epicentre and the rescue figures, reported by the Associated Press, CNN and NPR.",
+      "unconfirmed": "The final toll may still change, and agencies differ on magnitude: Chinese state media put it at 5.8 while the US Geological Survey measured 5.4.",
+      "category": "World",
+      "status": "Still developing",
+      "sources": [
+        {
+          "name": "NPR via WESA",
+          "url": "https://www.wesanews.org/national-international-news/2026-12-14/strong-earthquake-in-northwest-china-kills-at-least-62-as-rescuers-largely-complete-their-search"
+        },
+        {
+          "name": "CNN",
+          "url": "https://www.cnn.com/2026/12/14/china/china-earthquake-scores-killed-intl-hnk?cid=external-feeds_iluminar_meta"
+        },
+        {
+          "name": "Associated Press via TMJ4",
+          "url": "https://www.tmj4.com/science-and-tech/natural-disasters/strong-earthquake-in-northwest-china-kills-at-least-62-people"
+        }
+      ]
+    },
+    {
+      "headline": "Iran says it struck US drone centre at Kuwait air base",
+      "brief": "Iran's Revolutionary Guards said they attacked a communications centre used to guide American drones at Ali Al Salem air base in Kuwait early on Monday, in the first reported Iranian strike on Kuwait in weeks. Kuwait's military said its air defences were responding to a hostile drone attack, and its foreign ministry condemned the attack as a dangerous escalation and a violation of sovereignty. Tehran presented the strike as retaliation for a reported American airstrike late on Sunday on a telecommunications tower on Hengam Island in the Strait of Hormuz. Neither Kuwait nor the United States has confirmed damage at the base.",
+      "confirmed": "Iran's claim, Kuwait's air-defence response and Kuwait's condemnation, reported by Reuters and the Associated Press.",
+      "unconfirmed": "Whether the drone centre was hit or damaged, and the details of the reported Hengam Island strike, have not been independently confirmed.",
+      "category": "World",
+      "status": "Still developing",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/middle-east/irans-irgc-says-it-targeted-us-drone-communication-centre-kuwait-2026-12-14/"
+        },
+        {
+          "name": "Associated Press via WCIA",
+          "url": "https://www.wcia.com/news/national/ap-iran-claims-a-drone-attack-on-kuwaits-ali-al-salem-airbase-used-by-the-us-military/"
+        }
+      ]
+    },
+    {
+      "headline": "Saudi coalition says it foiled Houthi drone attack on Riyadh",
+      "brief": "The Saudi-led coalition said on Monday it thwarted an attempted Houthi drone attack on a civilian site in Riyadh, without naming the target. A loud boom was heard in the capital's central Olaya district and ambulances gathered outside the King Fahad National Library, near the Al Faisaliah Tower, a Reuters journalist reported. Earlier, Yemen's Iran-aligned Houthis said a Saudi airstrike on a hospital in Hodeidah province killed seven people and wounded nine. Saudi authorities had not commented on the hospital claim, which Reuters could not independently verify.",
+      "confirmed": "The coalition's interception claim and the boom and emergency response in central Riyadh, reported by Reuters; the Houthi hospital allegation was also reported by Reuters.",
+      "unconfirmed": "The intended Riyadh target, any damage or casualties there, and the Houthi hospital toll and attribution all remain unverified; the Houthis had not commented on the Riyadh incident.",
+      "category": "World",
+      "status": "Still developing",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/middle-east/saudi-led-coalition-says-it-thwarts-houthi-drone-attack-riyadh-civilian-site-2026-12-14/"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/middle-east/yemens-houthis-say-saudi-strike-on-hodeidah-hospital-kills-seven-people-2026-12-14/"
+        }
+      ]
+    },
+    {
+      "headline": "Putin questions Kyiv's legitimacy as Burnham condemns invasion at G20",
+      "brief": "Vladimir Putin used his video address to the G20 summit in Miami to question the legitimacy of Ukraine's authorities, saying there could be no referendum or peace deal without it being confirmed. Britain's prime minister, Andy Burnham, condemned the invasion unreservedly, said Britain would stand by Ukraine for as long as it takes, and argued Putin alone could end the killing, while stressing Britain does not seek Russia's strategic defeat. Ukraine's president, Volodymyr Zelenskyy, was not invited, which Donald Trump defended on the grounds that Ukraine is not a G20 member. Brazil's president, Luiz Inácio Lula da Silva, also criticised the exclusion of South Africa, a founding member.",
+      "confirmed": "Putin's legitimacy remarks, Burnham's condemnation and Lula's criticism of South Africa's exclusion, reported in The Times' live coverage, with the summit setting confirmed by Reuters.",
+      "unconfirmed": "Whether the exchanges move any peace negotiation forward is unclear; no summit agreement on Ukraine had been announced by Monday evening.",
+      "category": "Politics",
+      "status": "Still developing",
+      "sources": [
+        {
+          "name": "The Times",
+          "url": "https://www.thetimes.com/us/news-today/article/g20-summit-live-putin-appearance-andy-burnham-latest-news-v0vp0vw2d"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/us/trump-gathers-world-leaders-south-florida-g20-summit-2026-12-14/"
+        }
+      ]
+    },
+    {
+      "headline": "EU sanctions Iranian cyber unit over French supermarket attacks",
+      "brief": "The European Union has imposed sanctions on three Iranians linked to the Revolutionary Guards and one Iranian entity over October cyberattacks that crippled refrigeration at hundreds of French supermarkets. Hackers raised fridge and freezer temperatures as high as 50C, spoiling food and causing fires, with 700 supermarkets in France alone going offline and at least 15 fires reported. France's foreign minister, Jean-Noël Barrot, welcomed the decision in Brussels after a French investigation blamed Iran in November. The measures include asset freezes and travel bans.",
+      "confirmed": "The sanctions on three individuals and the Shahid Kaveh entity, and the October refrigeration attacks, reported by Reuters and the Associated Press.",
+      "unconfirmed": "The EU did not name other countries targeted by the wider campaign, and Iran's response to the new sanctions was not reported on Monday.",
+      "category": "Politics",
+      "status": "Confirmed by multiple sources",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/middle-east/eu-adopts-sanctions-against-iran-over-french-supermarket-cyber-attack-2026-12-14/"
+        },
+        {
+          "name": "Associated Press via Reflector",
+          "url": "https://www.reflector.com/news/national/eu-slaps-sanctions-on-iranian-state-actors-linked-to-cyberattacks-on-supermarkets/article_05fd1264-d362-5cc5-93fd-310ace6d92f8.html"
+        }
+      ]
+    },
+    {
+      "headline": "BP agrees $3.6bn sale of North Sea business to Serica",
+      "brief": "BP has agreed to sell its UK North Sea business to Serica Energy for up to $3.6 billion, ending more than 60 years of BP oil and gas production in British waters. Serica will pay about $2.45 billion on completion, expected by the end of 2027, plus up to $1.15 billion tied to production and project milestones. The sale covers the ETAP hub in the central North Sea and the Clair, Clair Ridge and Glen Lyon assets west of Shetland, and Serica expects the deal roughly to triple its production. Completion still needs government, regulatory and Serica shareholder approvals.",
+      "confirmed": "The up-to-$3.6 billion price, the $2.45 billion base payment and the assets included, reported by the Wall Street Journal, The Times and Reuters reporting via The Business Standard.",
+      "unconfirmed": "How much of the $1.15 billion contingent payment will ultimately be paid depends on future production and project milestones, and approvals are still pending.",
+      "category": "Business",
+      "status": "Confirmed by multiple sources",
+      "sources": [
+        {
+          "name": "Wall Street Journal",
+          "url": "https://www.wsj.com/business/energy-oil/bp-agrees-to-sell-u-k-north-sea-business-for-up-to-3-6-billion-c7a3f933"
+        },
+        {
+          "name": "The Times",
+          "url": "https://www.thetimes.com/business/companies-markets/article/bp-sells-north-sea-assets-in-36bn-deal-phwph57gn"
+        },
+        {
+          "name": "The Business Standard",
+          "url": "https://www.tbsnews.net/world/bp-sells-uk-oil-and-gas-fields-serica-36-billion-1633046"
+        }
+      ]
+    },
+    {
+      "headline": "AstraZeneca reportedly nears $10.5bn deal for obesity-drug maker Rhythm",
+      "brief": "AstraZeneca is close to buying Boston-based Rhythm Pharmaceuticals in a deal that could value it at more than $10.5 billion, according to reports citing people familiar with the talks. The Anglo-Swedish drugmaker is expected to pay about $130 a share in cash plus extra payments tied to future milestones, above its earlier reported offer of about $124 a share. Rhythm's drug Imcivree treats rare forms of obesity, including hypothalamic obesity, and an announcement could come this week. Neither company has confirmed the negotiations.",
+      "confirmed": "That multiple outlets, including the Wall Street Journal, Barron's and the Financial Times via other reporting, describe advanced talks at about $130 a share plus milestone payments.",
+      "unconfirmed": "The deal itself is unconfirmed: no agreement has been announced, the milestone terms are undisclosed, and the talks could still fall apart.",
+      "category": "Business",
+      "status": "Unconfirmed",
+      "sources": [
+        {
+          "name": "Wall Street Journal",
+          "url": "https://www.wsj.com/health/pharma/astrazeneca-nears-rhythm-deal-that-could-top-10-5-billion-29877e77"
+        },
+        {
+          "name": "Barron's",
+          "url": "https://www.barrons.com/articles/astrazeneca-nearing-deal-rhythm-obesity-market-wsj-a0735fd9"
+        },
+        {
+          "name": "Hindu BusinessLine",
+          "url": "https://www.thehindubusinessline.com/companies/astrazeneca-nears-105-billion-deal-for-rhythm-report-says/article71812718.ece"
+        }
+      ]
+    },
+    {
+      "headline": "Bitcoin slides below $47,000, on pace for worst December since 2013",
+      "brief": "Bitcoin fell below $47,000 on Monday, trading near $46,700 after a brief weekly rebound ended nine straight losing weeks. The cryptocurrency is down about 21% so far in December and roughly 63% below its October 2025 record near $126,200, after touching about $40,800 on 5 December, its lowest level since January 2024. American spot bitcoin funds took in $571.3 million last week after six weeks of withdrawals, offering some relief. If December's loss holds, it would be bitcoin's worst December since 2013.",
+      "confirmed": "Monday's fall below $47,000, the roughly 21% December decline and the $571.3 million of fund inflows last week, reported across market coverage of exchange and Farside Investors data.",
+      "unconfirmed": "Whether the rebound marks a bottom is unresolved, with central-bank decisions and American inflation data still due this week.",
+      "category": "Business",
+      "status": "Confirmed by multiple sources",
+      "sources": [
+        {
+          "name": "Pioneer Web3",
+          "url": "https://pioneerweb3.com/2026/12/14/bitcoin-slips-to-46660-after-a-2-5-weekly-gain-ends-nine-weeks-of-losses/"
+        },
+        {
+          "name": "CoinTrackerHub",
+          "url": "https://cointrackerhub.net/2026/12/14/bitcoin-slips-below-47000-after-nine-week-losing-streak-ends-etf-flows-turn-positive/"
+        }
+      ]
+    },
+    {
+      "headline": "Kohli breaks Tendulkar records but Sri Lanka chase down India",
+      "brief": "Virat Kohli scored 136 from 96 balls for his record-extending 56th one-day international century, yet India still lost Sunday's series opener to Sri Lanka in Visakhapatnam. Kohli's innings took him to 61 List A hundreds, passing Sachin Tendulkar's 60, and to 43 international centuries in India, another Tendulkar record. Rohit Sharma added 116 as India made 340, but Kusal Mendis hit 123 and Pavan Rathnayake 119 as Sri Lanka reached 341 for four with nearly eight overs to spare. The second match is in Bengaluru on Wednesday.",
+      "confirmed": "The six-wicket result, Kohli's 136 and 56th ODI hundred, and Mendis's and Rathnayake's centuries, reported by Reuters and MyKhel.",
+      "unconfirmed": "Nothing material is in dispute; the open question is whether India can level the three-match series in Bengaluru.",
+      "category": "Sport",
+      "status": "Confirmed by multiple sources",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/sports/cricket/mendis-rathnayake-power-sri-lanka-win-past-india-kohli-rohit-tons-go-vain-2026-12-13/"
+        },
+        {
+          "name": "MyKhel",
+          "url": "https://www.mykhel.com/cricket/india-vs-sri-lanka-1st-odi-list-of-milestones-broken-by-virat-kohli-in-vizag-461637.html"
+        }
+      ]
+    },
     {
       "headline": "Israel launches long-awaited state inquiry into October 7 failures",
       "brief": "Israel's new cabinet voted unanimously on Monday to set up a state commission of inquiry into the failures around Hamas's 7 October 2023 attack, in which about 1,200 people were killed and 251 taken hostage. Prime Minister Gadi Eisenkot, who took office last week, made the inquiry a campaign promise after Benjamin Netanyahu's government resisted one for three years. The five-member commission is to examine Gaza policy from 2014 to January 2026, including intelligence and readiness before the attack. Netanyahu's Likud party has attacked the commission as political and biased.",
