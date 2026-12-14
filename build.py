@@ -408,12 +408,22 @@ def render(stories_by_cat, weather, now, briefing=None, archive=None):
                 f'<a href="{esc(src.get("url",""))}" target="_blank" rel="noopener noreferrer">{esc(src.get("name",""))}</a>'
                 for src in b.get("sources", []))
             search_text = (b.get('headline','') + ' ' + b.get('brief','') + ' ' + b.get('category','')).lower()
+            n_src = len(b.get("sources", []))
+            status = b.get('status','')
+            score = min(100, 30 + 18 * n_src) if 'Confirmed' in status else min(80, 20 + 15 * n_src)
+            trust_html = f"""<div class="trust"><span>Trust Meter · cross-checked with {n_src} source{'s' if n_src != 1 else ''}</span><div class="trust-bar"><i style="width:{score}%"></i></div></div>"""
+            timeline_html = ""
+            if b.get("timeline"):
+                entries = "".join(f"<li><strong>{esc(t.get('time',''))}</strong> {esc(t.get('note',''))}</li>" for t in b["timeline"])
+                timeline_html = f"""<div class="timeline"><p class="timeline-title">What changed</p><ul>{entries}</ul></div>"""
             items.append(f"""<article class="brief-card" data-search="{esc(search_text)}">
               <p class="kicker" style="color:#b80000">{esc(b.get('category',''))} · {esc(b.get('status',''))}</p>
               <h3>{esc(b.get('headline',''))}</h3>
               <p class="brief-text">{esc(b.get('brief',''))}</p>
               <p class="brief-meta"><strong>Confirmed:</strong> {esc(b.get('confirmed',''))}</p>
               <p class="brief-meta"><strong>Still unconfirmed:</strong> {esc(b.get('unconfirmed',''))}</p>
+              {trust_html}
+              {timeline_html}
               <p class="meta">Sources: {sources}</p>
             </article>""")
         return items
@@ -424,6 +434,7 @@ def render(stories_by_cat, weather, now, briefing=None, archive=None):
   <section class="section" data-section="Briefing" id="briefing">
     <h2 class="section-title" style="border-color:#b80000">Plutopress Verified Briefing</h2>
     <p class="brief-intro">{esc(briefing.get('edition',''))} — cross-checked across top portals and written by Plutopress. Every claim links to its sources.</p>
+    <div class="audio-brief"><strong>🎧 60-second audio briefing</strong><button class="audio-btn" id="audioBtn" type="button">▶ Play top stories</button></div>
     <div class="brief-grid">{''.join(items)}</div>
   </section>"""
 
@@ -523,7 +534,7 @@ footer{{background:#101828;margin-top:56px;padding:42px 0 50px;color:#d0d5dd;lin
 footer .wrap{{max-width:1180px}}
 footer .wordmark{{font-size:32px;color:#fff}}
 .hidden{{display:none!important}}
-.archive-day{{margin:14px 0;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;background:#fff}}.archive-day summary{{cursor:pointer;font-weight:700;font-size:17px}}.archive-day .brief-grid{{margin-top:14px}}.brief-intro{{color:#475467;font-size:16px;margin:-6px 0 20px}}
+.archive-day{{margin:14px 0;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px;background:#fff}}.archive-day summary{{cursor:pointer;font-weight:700;font-size:17px}}.archive-day .brief-grid{{margin-top:14px}}.trust{{margin:12px 0 4px;font-size:13px;font-weight:700;color:#475467}}.trust-bar{{height:8px;background:#f1f5f9;border-radius:99px;margin-top:6px;overflow:hidden}}.trust-bar i{{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#16a34a);border-radius:99px}}.timeline{{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 14px;margin:12px 0}}.timeline-title{{margin:0 0 6px;font-weight:800;color:#9a3412}}.timeline ul{{margin:0;padding-left:18px}}.timeline li{{margin:4px 0}}.audio-brief{{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#101828;color:#fff;border-radius:16px;padding:14px 18px;margin:0 0 20px}}.audio-btn{{background:#b80000;color:#fff;border:0;border-radius:99px;padding:10px 20px;font-weight:800;cursor:pointer;font-size:15px}}.brief-intro{{color:#475467;font-size:16px;margin:-6px 0 20px}}
 .brief-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}}
 .brief-card{{background:linear-gradient(160deg,#fff,#fff7f7);border:1px solid #f0dede;border-radius:22px;padding:22px;box-shadow:0 10px 30px rgba(184,0,0,.07)}}
 .brief-card h3{{font-family:Georgia,serif;font-size:22px;line-height:1.25;margin:6px 0 10px}}
@@ -647,6 +658,13 @@ buttons.forEach(b=>b.addEventListener('click',()=>{{
   window.scrollTo({{top:0,behavior:'smooth'}});
 }}));
 search.addEventListener('input',apply);
+const audioBtn=document.getElementById('audioBtn');
+if(audioBtn){{const heads=[...document.querySelectorAll('#briefing .brief-card h3')].slice(0,5).map(h=>h.textContent);
+audioBtn.addEventListener('click',()=>{{if(speechSynthesis.speaking){{speechSynthesis.cancel();audioBtn.textContent='▶ Play top stories';return;}}
+const text='Welcome to the Plutopress sixty second briefing. Top stories: '+heads.join('. Next: ')+'. Every story is cross checked and linked to its sources on Plutopress.';
+const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=0.98;
+u.onend=()=>audioBtn.textContent='▶ Play top stories';
+audioBtn.textContent='⏹ Stop';speechSynthesis.speak(u);}});}}
 const backdrop=document.getElementById('modalBackdrop');
 function openStory(card){{
   document.getElementById('modalKicker').textContent=card.dataset.category;
@@ -719,6 +737,9 @@ def main():
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
     (dist / "index.html").write_text(page, encoding="utf-8")
+    audio = ROOT / "briefing-audio.mp3"
+    if audio.exists():
+        shutil.copyfile(audio, dist / "briefing-audio.mp3")
     cname = ROOT / "CNAME"
     if cname.exists():
         shutil.copyfile(cname, dist / "CNAME")
