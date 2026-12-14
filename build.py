@@ -374,7 +374,7 @@ def enrich_images(stories_by_cat):
                 futures[fut]["image"] = upgrade_image(better)
 
 
-def render(stories_by_cat, weather, now):
+def render(stories_by_cat, weather, now, briefing=None):
     all_stories = [s for cat in CATEGORIES for s in stories_by_cat[cat]]
     dated = [s for s in all_stories if s["published"]]
     latest = sorted(dated, key=lambda s: s["published"], reverse=True)[:10] or all_stories[:10]
@@ -419,6 +419,29 @@ def render(stories_by_cat, weather, now):
       <p class="meta">Forecast: {esc(weather["source"])} · <a href="{esc(weather["source_url"])}" target="_blank" rel="noopener noreferrer">{esc(weather["source_url"])}</a></p>"""
     else:
         weather_body = '<p class="weather-now">Valletta forecast is temporarily unavailable. It will return on the next hourly update.</p>'
+
+    briefing_html = ""
+    if briefing and briefing.get("stories"):
+        items = []
+        for b in briefing["stories"]:
+            sources = " · ".join(
+                f'<a href="{esc(src.get("url",""))}" target="_blank" rel="noopener noreferrer">{esc(src.get("name",""))}</a>'
+                for src in b.get("sources", []))
+            items.append(f"""<article class="brief-card">
+              <p class="kicker" style="color:#b80000">{esc(b.get('category',''))} · {esc(b.get('status',''))}</p>
+              <h3>{esc(b.get('headline',''))}</h3>
+              <p class="brief-text">{esc(b.get('brief',''))}</p>
+              <p class="brief-meta"><strong>Confirmed:</strong> {esc(b.get('confirmed',''))}</p>
+              <p class="brief-meta"><strong>Still unconfirmed:</strong> {esc(b.get('unconfirmed',''))}</p>
+              <p class="meta">Sources: {sources}</p>
+            </article>""")
+        briefing_html = f"""
+  <section class="section" data-section="Briefing" id="briefing">
+    <h2 class="section-title" style="border-color:#b80000">Plutopress Verified Briefing</h2>
+    <p class="brief-intro">{esc(briefing.get('edition',''))} — cross-checked across top portals and written by Plutopress. Every claim links to its sources.</p>
+    <div class="brief-grid">{''.join(items)}</div>
+  </section>"""
+
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -500,6 +523,15 @@ footer{{background:#101828;margin-top:56px;padding:42px 0 50px;color:#d0d5dd;lin
 footer .wrap{{max-width:1180px}}
 footer .wordmark{{font-size:32px;color:#fff}}
 .hidden{{display:none!important}}
+.brief-intro{{color:#475467;font-size:16px;margin:-6px 0 20px}}
+.brief-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}}
+.brief-card{{background:linear-gradient(160deg,#fff,#fff7f7);border:1px solid #f0dede;border-radius:22px;padding:22px;box-shadow:0 10px 30px rgba(184,0,0,.07)}}
+.brief-card h3{{font-family:Georgia,serif;font-size:22px;line-height:1.25;margin:6px 0 10px}}
+.brief-text{{color:#1d2939;line-height:1.65;font-size:15.5px}}
+.brief-meta{{color:#475467;font-size:13.5px;line-height:1.55}}
+.brief-card .meta a{{color:#b80000;font-weight:650;text-decoration:none}}
+.brief-card .meta a:hover{{text-decoration:underline}}
+
 .card-img-btn{{position:relative;display:block;width:100%;padding:0;border:0;background:#f2f4f7;cursor:pointer}}
 .card-img{{display:block;width:100%;height:190px;object-fit:cover}}
 .img-badge{{position:absolute;left:14px;bottom:14px;color:#fff;font-weight:800;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;padding:6px 10px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.25)}}
@@ -552,6 +584,8 @@ footer .wordmark{{font-size:32px;color:#fff}}
     </article>
     <aside class="latest"><h2>Latest headlines</h2><ol>{latest_html}</ol></aside>
   </div>
+
+  {briefing_html}
 
   {''.join(sections)}
 
@@ -668,7 +702,14 @@ def main():
     print(f"  {'✓' if weather['ok'] else '✗'} Weather       {weather['source']} Valletta")
 
     enrich_images(stories_by_cat)
-    page = render(stories_by_cat, weather, now)
+    briefing = None
+    briefing_path = ROOT / "briefing.json"
+    if briefing_path.exists():
+        try:
+            briefing = json.loads(briefing_path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            print(f"  ! briefing.json unreadable: {exc}", file=sys.stderr)
+    page = render(stories_by_cat, weather, now, briefing)
     (ROOT / "index.html").write_text(page, encoding="utf-8")
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
