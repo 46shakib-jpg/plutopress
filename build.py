@@ -330,6 +330,50 @@ def card_html(s, now):
     </article>"""
 
 
+def upgrade_image(url):
+    """Ask publisher image CDNs for a larger version where the URL allows it."""
+    if not url:
+        return url
+    url = re.sub(r"(ichef\.bbci\.co\.uk/ace/standard/)\d+/", r"\g<1>1024/", url)
+    url = re.sub(r"(ichef\.bbci\.co\.uk/news/)\d+/", r"\g<1>1024/", url)
+    return url
+
+
+def fetch_og_image(article_url):
+    """High-resolution preview image from the article page, if available."""
+    try:
+        req = urllib.request.Request(article_url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            head = resp.read(262144).decode("utf-8", "ignore")
+        m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', head)
+        if not m:
+            m = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']', head)
+        if m:
+            return html.unescape(m.group(1))
+    except Exception:
+        pass
+    return ""
+
+
+def enrich_images(stories_by_cat):
+    """Replace tiny feed thumbnails (e.g. Guardian 140px) with article og:images."""
+    jobs = []
+    for stories in stories_by_cat.values():
+        for story in stories:
+            img = story.get("image", "")
+            story["image"] = upgrade_image(img)
+            if "i.guim.co.uk" in img or (img and "width=140" in img):
+                jobs.append(story)
+    if not jobs:
+        return
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        futures = {pool.submit(fetch_og_image, st["link"]): st for st in jobs}
+        for fut in concurrent.futures.as_completed(futures):
+            better = fut.result()
+            if better.startswith("http"):
+                futures[fut]["image"] = upgrade_image(better)
+
+
 def render(stories_by_cat, weather, now):
     all_stories = [s for cat in CATEGORIES for s in stories_by_cat[cat]]
     dated = [s for s in all_stories if s["published"]]
@@ -623,6 +667,7 @@ def main():
     weather = fetch_weather()
     print(f"  {'✓' if weather['ok'] else '✗'} Weather       {weather['source']} Valletta")
 
+    enrich_images(stories_by_cat)
     page = render(stories_by_cat, weather, now)
     (ROOT / "index.html").write_text(page, encoding="utf-8")
     dist = ROOT / "dist"
