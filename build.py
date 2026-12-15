@@ -479,7 +479,7 @@ def render(jobs,now,report):
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"Plutopress Jobs","url":"https://plutopress.news/","potentialAction":{{"@type":"SearchAction","target":"https://plutopress.news/?q={{search_term_string}}","query-input":"required name=search_term_string"}}}}</script>
 <style>
 *{{box-sizing:border-box}}html{{scroll-behavior:smooth}}body{{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff;color:#17202a}}
-header{{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid #eee}}
+header{{background:#fff;border-bottom:1px solid #eee}}
 .bar{{max-width:1180px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:14px;justify-content:space-between}}
 .logo-main{{display:flex;align-items:center;gap:11px;font-family:Georgia,serif;font-size:1.55rem;font-weight:800;text-decoration:none;color:#17202a}}
 .globe{{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7a7a,#c40000 65%);color:#fff;display:grid;place-items:center;font-size:22px;box-shadow:0 8px 22px rgba(196,0,0,.28)}}
@@ -514,9 +514,9 @@ section.block{{max-width:1180px;margin:auto;padding:34px 20px 8px}}
 .flags-in{{max-width:1180px;margin:auto;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 .flag-btn{{border:1px solid #ead9c2;background:#fff;border-radius:999px;padding:8px 13px;font-weight:800;cursor:pointer;white-space:nowrap;font-size:.92rem;font-family:inherit}}
 .flag-btn .flag{{font-size:1.15rem;margin-right:5px}}.flag-btn.active{{background:#17202a;color:#fff;border-color:#17202a}}.flag-btn small{{opacity:.7}}
-nav.cats{{position:sticky;top:67px;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid #eee}}
-.nav-in{{max-width:1180px;margin:auto;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}}
-.nav-btn{{border:1px solid #e5e5e5;background:#fff;border-radius:999px;padding:9px 15px;font-weight:800;cursor:pointer;white-space:nowrap;font-family:inherit}}
+nav.cats{{background:#fff;border-bottom:1px solid #eee}}
+.nav-in{{max-width:1180px;margin:auto;padding:8px 14px;display:flex;gap:7px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}}.nav-in::-webkit-scrollbar{{display:none}}
+.nav-btn{{border:1px solid #e5e5e5;background:#fff;border-radius:999px;padding:7px 13px;font-weight:800;font-size:.9rem;cursor:pointer;white-space:nowrap;font-family:inherit}}
 .nav-btn.active{{background:#c40000;color:#fff;border-color:#c40000}}.nav-btn small{{opacity:.75}}
 .filters{{max-width:1180px;margin:auto;padding:16px 20px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}}
 .filters select{{border:1px solid #e5e5e5;background:#fff;border-radius:999px;padding:10px 14px;font:inherit;font-weight:800;cursor:pointer}}
@@ -577,15 +577,32 @@ footer a{{color:#ffb3b3;font-weight:800;text-decoration:none;margin:0 10px}}
 .footer-portals{{max-width:1080px;margin:26px auto 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;text-align:left}}
 .footer-portal b{{color:#fff;display:block;margin-bottom:8px}}.footer-portal a{{display:block;margin:5px 0;color:#ffb3b3}}
 @media(max-width:760px){{.portal-grid{{display:flex;overflow-x:auto;padding:4px 2px 18px;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory}}.portal-card{{flex:0 0 86%;scroll-snap-align:start}}.portal-btns{{grid-template-columns:1fr 1fr}}}}
-@media(max-width:760px){{.topnav a:not(.post-btn){{display:none}}.hero-search{{grid-template-columns:1fr}}.grid{{grid-template-columns:1fr}}nav.cats{{top:66px}}.logo-main{{font-size:1.3rem}}}}
+@media(max-width:760px){{.topnav a:not(.post-btn){{display:none}}.hero-search{{grid-template-columns:1fr}}.grid{{grid-template-columns:1fr}}
+.bar{{padding:7px 12px;gap:8px}}.globe{{width:34px;height:34px;font-size:18px}}.logo-main{{font-size:1.12rem;gap:8px}}
+.topnav{{gap:2px}}.topnav button{{padding:7px 8px;font-size:.92rem;white-space:nowrap}}.post-btn{{padding:8px 13px!important;white-space:nowrap;font-size:.92rem}}
+.filter-bar{{display:flex;align-items:center;gap:10px;max-width:1180px;margin:auto;padding:10px 16px 2px}}
+#filterToggle{{border:1px solid #f0dede;background:#fff5f5;color:#17202a;border-radius:999px;padding:9px 16px;font:inherit;font-weight:900;cursor:pointer}}
+#filterToggle[aria-expanded="true"]{{background:#c40000;color:#fff;border-color:#c40000}}
+#activeFilterText{{color:#778;font-weight:700;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.filters{{display:none;padding:12px 16px 6px}}
+.filters.open{{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:55vh;overflow-y:auto;-webkit-overflow-scrolling:touch}}
+.filters label{{grid-column:1/-1}}
+.filters select,.filters input{{width:100%;min-width:0;padding:10px 12px;font-size:.92rem}}
+#cityInput{{width:100%!important}}
+#filterDone{{display:block;grid-column:1/-1;border:0;background:#17202a;color:#fff;border-radius:999px;padding:12px;font:inherit;font-weight:900;cursor:pointer}}
+main{{padding-top:10px}}#jobs{{scroll-margin-top:8px}}}}
 
 :focus-visible{{outline:3px solid #c40000;outline-offset:2px}}
 .skip{{position:absolute;left:-999px}}.skip:focus{{left:12px;top:12px;background:#fff;padding:10px;z-index:99}}
-.filters{{position:sticky;top:118px;z-index:19;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);padding-bottom:12px;border-bottom:1px solid #f3e2e2}}
+.filter-bar{{display:none}}
+.filters{{padding-bottom:4px}}
+#filterDone{{display:none}}
 .filters input{{border:1px solid #e5e5e5;border-radius:999px;padding:10px 14px;font:inherit;font-weight:700}}
 .similar{{margin-top:18px;border-top:1px solid #eee;padding-top:12px}}.similar button{{display:block;width:100%;text-align:left;border:1px solid #f0dede;background:#fffafa;border-radius:14px;padding:11px 13px;margin:7px 0;font:inherit;font-weight:800;cursor:pointer}}
 .alert-cta{{background:linear-gradient(135deg,#17202a,#263645);color:#fff;border-radius:28px;padding:34px 26px;text-align:center}}
 .alert-cta a{{display:inline-block;background:#c40000;color:#fff;font-weight:900;text-decoration:none;padding:14px 26px;border-radius:999px;margin:6px}}
+#toTop{{position:fixed;right:16px;bottom:18px;z-index:40;width:46px;height:46px;border:0;border-radius:50%;background:#c40000;color:#fff;font-size:1.25rem;font-weight:900;cursor:pointer;box-shadow:0 12px 28px rgba(196,0,0,.35);opacity:0;pointer-events:none;transform:translateY(12px);transition:.25s}}
+#toTop.show{{opacity:1;pointer-events:auto;transform:none}}
 @media(prefers-reduced-motion:reduce){{*{{animation:none!important;transition:none!important;scroll-behavior:auto!important}}.ticker div{{animation:none!important}}}}
 </style></head><body>
 <a class="skip" href="#jobs">Skip to jobs</a>
@@ -621,7 +638,8 @@ footer a{{color:#ffb3b3;font-weight:800;text-decoration:none;margin:0 10px}}
 <section class="cta"><div class="alert-cta"><h2 style="font-family:Georgia,serif">🔔 Never miss your job</h2><p>Free job alerts by email — chef, nurse, driver, hotel and more, in your country.</p><a href="/alerts/">Get Free Job Alerts</a><a href="/employers/" style="background:#fff;color:#17202a">Employer? Post a Job</a></div></section>
 <div class="flags"><div class="flags-in">{flags}</div></div>
 <nav class="cats"><div class="nav-in">{nav}</div></nav>
-<div class="filters">
+<div class="filter-bar"><button id="filterToggle" aria-expanded="false" aria-controls="filtersPanel">⚙️ Filters <span id="filterCount"></span></button><span id="activeFilterText">Tap to filter jobs</span></div>
+<div class="filters" id="filtersPanel">
 <label>Filters:</label>
 <select id="typeSel"><option value="all">All types</option><option value="remote">🏠 Remote</option><option value="full-time">Full-time</option><option value="part-time">Part-time</option></select>
 <select id="dateSel"><option value="0">Any date</option><option value="1">Last 24 hours</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>
@@ -631,6 +649,7 @@ footer a{{color:#ffb3b3;font-weight:800;text-decoration:none;margin:0 10px}}
 <select id="visaSel" aria-label="Visa sponsorship"><option value="all">Visa: any</option><option value="yes">🛂 Visa / relocation mentioned</option></select>
 <select id="langSel" aria-label="Language"><option value="all">Language: any</option><option>English</option><option>German</option><option>French</option><option>Spanish</option><option>Italian</option><option>Dutch</option><option>Maltese</option><option>Polish</option><option>Portuguese</option></select>
 <select id="salaryMin" aria-label="Minimum salary amount"><option value="0">Salary amount: any</option><option value="1500">1,500+</option><option value="2500">2,500+</option><option value="4000">4,000+</option><option value="60000">60,000+ / year</option></select>
+<button id="filterDone" type="button">✓ Show jobs</button>
 </div>
 <main id="jobs"><div class="sec-head"><h2 id="title">Latest Jobs</h2><span id="count"></span></div>
 <div class="portal-links" id="portalLinks"></div><div class="grid" id="grid">{cards}</div>
@@ -643,6 +662,7 @@ footer a{{color:#ffb3b3;font-weight:800;text-decoration:none;margin:0 10px}}
 <p id="about-text">About: Plutopress Jobs is a job aggregator. We collect fresh job listings from trusted job websites and show a summary here. Plutopress is not the employer — always apply on the original website linked on each job. Never pay anyone to apply for a job.</p>
 <p id="privacy">Privacy: We do not collect your personal data on this page. Saved jobs are stored only in your own browser. When you tap Apply, you go to the original job website and their privacy policy applies.</p>
 <div class="footer-portals">{footer_portals}</div><p>Sources: {esc(sources)}.</p><p>Updated twice daily 07:00 &amp; 19:00 Malta time · {updated}</p></footer>
+<button id="toTop" aria-label="Back to top" title="Back to top">↑</button>
 <div class="modal-back" id="modalBack"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
 <button class="close" id="modalClose">✕</button>
 <p class="company" id="mCompany"></p><h2 id="mTitle"></h2>
@@ -722,8 +742,17 @@ function apply(){{
  document.getElementById('title').textContent=savedOnly?'♡ Saved Jobs':((cat==='All'?'Latest Jobs':cat+' Jobs')+(country!=='all'?' · '+country.replace(/\\b\\w/g,ch=>ch.toUpperCase()):''));
  document.getElementById('none').hidden=list.length>0;
  document.getElementById('more').style.display=list.length>limit?'block':'none';
- paintPortals();paintSaved();syncURL();
+ paintPortals();paintSaved();syncURL();paintFilterCount();
 }}
+function paintFilterCount(){{
+ const n=[typeSel.value!=='all',dateSel.value!=='0',salarySel.value!=='all',sortSel.value!=='new',!!cityInput.value.trim(),visaSel.value!=='all',langSel.value!=='all',salaryMin.value!=='0'].filter(Boolean).length;
+ const fc=document.getElementById('filterCount');if(fc)fc.textContent=n?'('+n+' on)':'';
+ const at=document.getElementById('activeFilterText');if(at)at.textContent=n?n+' filter'+(n>1?'s':'')+' on':'Tap to filter jobs';
+}}
+const filterToggle=document.getElementById('filterToggle'),filtersPanel=document.getElementById('filtersPanel');
+if(filterToggle)filterToggle.onclick=()=>{{const open=filtersPanel.classList.toggle('open');filterToggle.setAttribute('aria-expanded',open);}};
+const filterDone=document.getElementById('filterDone');
+if(filterDone)filterDone.onclick=()=>{{filtersPanel.classList.remove('open');filterToggle.setAttribute('aria-expanded','false');goJobs();}};
 function setCat(c){{cat=c;catSel.value=c;limit=60;document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.filter===c));apply();}}
 function setCountry(c){{country=c;countrySel.value=c;limit=60;document.querySelectorAll('.flag-btn').forEach(x=>x.classList.toggle('active',x.dataset.country===c));ensureCountry(c);apply();}}
 function goJobs(){{document.getElementById('jobs').scrollIntoView({{behavior:'smooth'}});}}
@@ -815,6 +844,9 @@ async function boot(){{
 boot();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{{}});
 paintSaved();
+const toTop=document.getElementById('toTop');
+addEventListener('scroll',()=>toTop.classList.toggle('show',scrollY>700),{{passive:true}});
+toTop.onclick=()=>scrollTo({{top:0,behavior:'smooth'}});
 </script></body></html>"""
 
 def main():
