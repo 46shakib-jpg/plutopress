@@ -300,34 +300,34 @@ def card(j,now,featured=False):
       <div class="card-foot"><span>via {esc(j['source'])}</span><span class="foot-btns"><button class="details">Details</button><a href="{esc(j['link'])}" target="_blank" rel="noopener">Apply →</a></span></div></article>'''
 
 PORTALS={
-"Malta":[("Alfred Jobs","https://alfred.com.mt"),("Jobsplus","https://jobsplus.gov.mt"),("Keepmeposted","https://keepmeposted.com.mt")],
-"Germany":[("Arbeitsagentur","https://www.arbeitsagentur.de/jobsuche"),("StepStone","https://www.stepstone.de"),("Indeed DE","https://de.indeed.com")],
-"United Kingdom":[("Reed","https://www.reed.co.uk"),("Totaljobs","https://www.totaljobs.com"),("Indeed UK","https://uk.indeed.com")],
-"France":[("France Travail","https://www.francetravail.fr"),("Indeed FR","https://fr.indeed.com"),("HelloWork","https://www.hellowork.com")],
-"Italy":[("Indeed IT","https://it.indeed.com"),("InfoJobs IT","https://www.infojobs.it"),("Randstad IT","https://www.randstad.it")],
-"Spain":[("InfoJobs","https://www.infojobs.net"),("Indeed ES","https://es.indeed.com"),("SEPE","https://www.sepe.es")],
-"Netherlands":[("Indeed NL","https://nl.indeed.com"),("Nationale Vacaturebank","https://www.nationalevacaturebank.nl"),("Werk.nl","https://www.werk.nl")],
-"Ireland":[("IrishJobs","https://www.irishjobs.ie"),("Jobs.ie","https://www.jobs.ie"),("Indeed IE","https://ie.indeed.com")],
-"UAE":[("Bayt","https://www.bayt.com/en/uae/jobs/"),("Naukrigulf","https://www.naukrigulf.com"),("Indeed AE","https://ae.indeed.com")],
-"Canada":[("Job Bank","https://www.jobbank.gc.ca"),("Indeed CA","https://ca.indeed.com"),("Workopolis","https://www.workopolis.com")],
-"Australia":[("SEEK","https://www.seek.com.au"),("Indeed AU","https://au.indeed.com"),("Jora","https://au.jora.com")],
-"USA":[("Indeed","https://www.indeed.com"),("LinkedIn Jobs","https://www.linkedin.com/jobs"),("USAJobs","https://www.usajobs.gov")],
-"Switzerland":[("jobs.ch","https://www.jobs.ch"),("Indeed CH","https://ch.indeed.com")],
-"Austria":[("AMS","https://www.ams.at"),("karriere.at","https://www.karriere.at")],
-"Belgium":[("VDAB","https://www.vdab.be"),("Indeed BE","https://be.indeed.com")],
-"Sweden":[("Arbetsförmedlingen","https://arbetsformedlingen.se/platsbanken"),("Indeed SE","https://se.indeed.com")],
-"Norway":[("NAV","https://www.nav.no"),("Finn Jobb","https://www.finn.no/job")],
-"Denmark":[("Jobnet","https://jobnet.dk"),("Indeed DK","https://dk.indeed.com")],
-"Finland":[("Työmarkkinatori","https://tyomarkkinatori.fi"),("Duunitori","https://duunitori.fi")],
-"Poland":[("Pracuj.pl","https://www.pracuj.pl"),("Indeed PL","https://pl.indeed.com")],
-"Portugal":[("Net-Empregos","https://www.net-empregos.com"),("Indeed PT","https://pt.indeed.com")],
-"New Zealand":[("SEEK NZ","https://www.seek.co.nz"),("Trade Me Jobs","https://www.trademe.co.nz/a/jobs")],
-"Qatar":[("Bayt Qatar","https://www.bayt.com/en/qatar/jobs/"),("Naukrigulf","https://www.naukrigulf.com")],
-"Saudi Arabia":[("Bayt Saudi","https://www.bayt.com/en/saudi-arabia/jobs/"),("Naukrigulf","https://www.naukrigulf.com")],
-"Singapore":[("MyCareersFuture","https://www.mycareersfuture.gov.sg"),("JobStreet","https://sg.jobstreet.com")],
-"Japan":[("Indeed JP","https://jp.indeed.com"),("GaijinPot Jobs","https://jobs.gaijinpot.com")],
-"South Korea":[("Saramin","https://www.saramin.co.kr"),("JobKorea","https://www.jobkorea.co.kr")],
-"Remote":[("Remote OK","https://remoteok.com"),("We Work Remotely","https://weworkremotely.com"),("Remotive","https://remotive.com")],
+"Malta":[("Alfred Jobs","https://alfred.com.mt","🏨 Hospitality + all"),("Jobsplus","https://jobsplus.gov.mt","🏛️ Official"),("Keepmeposted","https://keepmeposted.com.mt","💼 All jobs"),("MaltaPark Jobs","https://www.maltapark.com/jobs","💼 All jobs"),("EURES Malta","https://eures.europa.eu","🇪🇺 Europe"),("LinkedIn Malta","https://www.linkedin.com/jobs","💼 All jobs"),("Careerjet Malta","https://www.careerjet.com.mt","💼 All jobs")],
+"Germany":[("Arbeitsagentur","https://www.arbeitsagentur.de/jobsuche","🏛️ Official"),("StepStone","https://www.stepstone.de","💼 All jobs"),("Indeed DE","https://de.indeed.com","💼 All jobs"),("Monster DE","https://www.monster.de","💼 All jobs"),("XING Jobs","https://www.xing.com/jobs","💼 All jobs"),("Jobware","https://www.jobware.de","💼 All jobs"),("Hotelcareer","https://www.hotelcareer.de","🏨 Hospitality"),("Medi-Karriere","https://www.medi-karriere.de","🩺 Healthcare"),("heise Jobs","https://jobs.heise.de","💻 IT")],
+"United Kingdom":[("Reed","https://www.reed.co.uk","💼 All jobs"),("Totaljobs","https://www.totaljobs.com","💼 All jobs"),("Indeed UK","https://uk.indeed.com","💼 All jobs"),("CV-Library","https://www.cv-library.co.uk","💼 All jobs"),("Jobsite","https://www.jobsite.co.uk","💼 All jobs"),("NHS Jobs","https://www.jobs.nhs.uk","🩺 Healthcare"),("The Caterer","https://www.thecaterer.com","🏨 Hospitality"),("CWJobs","https://www.cwjobs.co.uk","💻 IT")],
+"France":[("France Travail","https://www.francetravail.fr","🏛️ Official"),("Indeed FR","https://fr.indeed.com","💼 All jobs"),("HelloWork","https://www.hellowork.com","💼 All jobs"),("Apec","https://www.apec.fr","👔 Executives"),("Monster FR","https://www.monster.fr","💼 All jobs"),("Leboncoin Emploi","https://www.leboncoin.fr/emploi/offres","💼 All jobs"),("L'Hôtellerie Restauration","https://www.lhotellerie-restauration.fr","🏨 Hospitality")],
+"Italy":[("Indeed IT","https://it.indeed.com","💼 All jobs"),("InfoJobs IT","https://www.infojobs.it","💼 All jobs"),("Randstad IT","https://www.randstad.it","💼 All jobs"),("Monster IT","https://www.monster.it","💼 All jobs"),("Subito Lavoro","https://www.subito.it/annunci-italia/vendita/offerte-lavoro/","💼 All jobs"),("Bakeca Lavoro","https://www.bakeca.it/annunci/offro-lavoro/","💼 All jobs"),("Job in Tourism","https://www.jobintourism.it","🏨 Hospitality")],
+"Spain":[("InfoJobs","https://www.infojobs.net","💼 All jobs"),("Indeed ES","https://es.indeed.com","💼 All jobs"),("SEPE","https://www.sepe.es","🏛️ Official"),("Turijobs","https://www.turijobs.com","🏨 Hospitality"),("Hosteleo","https://hosteleo.com","🏨 Hospitality"),("Randstad ES","https://www.randstad.es","💼 All jobs"),("Tecnoempleo","https://www.tecnoempleo.com","💻 IT"),("Jobatus","https://www.jobatus.es","💼 All jobs")],
+"Netherlands":[("Indeed NL","https://nl.indeed.com","💼 All jobs"),("Nationale Vacaturebank","https://www.nationalevacaturebank.nl","💼 All jobs"),("Werk.nl","https://www.werk.nl","🏛️ Official"),("Monsterboard","https://www.monsterboard.nl","💼 All jobs"),("Intermediair","https://www.intermediair.nl","👔 Professional"),("Jobbird NL","https://www.jobbird.com/nl","💼 All jobs"),("Zorgwerk","https://www.zorgwerk.nl","🩺 Healthcare")],
+"Ireland":[("IrishJobs","https://www.irishjobs.ie","💼 All jobs"),("Jobs.ie","https://www.jobs.ie","💼 All jobs"),("Indeed IE","https://ie.indeed.com","💼 All jobs"),("Recruit Ireland","https://www.recruitireland.com","💼 All jobs"),("PublicJobs","https://www.publicjobs.ie","🏛️ Official"),("HealthcareJobs.ie","https://www.healthcarejobs.ie","🩺 Healthcare")],
+"UAE":[("Bayt UAE","https://www.bayt.com/en/uae/jobs/","💼 All jobs"),("Naukrigulf","https://www.naukrigulf.com","💼 All jobs"),("Indeed AE","https://ae.indeed.com","💼 All jobs"),("GulfTalent","https://www.gulftalent.com","💼 All jobs"),("Dubizzle Jobs","https://dubai.dubizzle.com/jobs/","💼 All jobs"),("CatererGlobal","https://www.catererglobal.com","🏨 Hospitality")],
+"Canada":[("Job Bank","https://www.jobbank.gc.ca","🏛️ Official"),("Indeed CA","https://ca.indeed.com","💼 All jobs"),("Workopolis","https://www.workopolis.com","💼 All jobs"),("Eluta","https://www.eluta.ca","💼 All jobs"),("Jobboom","https://www.jobboom.com","💼 All jobs"),("CharityVillage","https://charityvillage.com","❤️ Non-profit")],
+"Australia":[("SEEK","https://www.seek.com.au","💼 All jobs"),("Indeed AU","https://au.indeed.com","💼 All jobs"),("Jora","https://au.jora.com","💼 All jobs"),("CareerOne","https://www.careerone.com.au","💼 All jobs"),("APS Jobs","https://www.apsjobs.gov.au","🏛️ Official"),("EthicalJobs","https://www.ethicaljobs.com.au","❤️ Non-profit")],
+"USA":[("Indeed","https://www.indeed.com","💼 All jobs"),("LinkedIn Jobs","https://www.linkedin.com/jobs","💼 All jobs"),("USAJobs","https://www.usajobs.gov","🏛️ Official"),("ZipRecruiter","https://www.ziprecruiter.com","💼 All jobs"),("Glassdoor","https://www.glassdoor.com/Job/index.htm","💼 All jobs"),("Dice","https://www.dice.com","💻 IT"),("Idealist","https://www.idealist.org","❤️ Non-profit")],
+"Switzerland":[("jobs.ch","https://www.jobs.ch","💼 All jobs"),("Indeed CH","https://ch.indeed.com","💼 All jobs"),("JobScout24","https://www.jobscout24.ch","💼 All jobs"),("jobup.ch","https://www.jobup.ch","💼 All jobs")],
+"Austria":[("AMS","https://www.ams.at","🏛️ Official"),("karriere.at","https://www.karriere.at","💼 All jobs"),("StepStone AT","https://www.stepstone.at","💼 All jobs"),("Indeed AT","https://at.indeed.com","💼 All jobs")],
+"Belgium":[("VDAB","https://www.vdab.be","🏛️ Official"),("Indeed BE","https://be.indeed.com","💼 All jobs"),("StepStone BE","https://www.stepstone.be","💼 All jobs"),("Jobat","https://www.jobat.be","💼 All jobs")],
+"Sweden":[("Arbetsförmedlingen","https://arbetsformedlingen.se/platsbanken","🏛️ Official"),("Indeed SE","https://se.indeed.com","💼 All jobs"),("Monster SE","https://www.monster.se","💼 All jobs"),("Jobbsafari","https://www.jobbsafari.se","💼 All jobs")],
+"Norway":[("NAV","https://www.nav.no","🏛️ Official"),("Finn Jobb","https://www.finn.no/job","💼 All jobs"),("Indeed NO","https://no.indeed.com","💼 All jobs")],
+"Denmark":[("Jobnet","https://jobnet.dk","🏛️ Official"),("Indeed DK","https://dk.indeed.com","💼 All jobs"),("Jobindex","https://www.jobindex.dk","💼 All jobs")],
+"Finland":[("Työmarkkinatori","https://tyomarkkinatori.fi","🏛️ Official"),("Duunitori","https://duunitori.fi","💼 All jobs"),("Indeed FI","https://fi.indeed.com","💼 All jobs")],
+"Poland":[("Pracuj.pl","https://www.pracuj.pl","💼 All jobs"),("Indeed PL","https://pl.indeed.com","💼 All jobs"),("OLX Praca","https://www.olx.pl/praca/","💼 All jobs"),("Rocket Jobs","https://rocketjobs.pl","💻 IT")],
+"Portugal":[("Net-Empregos","https://www.net-empregos.com","💼 All jobs"),("Indeed PT","https://pt.indeed.com","💼 All jobs"),("Sapo Emprego","https://emprego.sapo.pt","💼 All jobs"),("Turijobs PT","https://www.turijobs.pt","🏨 Hospitality")],
+"New Zealand":[("SEEK NZ","https://www.seek.co.nz","💼 All jobs"),("Trade Me Jobs","https://www.trademe.co.nz/a/jobs","💼 All jobs"),("Indeed NZ","https://nz.indeed.com","💼 All jobs")],
+"Qatar":[("Bayt Qatar","https://www.bayt.com/en/qatar/jobs/","💼 All jobs"),("Naukrigulf","https://www.naukrigulf.com","💼 All jobs"),("GulfTalent Qatar","https://www.gulftalent.com/qatar/jobs","💼 All jobs")],
+"Saudi Arabia":[("Bayt Saudi","https://www.bayt.com/en/saudi-arabia/jobs/","💼 All jobs"),("Naukrigulf","https://www.naukrigulf.com","💼 All jobs"),("GulfTalent Saudi","https://www.gulftalent.com/saudi-arabia/jobs","💼 All jobs")],
+"Singapore":[("MyCareersFuture","https://www.mycareersfuture.gov.sg","🏛️ Official"),("JobStreet SG","https://sg.jobstreet.com","💼 All jobs"),("Indeed SG","https://sg.indeed.com","💼 All jobs"),("JobsDB SG","https://sg.jobsdb.com","💼 All jobs")],
+"Japan":[("Indeed JP","https://jp.indeed.com","💼 All jobs"),("GaijinPot Jobs","https://jobs.gaijinpot.com","🌍 English jobs"),("Daijob","https://www.daijob.com","🌍 Bilingual"),("Rikunabi","https://next.rikunabi.com","💼 All jobs")],
+"South Korea":[("Saramin","https://www.saramin.co.kr","💼 All jobs"),("JobKorea","https://www.jobkorea.co.kr","💼 All jobs"),("Indeed KR","https://kr.indeed.com","💼 All jobs")],
+"Remote":[("Remote OK","https://remoteok.com","🏠 Remote"),("We Work Remotely","https://weworkremotely.com","🏠 Remote"),("Remotive","https://remotive.com","🏠 Remote"),("Himalayas","https://himalayas.app","🏠 Remote"),("Jobicy","https://jobicy.com","🏠 Remote"),("Working Nomads","https://www.workingnomads.com","🏠 Remote"),("FlexJobs","https://www.flexjobs.com","🏠 Remote")],
 }
 
 def render(jobs,now,report):
@@ -341,7 +341,19 @@ def render(jobs,now,report):
         if name not in ("Remote","Malta"): ordered.append((name,flag,cnt))
     flags="".join(f'<button class="flag-btn{" active" if n=="All" else ""}" data-country="{esc(n.lower())}"><span class="flag">{f}</span>{esc(n)} <small>{cnt:,}</small></button>' for n,f,cnt in ordered)
     country_cards="".join(f'<button class="country-card" data-country="{esc(n.lower())}"><span class="bigflag">{f}</span><b>{esc(n)}</b><small>{cnt:,} jobs</small></button>' for n,f,cnt in ordered[1:])
-    portal_cards="".join(f'<div class="portal-card"><span class="bigflag">{dict((n,f) for n,f in [(x[0],x[1]) for x in COUNTRIES]).get(name,"🌍")}</span><b>{esc(name)}</b>'+"".join(f'<a href="{u}" target="_blank" rel="noopener">{esc(t)} ↗</a>' for t,u in links)+"</div>" for name,links in PORTALS.items())
+    flagmap={n:f for n,f,_ in COUNTRIES}; flagmap["Remote"]="🏠"
+    countmap={n:cnt for (n,f),cnt in cc.items()}
+    portal_order=sorted(PORTALS.items(),key=lambda kv:(kv[0]!="Malta",-countmap.get(kv[0],0),kv[0]))
+    def portal_btn(t,u,tag):
+        initial=esc(t[0].upper())
+        return f'<a class="portal-btn" href="{u}" target="_blank" rel="noopener"><span class="portal-logo">{initial}</span><span class="portal-name">{esc(t)}</span><small>{esc(tag)}</small><span class="portal-arrow">↗</span></a>'
+    portal_cards="".join(
+        f'<div class="portal-card"><div class="portal-head"><span class="bigflag">{flagmap.get(name,"🌍")}</span><div><b>{esc(name)}</b><small>{countmap.get(name,0):,} jobs on Plutopress · {len(links)} portals</small></div></div><div class="portal-btns">'
+        +"".join(portal_btn(t,u,tag) for t,u,tag in links)+"</div></div>"
+        for name,links in portal_order)
+    top_portals=[("🇲🇹 Malta","Alfred Jobs","https://alfred.com.mt"),("🇩🇪 Germany","StepStone","https://www.stepstone.de"),("🇬🇧 UK","Reed","https://www.reed.co.uk"),("🇫🇷 France","France Travail","https://www.francetravail.fr"),("🇮🇹 Italy","Indeed IT","https://it.indeed.com"),("🇪🇸 Spain","InfoJobs","https://www.infojobs.net"),("🇳🇱 Netherlands","Nationale Vacaturebank","https://www.nationalevacaturebank.nl"),("🇦🇪 UAE","Bayt","https://www.bayt.com/en/uae/jobs/"),("🇨🇦 Canada","Job Bank","https://www.jobbank.gc.ca"),("🇦🇺 Australia","SEEK","https://www.seek.com.au"),("🇺🇸 USA","Indeed","https://www.indeed.com"),("🏠 Remote","Remote OK","https://remoteok.com")]
+    top_portal_strip="".join(f'<a class="top-portal" href="{u}" target="_blank" rel="noopener"><span>{c}</span><b>{esc(t)} ↗</b></a>' for c,t,u in top_portals)
+    footer_portals="".join(f'<div class="footer-portal"><b>{flagmap.get(name,"🌍")} {esc(name)}</b>'+"".join(f'<a href="{u}" target="_blank" rel="noopener">{esc(t)}</a>' for t,u,tag in links[:5])+"</div>" for name,links in portal_order[:12])
     country_opts='<option value="all">🌍 All countries</option>'+"".join(f'<option value="{esc(n.lower())}">{f} {esc(n)} ({cnt:,})</option>' for n,f,cnt in ordered[1:])
     cat_opts='<option value="All">All categories</option>'+"".join(f'<option value="{c}">{ICONS[c]} {c} ({len(by[c]):,})</option>' for c in CATEGORIES)
     cat_cards="".join(f'<button class="cat-card" data-filter="{c}"><span class="cat-icon">{ICONS[c]}</span><b>{c}</b><small>{len(by[c]):,} jobs</small></button>' for c in CATEGORIES)
@@ -429,6 +441,34 @@ footer a{{color:#ffb3b3;font-weight:800;text-decoration:none;margin:0 10px}}
 .modal .apply{{display:block;text-align:center;background:#c40000;color:#fff;font-weight:900;text-decoration:none;padding:16px;border-radius:999px;margin-top:20px}}
 .modal .msave{{display:block;width:100%;margin-top:10px;border:1px solid #ddd;background:#fff;padding:14px;border-radius:999px;font:inherit;font-weight:800;cursor:pointer}}
 @media(min-width:700px){{.modal-back{{place-items:center;padding:20px}}.modal{{border-radius:26px}}}}
+
+.portal-strip-wrap{{max-width:1180px;margin:auto;padding:22px 20px 2px}}
+.portal-strip-head{{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}}
+.portal-strip-head h2{{font-family:Georgia,serif;margin:0;font-size:clamp(1.4rem,3.5vw,2rem)}}
+.portal-strip-head a{{color:#c40000;font-weight:900;text-decoration:none;white-space:nowrap}}
+.portal-strip{{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 16px;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory}}
+.top-portal{{scroll-snap-align:start;flex:0 0 auto;min-width:190px;background:linear-gradient(145deg,#17202a,#263645);color:#fff;text-decoration:none;border-radius:20px;padding:18px;box-shadow:0 16px 36px rgba(23,32,42,.22);transition:.25s}}
+.top-portal:hover{{transform:translateY(-5px) scale(1.02);box-shadow:0 24px 48px rgba(196,0,0,.28)}}
+.top-portal span{{display:block;color:#ffc7c7;font-weight:800;margin-bottom:8px}}.top-portal b{{font-size:1.12rem}}
+.portal-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}}
+.portal-card{{border:1px solid #f0dede;background:linear-gradient(180deg,#fff,#fffafa);border-radius:24px;padding:20px;box-shadow:0 12px 32px rgba(0,0,0,.06);transition:.25s}}
+.portal-card:hover{{transform:translateY(-4px);border-color:#ffb3b3;box-shadow:0 22px 48px rgba(196,0,0,.14)}}
+.portal-head{{display:flex;align-items:center;gap:14px;margin-bottom:14px}}.portal-head .bigflag{{margin:0;font-size:2.6rem}}
+.portal-head b{{font-size:1.25rem;display:block}}.portal-head small{{color:#778;font-weight:800}}
+.portal-btns{{display:grid;grid-template-columns:1fr 1fr;gap:8px}}
+.portal-btn{{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #eee;border-radius:14px;padding:10px;text-decoration:none;color:#17202a;transition:.2s;min-width:0}}
+.portal-btn:hover{{background:#c40000;color:#fff;transform:translateY(-2px);border-color:#c40000}}
+.portal-logo{{width:32px;height:32px;flex:none;border-radius:10px;background:#fff0f0;color:#c40000;display:grid;place-items:center;font-weight:900}}
+.portal-btn:hover .portal-logo{{background:#fff}}
+.portal-name{{font-weight:900;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.portal-btn small{{display:none}}.portal-arrow{{margin-left:auto;font-weight:900;color:#c40000}}.portal-btn:hover .portal-arrow{{color:#fff}}
+.portal-links{{display:none;flex-wrap:wrap;gap:9px;align-items:center;background:linear-gradient(135deg,#fff5f5,#fffaf0);border:1px solid #f0dede;border-radius:20px;padding:16px;margin:0 0 18px;box-shadow:0 12px 30px rgba(196,0,0,.08)}}
+.portal-links.show{{display:flex}}.portal-links .pl-title{{font-weight:900;font-size:1.05rem;margin-right:4px}}
+.portal-links a{{background:#17202a;color:#fff;text-decoration:none;font-weight:900;padding:10px 14px;border-radius:999px;transition:.2s}}
+.portal-links a:hover{{background:#c40000;transform:translateY(-2px)}}
+.footer-portals{{max-width:1080px;margin:26px auto 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;text-align:left}}
+.footer-portal b{{color:#fff;display:block;margin-bottom:8px}}.footer-portal a{{display:block;margin:5px 0;color:#ffb3b3}}
+@media(max-width:760px){{.portal-grid{{display:flex;overflow-x:auto;padding:4px 2px 18px;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory}}.portal-card{{flex:0 0 86%;scroll-snap-align:start}}.portal-btns{{grid-template-columns:1fr 1fr}}}}
 @media(max-width:760px){{.topnav a:not(.post-btn){{display:none}}.hero-search{{grid-template-columns:1fr}}.grid{{grid-template-columns:1fr}}nav.cats{{top:66px}}.logo-main{{font-size:1.3rem}}}}
 </style></head><body>
 <header><div class="bar"><a class="logo-main" href="#"><span class="globe">◎</span><span>PLUTO<b>PRESS</b></span></a>
@@ -447,13 +487,14 @@ footer a{{color:#ffb3b3;font-weight:800;text-decoration:none;margin:0 10px}}
 <div class="stat"><b>{len(CATEGORIES)}</b><span>Categories</span></div>
 </div></section>
 <div class="ticker"><div>{ticker} &nbsp;•&nbsp; {ticker}</div></div>
+<section class="portal-strip-wrap" id="top-portals"><div class="portal-strip-head"><h2>🔗 Top Job Portals by Country</h2><a href="#portals">All portals ↓</a></div><div class="portal-strip">{top_portal_strip}</div></section>
 <section class="block" id="featured"><div class="sec-head"><h2>⭐ Featured Jobs</h2><span>Malta &amp; top-paid picks</span></div>
 <div class="feat-row">{feat_cards}</div></section>
 <section class="block" id="categories"><div class="sec-head"><h2>Browse by Category</h2><span>All kinds of jobs</span></div>
 <div class="cat-grid">{cat_cards}</div></section>
 <section class="block" id="countries"><div class="sec-head"><h2>Browse by Country</h2><span>Tap a flag</span></div>
 <div class="country-grid">{country_cards}</div></section>
-<section class="block" id="portals"><div class="sec-head"><h2>Browse Country Portals</h2><span>Main job websites</span></div>
+<section class="block" id="portals"><div class="sec-head"><h2>🔗 Job Portals by Country</h2><span>Official + major + hospitality / healthcare / IT</span></div>
 <div class="portal-grid">{portal_cards}</div></section>
 <div class="flags"><div class="flags-in">{flags}</div></div>
 <nav class="cats"><div class="nav-in">{nav}</div></nav>
@@ -474,7 +515,7 @@ footer a{{color:#ffb3b3;font-weight:800;text-decoration:none;margin:0 10px}}
 <p><a href="#about">About</a><a href="mailto:hello@plutopress.news">Contact</a><a href="#privacy">Privacy</a><a href="#jobs">Jobs</a></p>
 <p id="about-text">About: Plutopress Jobs is a job aggregator. We collect fresh job listings from trusted job websites and show a summary here. Plutopress is not the employer — always apply on the original website linked on each job. Never pay anyone to apply for a job.</p>
 <p id="privacy">Privacy: We do not collect your personal data on this page. Saved jobs are stored only in your own browser. When you tap Apply, you go to the original job website and their privacy policy applies.</p>
-<p>Sources: {esc(sources)}.</p><p>Updated hourly · {updated}</p></footer>
+<div class="footer-portals">{footer_portals}</div><p>Sources: {esc(sources)}.</p><p>Updated hourly · {updated}</p></footer>
 <div class="modal-back" id="modalBack"><div class="modal" role="dialog" aria-modal="true">
 <button class="close" id="modalClose">✕</button>
 <p class="company" id="mCompany"></p><h2 id="mTitle"></h2>
