@@ -15,14 +15,14 @@ CAP=20000
 CATEGORIES=["Hospitality","Healthcare","IT/Tech","Construction","Retail/Sales","Office/Admin","Driving/Delivery","Cleaning","Warehouse","Education","Finance","Engineering","Remote","Other"]
 ICONS={"Hospitality":"🍽️","Healthcare":"🩺","IT/Tech":"💻","Construction":"🏗️","Retail/Sales":"🛍️","Office/Admin":"🗂️","Driving/Delivery":"🚚","Cleaning":"🧹","Warehouse":"📦","Education":"🎓","Finance":"💶","Engineering":"⚙️","Remote":"🏠","Other":"💼"}
 KEYWORDS={
-"Hospitality":["hotel","restaurant","chef","waiter","waitress","kitchen","barista","hospitality","housekeeping","cook","bartender","receptionist","koch","kellner","gastronomie","camarero","cocinero","cuisinier","serveur","cameriere","cuoco","horeca"],
+"Hospitality":["hotel","restaurant"," chef ","waiter","waitress","kitchen","barista","hospitality","housekeeping"," cook ","bartender","receptionist","koch","kellner","gastronomie","camarero","cocinero","cuisinier","serveur","cameriere","cuoco","horeca"],
 "Healthcare":["nurse","doctor","health","medical","clinic","patient","pharmacy","therapist","caregiver","dental","hospital","pflege","arzt","kranken","infirmier","enfermero","infermiere","verpleeg","zorg"],
 "IT/Tech":["software","developer","engineer","devops","data ","programming","frontend","backend","full stack","full-stack","machine learning","cybersecurity","system administrator","network","cloud","python","javascript","informatik","fachinformatiker","développeur","desarrollador","sviluppatore"],
 "Construction":["construction","electrician","plumber","carpenter","builder","civil","site manager","welder","mason","bau","elektriker","installateur","maçon","electricien","albañil","elettricista","monteur","bouw"],
 "Retail/Sales":["retail","shop assistant","store manager","cashier","merchandis","sales assistant","verkauf","verkäufer","kasse","vendeur","vendedor","venditore","winkel"],
 "Office/Admin":["office","admin","assistant","marketing","account manager","operations","human resources","customer support","sales","manager","coordinator","büro","sachbearbeiter","assistenz","administratif","administrativo","amministrativo","administratief"],
 "Driving/Delivery":["driver","driving","delivery","courier","truck","logistics","fahrer","liefer","transport","chauffeur","conductor","autista","bezorger"],
-"Cleaning":["cleaner","cleaning","clean","janitor","janitorial","facility","housekeeper","housekeeping","reinigung","putz","hauswirtschaft","nettoyage","limpieza","pulizie","schoonmaak"],
+"Cleaning":["cleaner","cleaning","clean","janitor","janitorial","facility","housekeeper","housekeeping","reinigung","putz","hauswirtschaft","nettoyage","limpieza","pulizie","schoonmaak","schoonmaker","schoonmaakster","poetsvrouw","industrieel reiniger","nettoyeur","nettoyeuse","agent d'entretien"],
 "Warehouse":["warehouse","forklift","picker","packer","stockroom","lager","kommissionier","stapler","entrepôt","almacén","magazzino","magazijn"],
 "Education":["teacher","education","tutor","school","training","instructor","lehrer","erzieher","ausbildung","pädagog","enseignant","profesor","insegnante","leraar"],
 "Finance":["finance","accounting","accountant","bookkeep","payroll","banking","insurance","buchhaltung","finanzen","steuer","comptable","contable","contabile","boekhouder"],
@@ -30,18 +30,18 @@ KEYWORDS={
 }
 
 _EXTRA={
-"Hospitality":["hotel","resort","spa","casino","tourism","tourist","travel","guest","front desk","concierge","sommelier","dishwasher","housekeep","room attendant","night auditor","banquet","catering","bakery","baker","pastry","pizzaiolo","gelato","ristorante","albergo","hotelero","hosteleria","hostelería","hôtellerie","restauration","hôtesse","gastgewerbe","hotellerie","zimmer","empfang","horeca","bediening","gastvrouw","receptioniste","turismo","viaggi","reception","cameriere","barman","bagnino","animatore"],
-"Healthcare":["care","carer","nursing","midwife","surgeon","physician","dentist","pharmacist","physiotherap","psycholog","radiolog","laboratory","lab technician","paramedic","ambulance","veterinary","vet ","optician","audiologist","social worker","support worker","healthcare assistant","altenpflege","krankenpflege","pflegekraft","gesundheit","medizin","soins","santé","infirmière","aide-soignant","salud","enfermería","cuidador","sanità","assistenza","infermiera","badante","gezondheid","verpleegkundige","verzorgende"],
-"IT/Tech":["developer","programmer","software","web ","app ","ios","android","devops","sysadmin","helpdesk","it support","technical support","data analyst","data scientist","machine learning","artificial intelligence"," ai ","cyber","qa ","tester","scrum","product owner","ux","ui designer","graphic designer","entwickler","informatiker","programmierer","développeur","informaticien","desarrollador","programador","sviluppatore","programmatore","ontwikkelaar"],
-"Construction":["construction","building","bricklayer","roofer","painter","decorator","plasterer","tiler","scaffolder","crane","excavator","foreman","site ","handyman","maintenance technician","facility technician","bauarbeiter","handwerker","maler","dachdecker","maurer","zimmermann","chantier","bâtiment","peintre","obrero","construcción","pintor","muratore","edilizia","imbianchino","bouwvakker","timmerman","schilder"],
-"Retail/Sales":["retail","sales","shop","store","cashier","merchandiser","promoter","telesales","business development","account executive","verkäuferin","einzelhandel","vertrieb","vendeuse","vente","comercial","ventas","dependiente","vendita","commesso","negocio","winkelmedewerker","verkoop"],
-"Office/Admin":["office","admin","reception","secretary","data entry","customer service","call centre","call center","operations","project manager","coordinator","assistant","clerk","receptionist","hr ","recruiter","recruitment","marketing","social media","content","copywriter","translator","interpreter","sachbearbeiter","bürokraft","sekretär","empfangskraft","accueil","secrétaire","administratif","oficina","secretaria","atención al cliente","ufficio","segretaria","impiegato","kantoor","secretaresse","klantenservice"],
-"Driving/Delivery":["driver","driving","delivery","courier","chauffeur","truck","van ","bus driver","taxi","rider","logistics","fahrer","kraftfahrer","lieferfahrer","livreur","chauffeur-livreur","repartidor","conductor","autista","corriere","bezorger","chauffeur"],
+"Hospitality":["hotel","resort"," spa ","casino","tourism","tourist","travel"," guest ","front desk","concierge","sommelier","dishwasher","housekeep","room attendant","night auditor","banquet","catering","bakery","baker","pastry","pizzaiolo","gelato","ristorante","albergo","hotelero","hosteleria","hostelería","hôtellerie","restauration","hôtesse","gastgewerbe","hotellerie","zimmer","empfang","horeca","bediening","gastvrouw","receptioniste","turismo","viaggi"," reception ","cameriere","barman","bagnino","animatore","hulpkok","keukenhulp","keukenmedewerker","grootkeuken","chef kok","chef-kok","afwasser","afwas","kelner","serveerster","zaalmedewerker","zaalverantwoordelijke","gastheer","gastvrouw","kamermeisje","kamerjongen","ontbijtmedewerker","bakkerij","bakker","banketbakker","slagerij","traiteur","bedrijfsrestaurant","horeca medewerker","horecamedeweker","cuisinier","cuisinière","commis de cuisine","commis de salle","chef de cuisine","chef de partie","plongeur","serveur","serveuse","maître d'hôtel","maitre dhotel","femme de chambre","valet de chambre","gouvernante","réceptionniste","receptionniste","boulanger","boulangère","pâtissier","patissier","employé de restauration","employe de restauration","agent de restauration","hôtellerie","hotellerie"],
+"Healthcare":["care","carer","nursing","midwife","surgeon","physician","dentist","pharmacist","physiotherap","psycholog","radiolog","laboratory","lab technician","paramedic","ambulance","veterinary","vet ","optician","audiologist","social worker","support worker","healthcare assistant","altenpflege","krankenpflege","pflegekraft","gesundheit","medizin","soins","santé","infirmière","aide-soignant","salud","enfermería","cuidador","sanità","assistenza","infermiera","badante","gezondheid","verpleegkundige","verzorgende","verpleegkundige","zorgkundige","zorgverlener","arbeidsarts","arts ","infirmier","infirmière","aide-soignant","aide ménagère","aide menagere","soignant"],
+"IT/Tech":["developer","programmer","software","web ","app ","ios","android","devops","sysadmin","helpdesk","it support","technical support","data analyst","data scientist","machine learning","artificial intelligence"," ai ","cyber","qa ","tester","scrum","product owner","ux","ui designer","graphic designer","entwickler","informatiker","programmierer","développeur","informaticien","desarrollador","programador","sviluppatore","programmatore","ontwikkelaar","développeur","developpeur","informaticien"],
+"Construction":["construction","building","bricklayer","roofer","painter","decorator","plasterer","tiler","scaffolder","crane","excavator","foreman","site ","handyman","maintenance technician","facility technician","bauarbeiter","handwerker","maler","dachdecker","maurer","zimmermann","chantier","bâtiment","peintre","obrero","construcción","pintor","muratore","edilizia","imbianchino","bouwvakker","timmerman","schilder","elektricien","lasser","metselaar","dakwerker","loodgieter","timmerman","maçon","macon","électricien","electricien","soudeur","plombier","menuisier","ouvrier du bâtiment"],
+"Retail/Sales":["retail","sales","shop","store","cashier","merchandiser","promoter","telesales","business development","account executive","verkäuferin","einzelhandel","vertrieb","vendeuse","vente","comercial","ventas","dependiente","vendita","commesso","negocio","winkelmedewerker","verkoop","winkelmedewerker","verkoper","verkoopmedewerker","kassier","vendeur","vendeuse","caissier","caissière"],
+"Office/Admin":["office","admin"," reception ","secretary","data entry","customer service","call centre","call center","operations","project manager","coordinator","assistant","clerk","receptionist","hr ","recruiter","recruitment","marketing","social media","content","copywriter","translator","interpreter","sachbearbeiter","bürokraft","sekretär","empfangskraft","accueil","secrétaire","administratif","oficina","secretaria","atención al cliente","ufficio","segretaria","impiegato","kantoor","secretaresse","klantenservice","administratief","bediende","dossierbeheerder","onthaalmedewerker","employé administratif","employe administratif","assistant administratif","secrétaire"],
+"Driving/Delivery":["driver","driving","delivery","courier","chauffeur","truck","van ","bus driver","taxi","rider","logistics","fahrer","kraftfahrer","lieferfahrer","livreur","chauffeur-livreur","repartidor","conductor","autista","corriere","bezorger","chauffeur","chauffeur ce","chauffeur c","vrachtwagenchauffeur","bestelwagenchauffeur","livreur","conducteur"],
 "Cleaning":["cleaner","cleaning","housekeeper","janitor","domestic","laundry","reinigungskraft","putzkraft","hausdame","femme de ménage","nettoyage","limpiador","limpieza","addetto pulizie","pulizie","schoonmaker","schoonmaak"],
-"Warehouse":["warehouse","picker","packer","forklift","stock","inventory","dispatch","goods in","lagerarbeiter","lagermitarbeiter","kommissionierer","magasinier","préparateur","mozo de almacén","almacén","magazziniere","magazijnmedewerker","orderpicker"],
-"Education":["teacher","tutor","lecturer","professor","school","nursery","kindergarten","childcare","trainer","instructor","education","lehrer","erzieher","kinderpfleger","enseignant","professeur","animateur","profesor","maestro","educador","insegnante","educatore","leraar","docent","pedagogisch"],
-"Finance":["finance","accountant","accounting","bookkeeper","payroll","bank","insurance","auditor","tax ","buchhalter","steuerberater","finanz","comptable","finance","contable","finanzas","ragioniere","contabilità","boekhouder","financieel"],
-"Engineering":["engineer","engineering","mechanic","technician","maintenance","electrical","mechanical","industrial","manufacturing","production","machine operator","cnc","welder","fitter","ingenieur","techniker","mechaniker","elektroniker","ingénieur","technicien","mécanicien","ingeniero","técnico","mecánico","ingegnere","tecnico","meccanico","monteur","technicus"],
+"Warehouse":["warehouse","picker","packer","forklift","stock","inventory","dispatch","goods in","lagerarbeiter","lagermitarbeiter","kommissionierer","magasinier","préparateur","mozo de almacén","almacén","magazziniere","magazijnmedewerker","orderpicker","magazijnier","magazijnmedewerker","heftruckchauffeur","reachtruck","cariste","magasinier","préparateur de commandes","preparateur de commandes"],
+"Education":["teacher","tutor","lecturer","professor","school","nursery","kindergarten","childcare","trainer","instructor","education","lehrer","erzieher","kinderpfleger","enseignant","professeur","animateur","profesor","maestro","educador","insegnante","educatore","leraar","docent","pedagogisch","leerkracht","onderwijzer","kinderbegeleider","enseignant","éducateur","educateur","puéricultrice"],
+"Finance":["finance","accountant","accounting","bookkeeper","payroll","bank","insurance","auditor","tax ","buchhalter","steuerberater","finanz","comptable","finance","contable","finanzas","ragioniere","contabilità","boekhouder","financieel","boekhouder","accountant","financieel medewerker","comptable","gestionnaire de paie"],
+"Engineering":["engineer","engineering","mechanic","technician","maintenance","electrical","mechanical","industrial","manufacturing","production","machine operator","cnc","welder","fitter","ingenieur","techniker","mechaniker","elektroniker","ingénieur","technicien","mécanicien","ingeniero","técnico","mecánico","ingegnere","tecnico","meccanico","monteur","technicus","technieker","onderhoudstechnieker","storingstechnieker","elektromecanicien","mechanieker","technicien de maintenance","électromécanicien","electromecanicien","mécanicien","mecanicien"],
 }
 for _k,_v in _EXTRA.items(): KEYWORDS.setdefault(_k,[]).extend(_v)
 COUNTRIES=[
@@ -59,7 +59,7 @@ COUNTRIES=[
  ("Poland","🇵🇱",["poland","warsaw","krakow","kraków","wroclaw","poznan"]),
  ("Portugal","🇵🇹",["portugal","lisbon","porto"]),
  ("Austria","🇦🇹",["austria","österreich","vienna","wien","graz","salzburg"]),
- ("Belgium","🇧🇪",["belgium","brussels","antwerp","ghent"]),
+ ("Belgium","🇧🇪",["belgium","belgië","belgique","brussels","bruxelles","brussel","antwerp","antwerpen","ghent","gent","bruges","brugge","liège","liege","charleroi","namur","hasselt","leuven","kortrijk","ostend","oostende"]),
  ("Sweden","🇸🇪",["sweden","stockholm","gothenburg"]),
  ("Norway","🇳🇴",["norway","oslo","bergen"]),
  ("Denmark","🇩🇰",["denmark","copenhagen"]),
@@ -109,7 +109,7 @@ def parse_date(v):
         d=datetime.fromisoformat(str(v).replace("Z","+00:00")); return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
     except Exception: return None
 def classify(job):
-    text=(job["title"]+" "+job["company"]+" "+" ".join(job.get("tags",[]))+" "+job["summary"][:200]).lower()
+    text=" "+(job["title"]+" "+job["company"]+" "+" ".join(job.get("tags",[]))+" "+job["summary"][:200]).lower()+" "
     cats=[c for c,words in KEYWORDS.items() if any(w in text for w in words)]
     if job.get("remote") or "remote" in (job["location"]+" "+text).lower(): cats.append("Remote")
     return cats or ["Other"]
@@ -203,7 +203,9 @@ SITEMAP_SOURCES=[
  ("Idealist USA","USA","https://www.idealist.org/sitemap-jobs-en-1.xml",r"/en/[^/]+-job/[0-9a-f]{32}-(?P<title>[^/]+)",2500,"Nonprofit via Idealist"),
  ("Authentic Jobs USA","USA","https://authenticjobs.com/job-sitemap.xml",r"/job/\d+/(?P<title>[^/]+)/",300,"Employer via Authentic Jobs"),
  ("Randstad Austria","Austria","https://www.randstad.at/sitemaps/jobs/sitemap-jobdetails.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_\d+/",1000,"Randstad Austria client"),
- ("Randstad Belgium","Belgium","https://www.randstad.be/sitemaps/jobs/en/sitemap-jobdetails.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_[^/]+/",500,"Randstad Belgium client"),
+ ("Randstad Belgium","Belgium","https://www.randstad.be/sitemaps/jobs/nl/sitemap-jobdetails.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_[^/]+/",2600,"Randstad Belgium client"),
+ ("Randstad Belgium FR","Belgium","https://www.randstad.be/sitemaps/jobs/fr/sitemap-jobdetails.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_[^/]+/",1200,"Randstad Belgium client"),
+ ("Randstad Belgium EN","Belgium","https://www.randstad.be/sitemaps/jobs/en/sitemap-jobdetails.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_[^/]+/",500,"Randstad Belgium client"),
  ("Randstad Switzerland","Switzerland","https://www.randstad.ch/sitemaps/jobs/en/sitemap-jobdetails.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_[^/]+/",500,"Randstad Switzerland client"),
  ("Randstad Czechia","Czechia","https://www.randstad.cz/sitemaps/jobs/en/sitemap-jobdetails.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_[^/]+/",500,"Randstad Czechia client"),
  ("Randstad Denmark","Denmark","https://www.randstad.dk/sitemaps/jobs/en/sitemap-jobdetails.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_\d+/",500,"Randstad Denmark client"),
@@ -417,7 +419,7 @@ PORTALS={
 "USA":[("Indeed","https://www.indeed.com","💼 All jobs"),("LinkedIn Jobs","https://www.linkedin.com/jobs","💼 All jobs"),("USAJobs","https://www.usajobs.gov","🏛️ Official"),("ZipRecruiter","https://www.ziprecruiter.com","💼 All jobs"),("Glassdoor","https://www.glassdoor.com/Job/index.htm","💼 All jobs"),("Dice","https://www.dice.com","💻 IT"),("Idealist","https://www.idealist.org","❤️ Non-profit")],
 "Switzerland":[("jobs.ch","https://www.jobs.ch","💼 All jobs"),("Indeed CH","https://ch.indeed.com","💼 All jobs"),("JobScout24","https://www.jobscout24.ch","💼 All jobs"),("jobup.ch","https://www.jobup.ch","💼 All jobs")],
 "Austria":[("AMS","https://www.ams.at","🏛️ Official"),("karriere.at","https://www.karriere.at","💼 All jobs"),("StepStone AT","https://www.stepstone.at","💼 All jobs"),("Indeed AT","https://at.indeed.com","💼 All jobs")],
-"Belgium":[("VDAB","https://www.vdab.be","🏛️ Official"),("Indeed BE","https://be.indeed.com","💼 All jobs"),("StepStone BE","https://www.stepstone.be","💼 All jobs"),("Jobat","https://www.jobat.be","💼 All jobs")],
+"Belgium":[("VDAB","https://www.vdab.be","🏛️ Official Flanders"),("Actiris","https://www.actiris.brussels","🏛️ Official Brussels"),("Le Forem","https://www.leforem.be","🏛️ Official Wallonia"),("Indeed BE","https://be.indeed.com","💼 All jobs"),("StepStone BE","https://www.stepstone.be","💼 All jobs"),("Jobat","https://www.jobat.be","💼 All jobs"),("Randstad BE","https://www.randstad.be","💼 All jobs")],
 "Sweden":[("Arbetsförmedlingen","https://arbetsformedlingen.se/platsbanken","🏛️ Official"),("Indeed SE","https://se.indeed.com","💼 All jobs"),("Monster SE","https://www.monster.se","💼 All jobs"),("Jobbsafari","https://www.jobbsafari.se","💼 All jobs")],
 "Norway":[("NAV","https://www.nav.no","🏛️ Official"),("Finn Jobb","https://www.finn.no/job","💼 All jobs"),("Indeed NO","https://no.indeed.com","💼 All jobs")],
 "Denmark":[("Jobnet","https://jobnet.dk","🏛️ Official"),("Indeed DK","https://dk.indeed.com","💼 All jobs"),("Jobindex","https://www.jobindex.dk","💼 All jobs")],
@@ -456,7 +458,13 @@ def page_shell(title,desc,path,body):
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary">
 <link rel="icon" href="/icon.svg"><link rel="manifest" href="/manifest.webmanifest">
-<style>body{{margin:0;font-family:Inter,system-ui,sans-serif;color:#17202a;background:#fff}}header,main,footer{{max-width:1100px;margin:auto;padding:20px}}a{{color:#c40000;font-weight:800;text-decoration:none}}h1{{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3.4rem);margin:.3em 0}}h2{{font-family:Georgia,serif}}.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}}.card{{border:1px solid #eee;border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:8px}}.card h3{{margin:0}}.company{{color:#c40000;font-weight:900;margin:0}}.meta{{color:#667;margin:0}}.summary{{color:#556;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}}.summary.expanded{{-webkit-line-clamp:unset;overflow:visible}}.see-more{{align-self:flex-start;border:0;background:none;color:#c40000;font:inherit;font-weight:900;cursor:pointer;padding:0}}.card-foot{{margin-top:8px;display:flex;justify-content:space-between;align-items:center}}.card-foot a{{background:#c40000;color:#fff;padding:10px 14px;border-radius:999px}}.logo,.save,.details,.badge{{display:none}}.salary{{color:#0f6b4f;font-weight:900}}.chips a{{display:inline-block;border:1px solid #f0dede;border-radius:999px;padding:8px 13px;margin:4px}}input,select,textarea{{width:100%;padding:13px;border:1px solid #ddd;border-radius:14px;font:inherit;margin:6px 0 14px}}label{{font-weight:900}}button{{background:#c40000;color:#fff;border:0;border-radius:999px;padding:14px 24px;font:inherit;font-weight:900;cursor:pointer}}footer{{color:#667;border-top:1px solid #eee;margin-top:40px}}@media(max-width:700px){{.grid{{grid-template-columns:1fr}}}}</style></head>
+<style>body{{margin:0;font-family:Inter,system-ui,sans-serif;color:#17202a;background:#fff}}header,main,footer{{max-width:1100px;margin:auto;padding:20px}}a{{color:#c40000;font-weight:800;text-decoration:none}}h1{{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3.4rem);margin:.3em 0}}h2{{font-family:Georgia,serif}}.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}}.card{{border:1px solid #eee;border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:8px}}.card h3{{margin:0}}.company{{color:#c40000;font-weight:900;margin:0}}.meta{{color:#667;margin:0}}.summary{{color:#556;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}}.summary.expanded{{-webkit-line-clamp:unset;overflow:visible}}.see-more{{align-self:flex-start;border:0;background:none;color:#c40000;font:inherit;font-weight:900;cursor:pointer;padding:0}}.card-foot{{margin-top:8px;display:flex;justify-content:space-between;align-items:center}}.card-foot a{{background:#c40000;color:#fff;padding:10px 14px;border-radius:999px}}.logo,.save,.details,.badge{{display:none}}.salary{{color:#0f6b4f;font-weight:900}}.chips a{{display:inline-block;border:1px solid #f0dede;border-radius:999px;padding:8px 13px;margin:4px}}input,select,textarea{{width:100%;padding:13px;border:1px solid #ddd;border-radius:14px;font:inherit;margin:6px 0 14px}}label{{font-weight:900}}button{{background:#c40000;color:#fff;border:0;border-radius:999px;padding:14px 24px;font:inherit;font-weight:900;cursor:pointer}}footer{{color:#667;border-top:1px solid #eee;margin-top:40px}}@media(max-width:700px){{.grid{{grid-template-columns:1fr}}}}
+body{{color:#141b23;-webkit-font-smoothing:antialiased}}header{{border-bottom:1px solid #e8e2dc;padding-bottom:16px}}header a{{margin-right:14px}}
+h1{{letter-spacing:-.03em;line-height:1.05}}main{{line-height:1.65}}.card{{border-color:#e8e2dc;border-radius:18px;box-shadow:0 10px 30px rgba(20,27,35,.06)}}
+.card h3{{letter-spacing:-.015em}}.chips a{{background:#fffaf6;border-color:#eadfd8;color:#8f0000}}
+footer{{background:#10161d;color:#d8dee4;border-radius:20px;padding:24px;margin-bottom:28px}}footer a{{color:#ffb3b3}}
+@media(max-width:700px){{header,main,footer{{padding:16px}}h1{{font-size:2.2rem}}}}
+</style></head>
 <body><header><a href="/">◎ PLUTO<b>PRESS</b> JOBS</a> &nbsp; <a href="/jobs/">Countries</a> &nbsp; <a href="/alerts/">Job Alerts</a> &nbsp; <a href="/employers/">Post a Job</a></header><main>{body}</main>
 <footer><p><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/report/">Report a job / scam warning</a></p><p>Plutopress is a job aggregator, not the employer. Always apply on the original website. Never pay anyone to apply for a job.</p></footer>
 <script>document.addEventListener('click',e=>{{const b=e.target.closest('.see-more');if(!b)return;const p=b.previousElementSibling;const on=p.classList.toggle('expanded');b.textContent=on?'See less':'See more';b.setAttribute('aria-expanded',on);}});if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{{}});</script></body></html>"""
@@ -700,11 +708,64 @@ main{{padding-top:10px}}#jobs{{scroll-margin-top:8px}}.feat-row{{grid-auto-colum
 #toTop{{position:fixed;right:16px;bottom:18px;z-index:40;width:46px;height:46px;border:0;border-radius:50%;background:#c40000;color:#fff;font-size:1.25rem;font-weight:900;cursor:pointer;box-shadow:0 12px 28px rgba(196,0,0,.35);opacity:0;pointer-events:none;transform:translateY(12px);transition:.25s}}
 #toTop.show{{opacity:1;pointer-events:auto;transform:none}}
 @media(prefers-reduced-motion:reduce){{*{{animation:none!important;transition:none!important;scroll-behavior:auto!important}}.ticker div{{animation:none!important}}}}
+
+/* Professional polish */
+:root{{--ink:#141b23;--muted:#5d6a76;--line:#e8e2dc;--red:#c40000;--red-dark:#980000;--cream:#fffaf6;--shadow:0 14px 36px rgba(20,27,35,.08)}}
+body{{color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}}
+header{{border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(255,255,255,.9)}}
+.bar{{padding:14px 20px}}
+.logo-main{{letter-spacing:-.02em}}.logo-main small{{display:block;font-family:Inter,system-ui,sans-serif;font-size:.62rem;letter-spacing:.22em;color:var(--muted);font-weight:900}}
+.topnav a,.topnav button{{font-size:.94rem;letter-spacing:.01em}}
+.post-btn{{box-shadow:0 10px 24px rgba(196,0,0,.24)}}
+.hero{{padding:58px 20px 34px;background:radial-gradient(720px 300px at 50% -60px,rgba(196,0,0,.10),transparent 70%),linear-gradient(180deg,#fff7f2,#fff 82%)}}
+.eyebrow{{display:inline-flex;gap:8px;align-items:center;border:1px solid #f2d8d8;background:#fff;color:var(--red-dark);border-radius:999px;padding:7px 13px;font-size:.78rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 8px 22px rgba(196,0,0,.08);margin-bottom:18px}}
+.hero h1{{letter-spacing:-.035em;font-weight:800}}
+.hero p{{line-height:1.65}}
+.hero-search{{border-color:#eadfd8;box-shadow:0 24px 60px rgba(20,27,35,.13);border-radius:24px}}
+.hero-search button{{background:linear-gradient(180deg,#d90000,#b00000);box-shadow:0 12px 26px rgba(196,0,0,.28)}}
+.trust-strip{{max-width:980px;margin:22px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}}
+.trust-item{{background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:16px;padding:12px 10px;font-size:.86rem;font-weight:800;color:#33404c}}
+.trust-item span{{display:block;font-size:1.05rem;margin-bottom:3px}}
+.stats{{margin-top:16px}}.stat{{border-color:var(--line);box-shadow:var(--shadow);min-width:132px}}
+.stat b{{letter-spacing:-.03em}}
+.ticker{{font-size:.9rem;letter-spacing:.01em}}
+section.block{{padding-top:42px}}
+.sec-head{{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:22px;position:relative}}
+.sec-head:after{{content:"";position:absolute;left:0;bottom:-1px;width:74px;height:3px;background:var(--red);border-radius:99px}}
+.sec-head h2{{letter-spacing:-.025em}}
+.sec-head span{{font-size:.92rem}}
+.cat-card,.country-card,.portal-card{{border-color:var(--line);box-shadow:0 10px 28px rgba(20,27,35,.055)}}
+.cat-card,.country-card{{padding:20px 12px;border-radius:18px}}
+.card{{border-color:var(--line);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(20,27,35,.06)}}
+.card:hover{{border-color:#e5c9c9;box-shadow:0 22px 48px rgba(20,27,35,.11)}}
+.card h3{{letter-spacing:-.015em;font-size:1.1rem}}
+.company{{font-size:.96rem}}
+.meta{{line-height:1.45}}
+.badge{{letter-spacing:.02em}}
+.salary{{display:inline-flex;align-self:flex-start;background:#eaf7f0;border:1px solid #cfe9da;border-radius:999px;padding:4px 10px;font-size:.88rem}}
+.card-foot a{{background:linear-gradient(180deg,#d90000,#b00000);padding:11px 16px;box-shadow:0 8px 20px rgba(196,0,0,.22)}}
+.details{{padding:11px 15px}}
+.flag-btn,.nav-btn{{box-shadow:0 4px 14px rgba(20,27,35,.04)}}
+.filters select,.filters input{{border-color:var(--line);background:#fff}}
+.cta-in,.alert-cta{{border-radius:24px;box-shadow:0 24px 54px rgba(20,27,35,.16)}}
+footer{{background:#10161d;padding:52px 20px 38px;line-height:1.65}}
+footer p{{max-width:920px;margin:10px auto}}
+.footer-trust{{max-width:920px;margin:20px auto;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:left}}
+.footer-trust div{{border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:16px;background:rgba(255,255,255,.04)}}
+.footer-trust b{{display:block;margin-bottom:5px}}
+@media(max-width:760px){{
+ .hero{{padding:38px 16px 26px}}.hero h1{{font-size:2.65rem}}.hero p{{font-size:1rem}}
+ .trust-strip{{grid-template-columns:1fr 1fr}}.stat{{min-width:calc(50% - 8px);flex:1}}
+ section.block{{padding:30px 16px 4px}}.card{{padding:16px;border-radius:16px}}
+ .cat-grid{{grid-template-columns:repeat(2,1fr)}}.country-grid{{grid-template-columns:repeat(2,1fr)}}
+ .footer-trust{{grid-template-columns:1fr}}
+ .bar{{padding:9px 12px}}.logo-main small{{display:none}}
+}}
 </style></head><body>
 <a class="skip" href="#jobs">Skip to jobs</a>
-<header><div class="bar"><a class="logo-main" href="#"><span class="globe">◎</span><span>PLUTO<b>PRESS</b></span></a>
+<header><div class="bar"><a class="logo-main" href="#"><span class="globe">◎</span><span>PLUTO<b>PRESS</b><small>JOBS · DEVELOPED COUNTRIES</small></span></a>
 <div class="topnav"><a href="#categories">Categories</a><a href="#countries">Countries</a><a href="#portals">Portals</a><a href="#jobs">Jobs</a><button id="savedBtn">♡ Saved <span id="savedCount"></span></button><a href="/alerts/">🔔 Alerts</a><a class="post-btn" href="/employers/">Post a Job</a></div></div></header>
-<section class="hero"><h1>Find your next <em>job</em>.</h1><p>All kinds of jobs in Malta, Europe, UK, USA, Canada, Australia &amp; UAE — collected from trusted job websites. Apply safely on the original website.</p>
+<section class="hero"><div class="eyebrow">● Updated twice daily · Malta first</div><h1>Find your next <em>job</em>.</h1><p>All kinds of jobs in Malta, Europe, UK, USA, Canada, Australia &amp; UAE — collected from trusted job websites. Apply safely on the original website.</p>
 <form class="hero-search" id="heroSearch">
 <input id="q" placeholder="🔎 Job title or company…" aria-label="Job title or company">
 <select id="countrySel" aria-label="Country">{country_opts}</select>
@@ -716,6 +777,12 @@ main{{padding-top:10px}}#jobs{{scroll-margin-top:8px}}.feat-row{{grid-auto-colum
 <div class="stat"><b>{len(cc)}</b><span>Countries</span></div>
 <div class="stat"><b>{companies:,}</b><span>Companies</span></div>
 <div class="stat"><b>{len(CATEGORIES)}</b><span>Categories</span></div>
+</div>
+<div class="trust-strip">
+<div class="trust-item"><span>🕖</span>Fresh at 07:00 &amp; 19:00</div>
+<div class="trust-item"><span>↗</span>Apply on original site</div>
+<div class="trust-item"><span>🛡️</span>Never pay to apply</div>
+<div class="trust-item"><span>🌍</span>Developed countries only</div>
 </div></section>
 <div class="ticker"><div>{ticker} &nbsp;•&nbsp; {ticker}</div></div>
 <section class="portal-strip-wrap" id="top-portals"><div class="portal-strip-head"><h2>🔗 Top Job Portals by Country</h2><a href="#portals">All portals ↓</a></div><div class="portal-strip">{top_portal_strip}</div></section>
@@ -757,6 +824,11 @@ main{{padding-top:10px}}#jobs{{scroll-margin-top:8px}}.feat-row{{grid-auto-colum
 <p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/report/">Report a job</a><a href="/alerts/">Job Alerts</a><a href="/jobs/">Countries</a></p>
 <p id="about-text">About: Plutopress Jobs is a job aggregator. We collect fresh job listings from trusted job websites and show a summary here. Plutopress is not the employer — always apply on the original website linked on each job. Never pay anyone to apply for a job.</p>
 <p id="privacy">Privacy: We do not collect your personal data on this page. Saved jobs are stored only in your own browser. When you tap Apply, you go to the original job website and their privacy policy applies.</p>
+<div class="footer-trust">
+<div><b>How Plutopress works</b>We collect fresh listings from trusted job websites and link you to the original employer or portal to apply.</div>
+<div><b>Stay safe</b>Real employers never ask you to pay to apply. Report suspicious jobs and never send bank details.</div>
+<div><b>For employers</b>Post a real vacancy with honest pay and location, and reach job seekers across developed countries.</div>
+</div>
 <div class="footer-portals">{footer_portals}</div><p>Sources: {esc(sources)}.</p><p>Updated twice daily 07:00 &amp; 19:00 Malta time · {updated}</p></footer>
 <button id="toTop" aria-label="Back to top" title="Back to top">↑</button>
 <div class="modal-back" id="modalBack"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
