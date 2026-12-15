@@ -452,11 +452,16 @@ def slugify(s):
     return s or "jobs"
 def job_json(j):
     return dict(title=j["title"],company=j["company"],link=j["link"],location=j["location"],city=j.get("city",""),country=j["country"],flag=j["flag"],type=j["type"],typekey=j["typekey"],salary=j["salary"],salarynum=j.get("salarynum",0),visa=bool(j.get("visa")),langs=j.get("langs",[]),source=j["source"],ts=int(j["published"].timestamp()) if j["published"] else 0,cats=j["categories"],summary=j["summary"][:220],logo=j["logo"] if j["logo"].startswith("http") else "")
+
+COOKIE_NOTICE = """<style>#cookieNotice{position:fixed;left:50%;bottom:14px;transform:translate(-50%,140%);z-index:40;max-width:min(620px,calc(100vw - 24px));background:#fff;color:#17202a;border:1px solid #f0dede;border-radius:999px;box-shadow:0 18px 44px rgba(20,27,35,.22);padding:10px 12px 10px 18px;display:flex;gap:12px;align-items:center;font:600 14px/1.4 Inter,system-ui,sans-serif;transition:transform .5s cubic-bezier(.22,1,.36,1)}#cookieNotice.show{transform:translate(-50%,0)}#cookieNotice a{color:#c40000;font-weight:800}#cookieNotice button{background:#c40000;color:#fff;border:0;border-radius:999px;padding:9px 18px;font:inherit;font-weight:800;cursor:pointer;flex:none}@media(max-width:560px){#cookieNotice{border-radius:20px;font-size:13px}}@media(prefers-reduced-motion:reduce){#cookieNotice{transition:none}}</style><div id="cookieNotice" role="region" aria-label="Cookie notice"><span>🍪 No tracking cookies. Saved jobs stay in your browser only. <a href="/privacy/">Privacy</a></span><button type="button" id="cookieOk">OK</button></div><script>(function(){try{if(localStorage.getItem('pluto-cookie-ok'))return;}catch(e){}var n=document.getElementById('cookieNotice');setTimeout(function(){n.classList.add('show')},700);document.getElementById('cookieOk').onclick=function(){try{localStorage.setItem('pluto-cookie-ok','1')}catch(e){}n.classList.remove('show');setTimeout(function(){n.remove()},550);};})();</script>"""
+
 def page_shell(title,desc,path,body):
     url=f"https://{DOMAIN}{path}"
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&h=630&q=85&auto=format&fit=crop"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&h=630&q=85&auto=format&fit=crop">
+<!-- Bing placeholder: after the Bing Webmaster Tools account is created, add the msvalidate.01 meta tag with the code Bing gives, here in the head -->
+<!-- checklist-2026-12-15 -->
 <!-- analytics placeholder: add GoatCounter script here after account is created; no visitor name/password/photo -->
 <link rel="icon" href="/icon.svg"><link rel="manifest" href="/manifest.webmanifest">
 <style>body{{margin:0;font-family:Inter,system-ui,sans-serif;color:#17202a;background:#fff}}header,main,footer{{max-width:1100px;margin:auto;padding:20px}}a{{color:#c40000;font-weight:800;text-decoration:none}}h1{{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3.4rem);margin:.3em 0}}h2{{font-family:Georgia,serif}}.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}}.card{{border:1px solid #eee;border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:8px}}.card h3{{margin:0}}.company{{color:#c40000;font-weight:900;margin:0}}.meta{{color:#667;margin:0}}.summary{{color:#556;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}}.summary.expanded{{-webkit-line-clamp:unset;overflow:visible}}.see-more{{align-self:flex-start;border:0;background:none;color:#c40000;font:inherit;font-weight:900;cursor:pointer;padding:0}}.card-foot{{margin-top:8px;display:flex;justify-content:space-between;align-items:center}}.card-foot a{{background:#c40000;color:#fff;padding:10px 14px;border-radius:999px}}.logo,.save,.details,.badge{{display:none}}.salary{{color:#0f6b4f;font-weight:900}}.chips a{{display:inline-block;border:1px solid #f0dede;border-radius:999px;padding:8px 13px;margin:4px}}input,select,textarea{{width:100%;padding:13px;border:1px solid #ddd;border-radius:14px;font:inherit;margin:6px 0 14px}}label{{font-weight:900}}button{{background:#c40000;color:#fff;border:0;border-radius:999px;padding:14px 24px;font:inherit;font-weight:900;cursor:pointer}}footer{{color:#667;border-top:1px solid #eee;margin-top:40px}}@media(max-width:700px){{.grid{{grid-template-columns:1fr}}}}
@@ -468,7 +473,7 @@ footer{{background:#10161d;color:#d8dee4;border-radius:20px;padding:24px;margin-
 </style></head>
 <body><header><a href="/">◎ PLUTO<b>PRESS</b> JOBS</a> &nbsp; <a href="/jobs/">Countries</a> &nbsp; <a href="/alerts/">Job Alerts</a> &nbsp; <a href="/employers/">Post a Job</a></header><main>{body}</main>
 <footer><p><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/report/">Report a job / scam warning</a></p><p>Plutopress is a job aggregator, not the employer. Always apply on the original website. Never pay anyone to apply for a job.</p></footer>
-<script>document.addEventListener('click',e=>{{const b=e.target.closest('.see-more');if(!b)return;const p=b.previousElementSibling;const on=p.classList.toggle('expanded');b.textContent=on?'See less':'See more';b.setAttribute('aria-expanded',on);}});if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{{}});</script></body></html>"""
+<script>document.addEventListener('click',e=>{{const b=e.target.closest('.see-more');if(!b)return;const p=b.previousElementSibling;const on=p.classList.toggle('expanded');b.textContent=on?'See less':'See more';b.setAttribute('aria-expanded',on);}});if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{{}});</script>{COOKIE_NOTICE}</body></html>"""
 def seo_pages(jobs,now):
     pages={}
     cc=Counter(j["country"] for j in jobs)
@@ -498,20 +503,20 @@ def seo_pages(jobs,now):
 def trust_pages(jobs,now):
     total=f"{len(jobs):,}"
     alert_form="""<h1>🔔 Free Job Alerts</h1><p>Tell us the job you want. This form opens your email app with everything filled in — press Send and we add you manually. No account, no password. You can stop any time by replying STOP.</p>
-<form id="alertForm"><label>Your email</label><input name="email" type="email" required placeholder="you@email.com">
-<label>Job keyword</label><input name="keyword" required placeholder="Chef, Nurse, Driver…">
+<form id="alertForm"><input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><label>Your email</label><input name="email" type="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="you@email.com">
+<label>Job keyword</label><input name="keyword" required maxlength="80" placeholder="Chef, Nurse, Driver…">
 <label>Country</label><input name="country" placeholder="Malta, Germany, UK…">
 <label>Category</label><input name="category" placeholder="Hospitality, Healthcare…">
 <label>How often?</label><select name="frequency"><option>Daily</option><option>Twice a week</option><option>Weekly</option></select>
 <button type="submit">📩 Send Job Alert Request</button></form>
-<script>document.getElementById('alertForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const body=[...f.entries()].map(([k,v])=>k+': '+v).join('\\n');location.href='mailto:hello@plutopress.news?subject='+encodeURIComponent('Job alert: '+f.get('keyword')+' in '+f.get('country'))+'&body='+encodeURIComponent(body);};</script>"""
+<script>document.getElementById('alertForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('website'))return;const body=[...f.entries()].filter(([k])=>k!=='website').map(([k,v])=>k+': '+String(v).trim()).join('\\n');location.href='mailto:hello@plutopress.news?subject='+encodeURIComponent('Job alert: '+f.get('keyword')+' in '+f.get('country'))+'&body='+encodeURIComponent(body);};</script>"""
     employer_form="""<h1>📩 Post a Job on Plutopress</h1><p>Employers: fill this in, it opens your email app ready to send. We check every job before publishing. Never charge job seekers.</p>
-<form id="empForm"><label>Company name</label><input name="company" required><label>Job title</label><input name="title" required>
+<form id="empForm"><input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><label>Company name</label><input name="company" required maxlength="120" autocomplete="organization"><label>Job title</label><input name="title" required maxlength="140">
 <label>Country &amp; city</label><input name="location" required placeholder="Valletta, Malta"><label>Job type</label><select name="type"><option>Full-time</option><option>Part-time</option><option>Remote</option><option>Contract</option></select>
 <label>Salary (optional)</label><input name="salary" placeholder="€1,800/month"><label>Link to apply</label><input name="link" type="url" placeholder="https://…">
-<label>Job description</label><textarea name="description" rows="6" required></textarea><label>Your contact email</label><input name="email" type="email" required>
+<label>Job description</label><textarea name="description" rows="6" required minlength="30" maxlength="4000"></textarea><label>Your contact email</label><input name="email" type="email" required maxlength="120" autocomplete="email" inputmode="email">
 <button type="submit">📩 Send Job by Email</button></form>
-<script>document.getElementById('empForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const body=[...f.entries()].map(([k,v])=>k+': '+v).join('\\n');location.href='mailto:hello@plutopress.news?subject='+encodeURIComponent('Post a job: '+f.get('title')+' — '+f.get('company'))+'&body='+encodeURIComponent(body);};</script>"""
+<script>document.getElementById('empForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('website'))return;const body=[...f.entries()].filter(([k])=>k!=='website').map(([k,v])=>k+': '+String(v).trim()).join('\\n');location.href='mailto:hello@plutopress.news?subject='+encodeURIComponent('Post a job: '+f.get('title')+' — '+f.get('company'))+'&body='+encodeURIComponent(body);};</script>"""
     return {
  "about/index.html":page_shell("About Plutopress Jobs","Plutopress collects fresh jobs from trusted job websites in developed countries.","/about/",f"<h1>About Plutopress Jobs</h1><p>Plutopress Jobs collects {total} fresh job listings from trusted job websites, official job services and company boards in Malta, Europe, the UK, USA, Canada, Australia, UAE and other developed countries.</p><p>We show a short summary here and send you to the original website to apply. Plutopress is not the employer and never charges job seekers.</p><p>Jobs refresh twice daily, at 07:00 and 19:00 Malta time.</p>"),
  "contact/index.html":page_shell("Contact Plutopress Jobs","Contact Plutopress Jobs by email.","/contact/",'<h1>Contact</h1><p>Email: <a href="mailto:hello@plutopress.news">hello@plutopress.news</a></p><p>Employers: <a href="/employers/">post a job</a>. Job seekers: <a href="/alerts/">free job alerts</a>.</p>'),
@@ -567,7 +572,7 @@ def render(jobs,now,report):
             if len(featured)>=12: break
         if len(featured)>=12: break
     feat_cards="".join(card(j,now,True) for j in featured)
-    cards="<p style=\"text-align:center;color:#777;padding:30px\">Loading jobs…</p>"
+    cards="<p style=\"text-align:center;color:#6e6e6e;padding:30px\">Loading jobs…</p>"
     updated=now.strftime("%d %b %Y, %H:%M UTC")
     sources=", ".join(sorted({j["source"] for j in jobs}))
     real_companies=[c for c in Counter(j["company"] for j in jobs).most_common(200) if not any(w in c[0].lower() for w in ["via ","client","employer","company"])][:12]
@@ -581,6 +586,8 @@ def render(jobs,now,report):
 <meta name="description" content="Plutopress Jobs collects fresh jobs of all kinds from trusted job websites in Malta, Europe, UK, USA, Canada, Australia and UAE. Search by job, country or category, apply on the original site.">
 <meta name="google-site-verification" content="azxVlAcE1YLsauAmTrZ9kQ83brLTqV8YNse1S4FwAG8" />
 <link rel="canonical" href="https://plutopress.news/"><meta property="og:title" content="Plutopress Jobs — Find your next job"><meta property="og:description" content="Fresh jobs in Malta, Europe, UK, USA, Canada, Australia & UAE. Apply on the original website."><meta property="og:type" content="website"><meta property="og:url" content="https://plutopress.news/"><meta property="og:image" content="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&h=630&q=85&auto=format&fit=crop"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&h=630&q=85&auto=format&fit=crop">
+<!-- Bing placeholder: after the Bing Webmaster Tools account is created, add the msvalidate.01 meta tag with the code Bing gives, here in the head -->
+<!-- checklist-2026-12-15 -->
 <!-- analytics placeholder: add GoatCounter script here after account is created; no visitor name/password/photo -->
 <link rel="icon" href="/icon.svg"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#c40000">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"Plutopress Jobs","url":"https://plutopress.news/","potentialAction":{{"@type":"SearchAction","target":"https://plutopress.news/?q={{search_term_string}}","query-input":"required name=search_term_string"}}}}</script>
@@ -609,11 +616,11 @@ header{{background:#fff;border-bottom:1px solid #eee}}
 .ticker div{{display:inline-block;animation:tick 45s linear infinite}}@keyframes tick{{to{{transform:translateX(-50%)}}}}
 section.block{{max-width:1180px;margin:auto;padding:34px 20px 8px}}
 .sec-head{{display:flex;justify-content:space-between;align-items:end;border-bottom:3px solid #17202a;padding-bottom:8px;margin-bottom:18px;gap:12px}}
-.sec-head h2{{font-family:Georgia,serif;font-size:clamp(1.6rem,4vw,2.2rem);margin:0}}.sec-head span{{color:#777;font-weight:700;text-align:right}}
+.sec-head h2{{font-family:Georgia,serif;font-size:clamp(1.6rem,4vw,2.2rem);margin:0}}.sec-head span{{color:#6e6e6e;font-weight:700;text-align:right}}
 .cat-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}}
 .cat-card,.country-card{{border:1px solid #eee;background:#fff;border-radius:20px;padding:18px 12px;cursor:pointer;font:inherit;text-align:center;transition:.25s;box-shadow:0 8px 24px rgba(0,0,0,.04)}}
 .cat-card:hover,.country-card:hover{{transform:translateY(-4px);border-color:#ffb3b3;box-shadow:0 16px 36px rgba(196,0,0,.12)}}
-.cat-icon{{font-size:2rem;display:block;margin-bottom:8px}}.cat-card b,.country-card b{{display:block}}.cat-card small,.country-card small{{color:#888;font-weight:700}}
+.cat-icon{{font-size:2rem;display:block;margin-bottom:8px}}.cat-card b,.country-card b{{display:block}}.cat-card small,.country-card small{{color:#6e6e6e;font-weight:700}}
 .country-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}}
 .bigflag{{font-size:2.2rem;display:block;margin-bottom:6px}}
 .feat-row{{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,300px);gap:14px;overflow-x:auto;padding:4px 2px 14px;-webkit-overflow-scrolling:touch;align-items:start;scroll-snap-type:x mandatory}}.feat-row .card{{scroll-snap-align:start}}
@@ -639,7 +646,7 @@ main{{max-width:1180px;margin:auto;padding:18px 20px 50px}}
 .card h3{{margin:2px 0 0;font-size:1.08rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}.company{{margin:0;font-weight:800;color:#c40000}}.meta{{margin:0;color:#667;font-size:.9rem}}
 .salary{{font-weight:900;color:#0f6b4f;margin:0}}.summary{{color:#5b6770;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}}.summary.expanded{{-webkit-line-clamp:unset;overflow:visible}}.see-more{{align-self:flex-start;border:0;background:none;color:#c40000;font:inherit;font-weight:900;cursor:pointer;padding:0}}
 .card-foot{{margin-top:auto;display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid #f0f0f0;padding-top:14px}}
-.card-foot span{{color:#888;font-size:.82rem}}.foot-btns{{display:flex;gap:7px}}
+.card-foot span{{color:#6e6e6e;font-size:.82rem}}.foot-btns{{display:flex;gap:7px}}
 .details{{border:1px solid #ddd;background:#fff;border-radius:999px;padding:10px 13px;font:inherit;font-weight:800;cursor:pointer}}
 .card-foot a{{background:#c40000;color:#fff;text-decoration:none;font-weight:800;padding:10px 13px;border-radius:999px;font-size:.86rem}}
 #more{{display:block;margin:26px auto;border:0;background:#17202a;color:#fff;padding:14px 28px;border-radius:999px;font-weight:800;cursor:pointer;font-family:inherit}}
@@ -819,7 +826,7 @@ footer p{{max-width:920px;margin:10px auto}}
 </div>
 <main id="jobs"><div class="sec-head"><h2 id="title">Latest Jobs</h2><span id="count"></span></div>
 <div class="portal-links" id="portalLinks"></div><div class="grid" id="grid">{cards}</div>
-<p id="none" hidden style="text-align:center;color:#777;padding:30px">No jobs found. Try another job, country or category.</p>
+<p id="none" hidden style="text-align:center;color:#6e6e6e;padding:30px">No jobs found. Try another job, country or category.</p>
 <button id="more">Show more jobs</button></main>
 <section class="cta"><div class="cta-in"><h2>Are you an employer?</h2><p>Post your job on Plutopress and reach job seekers in Malta, Europe and beyond.</p>
 <a href="/employers/">📩 Post a Job</a></div></section>
@@ -1011,7 +1018,7 @@ async function boot(){{
   for(const e of MANIFEST.countries){{if(!loadedCountries.has(e.file))await loadCountry(e.file);}}
  }}catch(e){{
   try{{const r=await fetch('jobs.json');const d=await r.json();addJobs(d.jobs);apply();}}
-  catch(e2){{grid.innerHTML='<p style="text-align:center;color:#777;padding:30px">Jobs loading failed. Refresh page.</p>';}}
+  catch(e2){{grid.innerHTML='<p style="text-align:center;color:#6e6e6e;padding:30px">Jobs loading failed. Refresh page.</p>';}}
  }}
 }}
 boot();
@@ -1020,7 +1027,7 @@ paintSaved();
 const toTop=document.getElementById('toTop');
 addEventListener('scroll',()=>toTop.classList.toggle('show',scrollY>700),{{passive:true}});
 toTop.onclick=()=>scrollTo({{top:0,behavior:'smooth'}});
-</script></body></html>"""
+</script>{COOKIE_NOTICE}</body></html>"""
 
 def main():
     now=datetime.now(timezone.utc); jobs,report=collect()
@@ -1058,6 +1065,7 @@ def main():
     sm+="\n".join(f"<url><loc>https://{DOMAIN}{u}</loc><lastmod>{lastmod}</lastmod></url>" for u in sorted(set(urls)))+"\n</urlset>\n"
     (dist/"sitemap.xml").write_text(sm,encoding="utf-8")
     (dist/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: https://{DOMAIN}/sitemap.xml\n",encoding="utf-8")
+    (dist/"404.html").write_text(page_shell("Page not found | Plutopress Jobs","This page moved. Search fresh jobs in Malta, Europe, UK, USA and more on Plutopress.","/404.html","<h1>Page not found</h1><p>This page moved or the job expired. Fresh jobs are added twice daily.</p><p><a href=\"/\">← Search all jobs</a> &nbsp; <a href=\"/jobs/\">Jobs by country</a> &nbsp; <a href=\"/alerts/\">Free job alerts</a></p>"),encoding="utf-8")
     (dist/"llms.txt").write_text("# Plutopress Jobs\n> Fresh jobs of all kinds in Malta, Europe, UK, USA, Canada, Australia, UAE and other developed countries, collected twice daily from trusted job websites. Search by job, country or category and apply on the original website. Plutopress is an aggregator, not the employer, and never charges job seekers.\n\n## Pages\n- [Home](https://plutopress.news/): search all jobs\n- [Jobs by country](https://plutopress.news/jobs/)\n- [Job alerts](https://plutopress.news/alerts/) · [Post a job](https://plutopress.news/employers/)\n- [About](https://plutopress.news/about/) · [Privacy](https://plutopress.news/privacy/) · [Terms](https://plutopress.news/terms/) · [Report a job](https://plutopress.news/report/)\n- [Sitemap](https://plutopress.news/sitemap.xml)\n",encoding="utf-8")
     (dist/"og-image.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#ffffff"/><circle cx="600" cy="190" r="80" fill="#c40000"/><text x="600" y="225" font-size="90" text-anchor="middle" fill="#fff" font-family="Georgia" font-weight="bold">P</text><text x="600" y="380" font-size="76" text-anchor="middle" fill="#17202a" font-family="Georgia" font-weight="bold">PLUTOPRESS JOBS</text><text x="600" y="455" font-size="36" text-anchor="middle" fill="#c40000" font-family="Arial">Jobs in Malta, Europe, UK, USA &amp; more</text></svg>',encoding="utf-8")
     (dist/"manifest.webmanifest").write_text(json.dumps({"name":"Plutopress Jobs","short_name":"Plutopress","start_url":"/","display":"standalone","background_color":"#ffffff","theme_color":"#c40000","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml"}]}),encoding="utf-8")
