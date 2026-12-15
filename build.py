@@ -55,7 +55,7 @@ COUNTRIES=[
  ("Canada","🇨🇦",["canada","toronto","vancouver","montreal","ottawa","calgary","winnipeg"]),
  ("Spain","🇪🇸",["spain","españa","madrid","barcelona","valencia","seville","sevilla","málaga","malaga"]),
  ("Italy","🇮🇹",["italy","italia","rome","roma","milan","milano","naples","napoli","turin","torino","firenze","padova"]),
- ("Ireland","🇮🇪",["ireland","dublin","cork","galway"]),
+ ("Ireland","🇮🇪",["ireland","dublin","cork","galway","limerick","waterford","kilkenny","bray"]),
  ("Poland","🇵🇱",["poland","warsaw","krakow","kraków","wroclaw","poznan"]),
  ("Portugal","🇵🇹",["portugal","lisbon","porto"]),
  ("Austria","🇦🇹",["austria","österreich","vienna","wien","graz","salzburg"]),
@@ -76,8 +76,21 @@ COUNTRIES=[
  ("Singapore","🇸🇬",["singapore"]),
  ("Japan","🇯🇵",["japan","tokyo","osaka","kyoto"]),
  ("South Korea","🇰🇷",["south korea","korea","seoul","busan"]),
+ ("Croatia","🇭🇷",["croatia","hrvatska","zagreb","split","rijeka","osijek"]),
+ ("Czechia","🇨🇿",["czechia","czech republic","česko","prague","praha","brno","ostrava","kolin","kolín"]),
+ ("Estonia","🇪🇪",["estonia","eesti","tallinn","tartu"]),
+ ("Greece","🇬🇷",["greece","athens","thessaloniki","kallithea","piraeus"]),
+ ("Hungary","🇭🇺",["hungary","magyarország","budapest","szeged","debrecen","kecel"]),
+ ("Iceland","🇮🇸",["iceland","ísland","reykjavik","reykjavík","akureyri"]),
+ ("Latvia","🇱🇻",["latvia","latvija","riga","rīga","daugavpils"]),
+ ("Liechtenstein","🇱🇮",["liechtenstein","vaduz","schaan","triesen","balzers","eschen"]),
+ ("Lithuania","🇱🇹",["lithuania","lietuva","vilnius","kaunas","klaipeda","klaipėda"]),
+ ("Luxembourg","🇱🇺",["luxembourg","luxembourg centre","esch-sur-alzette"]),
+ ("Slovakia","🇸🇰",["slovakia","slovensko","bratislava","kosice","košice","zilina","žilina"]),
+ ("Slovenia","🇸🇮",["slovenia","slovenija","ljubljana","maribor","celje"]),
  ("Worldwide","🌐",["worldwide","anywhere","global","europe","emea","asia"]),
 ]
+SCHENGEN=["Austria","Belgium","Croatia","Czechia","Denmark","Estonia","Finland","France","Germany","Greece","Hungary","Iceland","Italy","Latvia","Liechtenstein","Lithuania","Luxembourg","Malta","Netherlands","Norway","Poland","Portugal","Slovakia","Slovenia","Spain","Sweden","Switzerland"]
 def fetch_text(url,timeout=25,limit=14000000):
     req=urllib.request.Request(url,headers={"User-Agent":UA,"Accept":"application/json,application/xml,text/xml,*/*"})
     with urllib.request.urlopen(req,timeout=timeout) as r:
@@ -189,6 +202,26 @@ SITEMAP_SOURCES=[
  ("Randstad NZ","New Zealand","https://www.randstad.co.nz/sitemaps/jobs/sitemap-jobdetails.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_[^/]+/",200,"Randstad NZ client"),
  ("Idealist USA","USA","https://www.idealist.org/sitemap-jobs-en-1.xml",r"/en/[^/]+-job/[0-9a-f]{32}-(?P<title>[^/]+)",2500,"Nonprofit via Idealist"),
  ("Authentic Jobs USA","USA","https://authenticjobs.com/job-sitemap.xml",r"/job/\d+/(?P<title>[^/]+)/",300,"Employer via Authentic Jobs"),
+ ("Randstad Austria","Austria","https://www.randstad.at/sitemaps/jobs/sitemap-jobdetails.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_\d+/",1000,"Randstad Austria client"),
+ ("Randstad Belgium","Belgium","https://www.randstad.be/sitemaps/jobs/en/sitemap-jobdetails.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_[^/]+/",500,"Randstad Belgium client"),
+ ("Randstad Switzerland","Switzerland","https://www.randstad.ch/sitemaps/jobs/en/sitemap-jobdetails.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_[^/]+/",500,"Randstad Switzerland client"),
+ ("Randstad Czechia","Czechia","https://www.randstad.cz/sitemaps/jobs/en/sitemap-jobdetails.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_[^/]+/",500,"Randstad Czechia client"),
+ ("Randstad Denmark","Denmark","https://www.randstad.dk/sitemaps/jobs/en/sitemap-jobdetails.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_\d+/",500,"Randstad Denmark client"),
+ ("Randstad Greece","Greece","https://www.randstad.gr/sitemaps/jobs/en/sitemap-jobdetails.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_\d+/",800,"Randstad Greece client"),
+ ("Randstad Hungary","Hungary","https://www.randstad.hu/sitemaps/jobs/en/sitemap-jobdetails.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_\d+/",800,"Randstad Hungary client"),
+ ("Randstad Luxembourg","Luxembourg","https://www.randstad.lu/sitemaps/jobs/en/sitemap-jobdetails.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_\d+/",500,"Randstad Luxembourg client"),
+ ("Randstad Norway","Norway","https://www.randstad.no/sitemaps/jobs/sitemap-jobdetails.xml",r"/ledige-stillinger/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_\d+/",500,"Randstad Norway client"),
+ ("Randstad Poland","Poland","https://www.randstad.pl/sitemaps/jobs/en/sitemap-jobdetails.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_[^/]+/",500,"Randstad Poland client"),
+ ("Randstad Portugal","Portugal","https://www.randstad.pt/sitemaps/jobs/sitemap-jobdetails.xml",r"/empregos/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_[^/]+/",1200,"Randstad Portugal client"),
+ ("Randstad Sweden","Sweden","https://www.randstad.se/sitemaps/jobs/en/sitemap-jobdetails.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_[^/]+/",200,"Randstad Sweden client"),
+ ("Alfred Iceland","Iceland","https://alfred.is/sitemap-jobs.xml",r"/starf/(?P<title>[^/]+)",800,"Employer via Alfred Iceland"),
+ ("CV.ee Estonia","Estonia","https://www.cv.ee/jobs-sitemap.xml",r"/vacancy/\d+/(?P<company>[^/]+)/(?P<title>[^/]+)",1200,"Employer via CV.ee"),
+ ("CV.lv Latvia","Latvia","https://www.cv.lv/jobs-sitemap.xml",r"/vacancy/\d+/(?P<company>[^/]+)/(?P<title>[^/]+)",1200,"Employer via CV.lv"),
+ ("CV.lt Lithuania","Lithuania","https://www.cv.lt/sitemaps/sitemap_cvl_jobads_current.xml",r"cv\.lt/(?P<title>.+)-\d{6,}$",1200,"Employer via CV.lt"),
+ ("Profesia Slovakia","Slovakia","https://www.profesia.sk/sitemap.xml",r"/praca/(?P<title>[^/]+)/O\d+",1500,"Employer via Profesia.sk"),
+ ("Manpower Finland","Finland","https://www.manpower.fi/job/sitemap.xml",r"/en/job/(?P<title>.+)-\d+$",200,"Manpower Finland client"),
+ ("Manpower Croatia","Croatia","https://www.manpower.hr/sitemap.xml",r"/job-posts/(?P<loc>[^/]+)/(?P<title>[^/]+)",300,"Manpower Croatia client"),
+ ("Manpower Slovenia","Slovenia","https://www.manpower.si/sitemap.xml",r"/job-posts/(?P<loc>[^/]+)/(?P<title>[^/]+)",300,"Manpower Slovenia client"),
  ("Alfred Malta","Malta","https://alfred.com.mt/sitemap-jobs.xml",r"/job/(?P<title>[^/]+)",2500,"Malta employer via Alfred"),
 ]
 def sitemap_jobs(spec):
@@ -289,8 +322,18 @@ def collect():
                 link=link.group(1) if link else "",location=((loc.group(1)+", Canada") if loc else "Canada"),
                 salary=(sal.group(1) if sal else ""),summary=stext,source="Job Bank Canada",
                 published=upd.group(1) if upd else "",remote=False)
+    def jobtech_sweden():
+        for offset in range(0,1000,100):
+            d=fetch_json(f"https://jobsearch.api.jobtechdev.se/search?limit=100&offset={offset}&sort=pubdate-desc")
+            for j in d.get("hits",[]):
+                wa=j.get("workplace_address") or {}
+                loc=", ".join(x for x in [wa.get("city") or wa.get("municipality"),"Sweden"] if x)
+                add(jobs,title=j.get("headline"),company=(j.get("employer") or {}).get("name") or "Employer via Arbetsförmedlingen",
+                    link=j.get("webpage_url"),location=loc,type=(j.get("employment_type") or {}).get("label") or "Full-time",
+                    summary=(j.get("description") or {}).get("text") or "",source="Arbetsförmedlingen Sweden",
+                    published=j.get("publication_date"),remote=False)
     for name,fn in [("Remote OK",remoteok),("Arbeitnow",arbeitnow),("Jobicy",jobicy),("Himalayas",himalayas),
-                    ("Remotive",remotive),("Working Nomads",nomads),("Job Bank Canada",jobbank)]:
+                    ("Remotive",remotive),("Working Nomads",nomads),("Job Bank Canada",jobbank),("Arbetsförmedlingen Sweden",jobtech_sweden)]:
         run(name,fn)
     # Per-country sitemap sources in parallel (1 request each)
     with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
@@ -303,7 +346,7 @@ def collect():
                 report.append((name,len(kws),None))
             except Exception as e:
                 report.append((name,0,f"{type(e).__name__}: {e}"))
-    ALLOWED={"Malta","Germany","United Kingdom","USA","France","Netherlands","Switzerland","Canada","Spain","Italy","Ireland","Poland","Portugal","Austria","Belgium","Sweden","Norway","Denmark","Finland","Australia","UAE","New Zealand","Qatar","Saudi Arabia","Singapore","Japan","South Korea","Remote","Worldwide"}
+    ALLOWED={"Malta","Germany","United Kingdom","USA","France","Netherlands","Switzerland","Canada","Spain","Italy","Ireland","Poland","Portugal","Austria","Belgium","Sweden","Norway","Denmark","Finland","Australia","UAE","New Zealand","Qatar","Saudi Arabia","Singapore","Japan","South Korea","Croatia","Czechia","Estonia","Greece","Hungary","Iceland","Latvia","Liechtenstein","Lithuania","Luxembourg","Slovakia","Slovenia","Remote","Worldwide"}
     jobs=[j for j in jobs if j["country"] in ALLOWED]
     cutoff=datetime.now(timezone.utc)-timedelta(days=45)
     jobs=[j for j in jobs if not j["published"] or j["published"]>=cutoff]
@@ -325,11 +368,19 @@ def collect():
             chosen.add(id(j)); selected.append(j)
     for j in unique:
         if j["country"]=="Malta": take(j)
-    per_country=Counter()
+    # Rebalance: guarantee every country (incl. Ireland + all Schengen) a fair
+    # share before big countries fill the cap; max 1800 per non-Malta country.
+    by_country={}
+    for j in unique: by_country.setdefault(j["country"],[]).append(j)
+    for threshold in (250,500,900):
+        for c in sorted(by_country,key=lambda c:(c!="Malta",c)):
+            for j in by_country[c][:threshold]: take(j)
+    _cnt=Counter(j["country"] for j in selected)
     for j in unique:
-        if per_country[j["country"]]<1500:
-            take(j); per_country[j["country"]]+=1
-    for j in unique: take(j)
+        if len(selected)>=CAP: break
+        if id(j) in chosen: continue
+        if _cnt[j["country"]]<1800 or j["country"]=="Malta":
+            take(j); _cnt[j["country"]]+=1
     selected.sort(key=lambda j:(j["country"]=="Malta",j["published"] or epoch),reverse=True)
     return selected,report
 
@@ -379,6 +430,18 @@ PORTALS={
 "Singapore":[("MyCareersFuture","https://www.mycareersfuture.gov.sg","🏛️ Official"),("JobStreet SG","https://sg.jobstreet.com","💼 All jobs"),("Indeed SG","https://sg.indeed.com","💼 All jobs"),("JobsDB SG","https://sg.jobsdb.com","💼 All jobs")],
 "Japan":[("Indeed JP","https://jp.indeed.com","💼 All jobs"),("GaijinPot Jobs","https://jobs.gaijinpot.com","🌍 English jobs"),("Daijob","https://www.daijob.com","🌍 Bilingual"),("Rikunabi","https://next.rikunabi.com","💼 All jobs")],
 "South Korea":[("Saramin","https://www.saramin.co.kr","💼 All jobs"),("JobKorea","https://www.jobkorea.co.kr","💼 All jobs"),("Indeed KR","https://kr.indeed.com","💼 All jobs")],
+"Croatia":[("MojPosao","https://www.moj-posao.net","💼 All jobs"),("Posao.hr","https://www.posao.hr","💼 All jobs"),("Indeed HR","https://hr.indeed.com","💼 All jobs"),("Manpower HR","https://www.manpower.hr","💼 All jobs"),("HZZ","https://www.hzz.hr","🏛️ Official")],
+"Czechia":[("Jobs.cz","https://www.jobs.cz","💼 All jobs"),("Prace.cz","https://www.prace.cz","💼 All jobs"),("Indeed CZ","https://cz.indeed.com","💼 All jobs"),("Randstad CZ","https://www.randstad.cz","💼 All jobs"),("Úřad práce","https://www.uradprace.cz","🏛️ Official")],
+"Estonia":[("CV.ee","https://www.cv.ee","💼 All jobs"),("CV Keskus","https://www.cvkeskus.ee","💼 All jobs"),("Indeed EE","https://ee.indeed.com","💼 All jobs"),("Töötukassa","https://www.tootukassa.ee","🏛️ Official")],
+"Greece":[("Kariera.gr","https://www.kariera.gr","💼 All jobs"),("Indeed GR","https://gr.indeed.com","💼 All jobs"),("Randstad GR","https://www.randstad.gr","💼 All jobs"),("DYPA","https://www.dypa.gov.gr","🏛️ Official")],
+"Hungary":[("Profession.hu","https://www.profession.hu","💼 All jobs"),("Indeed HU","https://hu.indeed.com","💼 All jobs"),("Randstad HU","https://www.randstad.hu","💼 All jobs"),("CV Online HU","https://www.cvonline.hu","💼 All jobs")],
+"Iceland":[("Alfred Iceland","https://alfred.is","💼 All jobs"),("Vinnumálastofnun","https://www.vinnumalastofnun.is","🏛️ Official"),("Indeed IS","https://is.indeed.com","💼 All jobs"),("Tvinna","https://www.tvinna.is","💼 All jobs")],
+"Latvia":[("CV.lv","https://www.cv.lv","💼 All jobs"),("Indeed LV","https://lv.indeed.com","💼 All jobs"),("NVA","https://www.nva.gov.lv","🏛️ Official"),("SS.lv Darbs","https://www.ss.lv/lv/work/","💼 All jobs")],
+"Liechtenstein":[("Stellen.li","https://www.stellen.li","💼 All jobs"),("Jobs.ch Liechtenstein","https://www.jobs.ch/en/vacancies/?location=liechtenstein","💼 All jobs"),("AMS Liechtenstein","https://www.ams.li","🏛️ Official"),("EURES","https://eures.europa.eu","🇪🇺 Europe")],
+"Lithuania":[("CVbankas","https://www.cvbankas.lt","💼 All jobs"),("CV.lt","https://www.cv.lt","💼 All jobs"),("Indeed LT","https://lt.indeed.com","💼 All jobs"),("Užimtumo tarnyba","https://uzt.lt","🏛️ Official")],
+"Luxembourg":[("Jobs.lu","https://www.jobs.lu","💼 All jobs"),("Moovijob","https://www.moovijob.com","💼 All jobs"),("Indeed LU","https://lu.indeed.com","💼 All jobs"),("ADEM","https://adem.public.lu","🏛️ Official"),("Randstad LU","https://www.randstad.lu","💼 All jobs")],
+"Slovakia":[("Profesia.sk","https://www.profesia.sk","💼 All jobs"),("Indeed SK","https://sk.indeed.com","💼 All jobs"),("Manpower SK","https://www.manpower.sk","💼 All jobs"),("UPSVR","https://www.upsvr.gov.sk","🏛️ Official")],
+"Slovenia":[("MojeDelo","https://www.mojedelo.com","💼 All jobs"),("Zaposlitev.net","https://www.zaposlitev.net","💼 All jobs"),("Indeed SI","https://si.indeed.com","💼 All jobs"),("Manpower SI","https://www.manpower.si","💼 All jobs"),("ZRSZ","https://www.ess.gov.si","🏛️ Official")],
 "Remote":[("Remote OK","https://remoteok.com","🏠 Remote"),("We Work Remotely","https://weworkremotely.com","🏠 Remote"),("Remotive","https://remotive.com","🏠 Remote"),("Himalayas","https://himalayas.app","🏠 Remote"),("Jobicy","https://jobicy.com","🏠 Remote"),("Working Nomads","https://www.workingnomads.com","🏠 Remote"),("FlexJobs","https://www.flexjobs.com","🏠 Remote")],
 }
 
@@ -400,6 +463,7 @@ def page_shell(title,desc,path,body):
 def seo_pages(jobs,now):
     pages={}
     cc=Counter(j["country"] for j in jobs)
+    for _c in SCHENGEN+["Ireland"]: cc.setdefault(_c,0)
     countries=sorted(cc,key=lambda c:(c!="Malta",-cc[c]))
     idx="<h1>Jobs by Country</h1><p>Fresh jobs in developed countries, collected from trusted job websites. Apply on the original site.</p><div class='chips'>"
     idx+="".join(f'<a href="/jobs/{slugify(c)}/">{esc(c)} ({cc[c]:,})</a>' for c in countries)+"</div>"
@@ -458,6 +522,9 @@ def render(jobs,now,report):
         if cc.get((name,flag)): ordered.append((name,flag,cc[(name,flag)]))
     for (name,flag),cnt in cc.most_common():
         if name not in ("Remote","Malta"): ordered.append((name,flag,cnt))
+    _have={n for n,_,_ in ordered}
+    for _n,_f,_k in COUNTRIES:
+        if (_n in SCHENGEN or _n=="Ireland") and _n not in _have: ordered.append((_n,_f,0))
     flags="".join(f'<button class="flag-btn{" active" if n=="All" else ""}" data-country="{esc(n.lower())}"><span class="flag">{f}</span>{esc(n)} <small>{cnt:,}</small></button>' for n,f,cnt in ordered)
     country_cards="".join(f'<button class="country-card" data-country="{esc(n.lower())}"><span class="bigflag">{f}</span><b>{esc(n)}</b><small>{cnt:,} jobs</small></button>' for n,f,cnt in ordered[1:])
     flagmap={n:f for n,f,_ in COUNTRIES}; flagmap["Remote"]="🏠"
