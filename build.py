@@ -509,14 +509,14 @@ def trust_pages(jobs,now):
 <label>Category</label><input name="category" placeholder="Hospitality, Healthcare…">
 <label>How often?</label><select name="frequency"><option>Daily</option><option>Twice a week</option><option>Weekly</option></select>
 <button type="submit">📩 Send Job Alert Request</button></form>
-<script>document.getElementById('alertForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('website'))return;const body=[...f.entries()].filter(([k])=>k!=='website').map(([k,v])=>k+': '+String(v).trim()).join('\\n');location.href='mailto:hello@plutopress.news?subject='+encodeURIComponent('Job alert: '+f.get('keyword')+' in '+f.get('country'))+'&body='+encodeURIComponent(body);};</script>"""
+<script>document.getElementById('alertForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('website'))return;const body=[...f.entries()].filter(([k])=>k!=='website').map(([k,v])=>k+': '+String(v).trim()).join('\\n');location.href='mailto:hello@plutopress.news?subject='+encodeURIComponent(('Job alert: '+f.get('keyword')+' in '+f.get('country')).replace(/[\r\n]+/g,' '))+'&body='+encodeURIComponent(body);};</script>"""
     employer_form="""<h1>📩 Post a Job on Plutopress</h1><p>Employers: fill this in, it opens your email app ready to send. We check every job before publishing. Never charge job seekers.</p>
 <form id="empForm"><input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><label>Company name</label><input name="company" required maxlength="120" autocomplete="organization"><label>Job title</label><input name="title" required maxlength="140">
 <label>Country &amp; city</label><input name="location" required placeholder="Valletta, Malta"><label>Job type</label><select name="type"><option>Full-time</option><option>Part-time</option><option>Remote</option><option>Contract</option></select>
 <label>Salary (optional)</label><input name="salary" placeholder="€1,800/month"><label>Link to apply</label><input name="link" type="url" placeholder="https://…">
 <label>Job description</label><textarea name="description" rows="6" required minlength="30" maxlength="4000"></textarea><label>Your contact email</label><input name="email" type="email" required maxlength="120" autocomplete="email" inputmode="email">
 <button type="submit">📩 Send Job by Email</button></form>
-<script>document.getElementById('empForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('website'))return;const body=[...f.entries()].filter(([k])=>k!=='website').map(([k,v])=>k+': '+String(v).trim()).join('\\n');location.href='mailto:hello@plutopress.news?subject='+encodeURIComponent('Post a job: '+f.get('title')+' — '+f.get('company'))+'&body='+encodeURIComponent(body);};</script>"""
+<script>document.getElementById('empForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('website'))return;const body=[...f.entries()].filter(([k])=>k!=='website').map(([k,v])=>k+': '+String(v).trim()).join('\\n');location.href='mailto:hello@plutopress.news?subject='+encodeURIComponent(('Post a job: '+f.get('title')+' — '+f.get('company')).replace(/[\r\n]+/g,' '))+'&body='+encodeURIComponent(body);};</script>"""
     return {
  "about/index.html":page_shell("About Plutopress Jobs","Plutopress collects fresh jobs from trusted job websites in developed countries.","/about/",f"<h1>About Plutopress Jobs</h1><p>Plutopress Jobs collects {total} fresh job listings from trusted job websites, official job services and company boards in Malta, Europe, the UK, USA, Canada, Australia, UAE and other developed countries.</p><p>We show a short summary here and send you to the original website to apply. Plutopress is not the employer and never charges job seekers.</p><p>Jobs refresh twice daily, at 07:00 and 19:00 Malta time.</p>"),
  "contact/index.html":page_shell("Contact Plutopress Jobs","Contact Plutopress Jobs by email.","/contact/",'<h1>Contact</h1><p>Email: <a href="mailto:hello@plutopress.news">hello@plutopress.news</a></p><p>Employers: <a href="/employers/">post a job</a>. Job seekers: <a href="/alerts/">free job alerts</a>.</p>'),
@@ -858,6 +858,7 @@ const q=document.getElementById('q'),countrySel=document.getElementById('country
 const typeSel=document.getElementById('typeSel'),dateSel=document.getElementById('dateSel'),salarySel=document.getElementById('salarySel'),sortSel=document.getElementById('sortSel');
 const cityInput=document.getElementById('cityInput'),visaSel=document.getElementById('visaSel'),langSel=document.getElementById('langSel'),salaryMin=document.getElementById('salaryMin');
 let saved=[];try{{saved=JSON.parse(localStorage.getItem('plutopress-saved')||'[]')}}catch(e){{saved=[]}}
+const safeUrl=u=>{{try{{const x=new URL(u);return x.protocol==='https:'?x.href:'#'}}catch(e){{return '#'}}}};
 const escH=s=>String(s||'').replace(/[&<>"']/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c]));
 function fmtSalary(s){{return String(s||'').replace(/(\d[\d,]*(?:\.\d+)?)\s*[kK]\b/g,(m,n)=>Math.round(parseFloat(n.replace(/,/g,''))*1000).toLocaleString('en-US')).replace(/\d[\d,]*(?:\.\d+)?/g,m=>{{const v=parseFloat(m.replace(/,/g,''));return v>=1000?Math.round(v).toLocaleString('en-US'):m;}});}}
 function ago(ts){{if(!ts)return'Recently';const s=Math.max(0,Date.now()/1000-ts);if(s<3600)return Math.max(1,Math.floor(s/60))+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago';}}
@@ -876,7 +877,7 @@ function cardHTML(j){{
  <p class="meta">🕐 ${{escH(j.type)}} · ${{ago(j.ts)}}</p>
  ${{j.salary?`<p class="salary">💰 ${{escH(fmtSalary(j.salary))}}</p>`:''}}
  <p class="summary">${{escH(j.summary)}}</p>${{j.summary&&j.summary.length>110?'<button class="see-more" type="button" aria-expanded="false">See more</button>':''}}
- <div class="card-foot"><span>via ${{escH(j.source)}}</span><span class="foot-btns"><button class="details">Details</button><a href="${{escH(j.link)}}" target="_blank" rel="noopener">Apply →</a></span></div></article>`;
+ <div class="card-foot"><span>via ${{escH(j.source)}}</span><span class="foot-btns"><button class="details">Details</button><a href="${{escH(safeUrl(j.link))}}" target="_blank" rel="noopener noreferrer">Apply →</a></span></div></article>`;
 }}
 function paintPortals(){{
  const box=document.getElementById('portalLinks');
@@ -967,7 +968,7 @@ function openModal(j,c){{
  document.getElementById('mMeta').textContent='🕐 '+((j.type||'')+' · '+ago(j.ts)+' · via '+(j.source||''));
  document.getElementById('mSalary').textContent=j.salary?'💰 '+fmtSalary(j.salary):'';
  document.getElementById('mSummary').textContent=j.summary||(c&&c.dataset.summary)||'Open the original listing for full details and application.';
- document.getElementById('mApply').href=currentLink;
+ document.getElementById('mApply').href=safeUrl(currentLink);
  const sim=JOBS.filter(x=>x.link!==currentLink&&x.cats&&j.cats&&x.cats.some(k=>j.cats.includes(k))&&(x.country===j.country)).slice(0,5);
  document.getElementById('mSimilar').innerHTML=sim.length?'<h3>Similar jobs</h3>'+sim.map(x=>`<button data-similar="${{escH(x.link)}}">${{escH(x.flag)}} ${{escH(x.title)}} — ${{escH(x.company)}}</button>`).join(''):'';
  lastFocus=document.activeElement;
