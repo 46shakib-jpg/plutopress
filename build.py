@@ -996,3 +996,5 @@ def main():
     print(f"Built {len(jobs)} unique jobs; countries={bycountry}")
     print(f"categories={by}; pages={len(pages)}; {len(page.encode()):,} bytes")
 if __name__=="__main__": main()
+
+# Schengen + Ireland countries
