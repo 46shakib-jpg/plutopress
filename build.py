@@ -85,44 +85,54 @@ def add(jobs,**kw):
         kw["categories"]=classify(kw); kw["country"],kw["flag"]=country_of(kw); jobs.append(kw)
 def collect():
     jobs=[]; report=[]
-    sources=[
-      ("Remote OK","https://remoteok.com/api"),
-      ("Arbeitnow","https://www.arbeitnow.com/api/job-board-api"),
-      ("Jobicy","https://jobicy.com/api/v2/remote-jobs?count=50"),
-      ("Himalayas","https://himalayas.app/jobs/api?limit=50"),
-      ("Remotive","https://remotive.com/api/remote-jobs?limit=50"),
-    ]
-    for name,url in sources:
+    def run(name,fn):
         before=len(jobs)
-        try:
+        try: fn(); report.append((name,len(jobs)-before,None))
+        except Exception as e: report.append((name,len(jobs)-before,f"{type(e).__name__}: {e}"))
+    def remoteok():
+        d=fetch_json("https://remoteok.com/api")
+        for j in d[1:]:
+            sal=f"${j['salary_min']:,}–${j.get('salary_max',0):,}" if j.get("salary_min") else ""
+            add(jobs,title=j.get("position"),company=j.get("company"),link=j.get("url"),location=j.get("location") or "Remote",salary=sal,logo=j.get("company_logo") or j.get("logo"),tags=j.get("tags") or [],summary=j.get("description"),source="Remote OK",published=j.get("date"),remote=True)
+    def arbeitnow():
+        for page in range(1,16):
+            d=fetch_json(f"https://www.arbeitnow.com/api/job-board-api?page={page}")
+            if not d.get("data"): break
+            for j in d["data"]:
+                add(jobs,title=j.get("title"),company=j.get("company_name"),link=j.get("url"),location=j.get("location") or "Germany",type=", ".join(j.get("job_types") or []) or "Full-time",tags=j.get("tags") or [],summary=j.get("description"),source="Arbeitnow",published=j.get("created_at"),remote=bool(j.get("remote")))
+    def jobicy():
+        for ind in ["","engineering","healthcare","education","sales","marketing","finance","design","support","operations"]:
+            url="https://jobicy.com/api/v2/remote-jobs?count=100"+(f"&industry={ind}" if ind else "")
+            try: d=fetch_json(url)
+            except Exception: continue
+            for j in d.get("jobs",[]):
+                add(jobs,title=j.get("jobTitle"),company=j.get("companyName"),link=j.get("url"),location=j.get("jobGeo") or "Remote",type=", ".join(j.get("jobType") or []),logo=j.get("companyLogo"),tags=j.get("jobIndustry") or [],summary=j.get("jobExcerpt") or j.get("jobDescription"),source="Jobicy",published=j.get("pubDate"),remote=True)
+    def himalayas():
+        cursor=None
+        for _ in range(40):
+            url="https://himalayas.app/jobs/api?limit=20"+(f"&cursor={cursor}" if cursor else "")
             d=fetch_json(url)
-            if name=="Remote OK":
-                for j in d[1:]:
-                    sal=""
-                    if j.get("salary_min"): sal=f"${j['salary_min']:,}–${j.get('salary_max',0):,}"
-                    add(jobs,title=j.get("position"),company=j.get("company"),link=j.get("url"),location=j.get("location") or "Remote",salary=sal,logo=j.get("company_logo") or j.get("logo"),tags=j.get("tags") or [],summary=j.get("description"),source=name,published=j.get("date"),remote=True)
-            elif name=="Arbeitnow":
-                for j in d.get("data",[]):
-                    add(jobs,title=j.get("title"),company=j.get("company_name"),link=j.get("url"),location=j.get("location") or "Germany",type=", ".join(j.get("job_types") or []) or "Full-time",tags=j.get("tags") or [],summary=j.get("description"),source=name,published=j.get("created_at"),remote=bool(j.get("remote")))
-            elif name=="Jobicy":
-                for j in d.get("jobs",[]):
-                    add(jobs,title=j.get("jobTitle"),company=j.get("companyName"),link=j.get("url"),location=j.get("jobGeo") or "Remote",type=", ".join(j.get("jobType") or []),logo=j.get("companyLogo"),tags=j.get("jobIndustry") or [],summary=j.get("jobExcerpt") or j.get("jobDescription"),source=name,published=j.get("pubDate"),remote=True)
-            elif name=="Himalayas":
-                for j in d.get("jobs",[]):
-                    sal=""
-                    if j.get("minSalary"): sal=f"{j.get('currency') or ''} {j['minSalary']:,}–{j.get('maxSalary') or ''}"
-                    add(jobs,title=j.get("title"),company=j.get("companyName"),link=j.get("applicationLink") or j.get("guid"),location=", ".join(j.get("locationRestrictions") or []) or "Remote",type=j.get("employmentType") or "Full-time",salary=sal,logo=j.get("companyLogo"),tags=(j.get("parentCategories") or [])+(j.get("categories") or []),summary=j.get("excerpt") or j.get("description"),source=name,published=j.get("pubDate"),remote=True)
-            elif name=="Remotive":
-                for j in d.get("jobs",[]):
-                    add(jobs,title=j.get("title"),company=j.get("company_name"),link=j.get("url"),location=j.get("candidate_required_location") or "Remote",type=(j.get("job_type") or "full_time").replace("_"," ").title(),salary=j.get("salary") or "",logo=j.get("company_logo"),tags=[j.get("category","")]+(j.get("tags") or []),summary=j.get("description"),source=name,published=j.get("publication_date"),remote=True)
-            report.append((name,len(jobs)-before,None))
-        except Exception as e: report.append((name,0,f"{type(e).__name__}: {e}"))
+            for j in d.get("jobs",[]):
+                sal=f"{j.get('currency') or ''} {j['minSalary']:,}–{j.get('maxSalary') or ''}" if j.get("minSalary") else ""
+                add(jobs,title=j.get("title"),company=j.get("companyName"),link=j.get("applicationLink") or j.get("guid"),location=", ".join(j.get("locationRestrictions") or []) or "Remote",type=j.get("employmentType") or "Full-time",salary=sal,logo=j.get("companyLogo"),tags=(j.get("parentCategories") or [])+(j.get("categories") or []),summary=j.get("excerpt") or j.get("description"),source="Himalayas",published=j.get("pubDate"),remote=True)
+            cursor=d.get("nextCursor")
+            if not cursor: break
+    def remotive():
+        d=fetch_json("https://remotive.com/api/remote-jobs?limit=100")
+        for j in d.get("jobs",[]):
+            add(jobs,title=j.get("title"),company=j.get("company_name"),link=j.get("url"),location=j.get("candidate_required_location") or "Remote",type=(j.get("job_type") or "full_time").replace("_"," ").title(),salary=j.get("salary") or "",logo=j.get("company_logo"),tags=[j.get("category","")]+(j.get("tags") or []),summary=j.get("description"),source="Remotive",published=j.get("publication_date"),remote=True)
+    def nomads():
+        d=fetch_json("https://www.workingnomads.com/api/exposed_jobs/")
+        for j in d:
+            add(jobs,title=j.get("title"),company=j.get("company_name"),link=j.get("url"),location=j.get("location") or "Remote",tags=[j.get("category_name","")],summary=j.get("description"),source="Working Nomads",published=j.get("pub_date"),remote=True)
+    for name,fn in [("Remote OK",remoteok),("Arbeitnow",arbeitnow),("Jobicy",jobicy),("Himalayas",himalayas),("Remotive",remotive),("Working Nomads",nomads)]:
+        run(name,fn)
     seen=set(); unique=[]
     for j in jobs:
-        k=(j["title"].lower(),j["company"].lower())
+        k=(j["title"].lower().strip(),j["company"].lower().strip())
         if k not in seen: seen.add(k); unique.append(j)
     unique.sort(key=lambda j:j["published"] or datetime.min.replace(tzinfo=timezone.utc),reverse=True)
-    return unique,report
+    return unique[:3000],report
 def ago(dt,now):
     if not dt: return "Recently"
     s=max(0,int((now-dt).total_seconds()))
@@ -212,7 +222,7 @@ footer{{background:#141a20;color:#d8dee4;padding:38px 20px;text-align:center}}fo
 <div class="grid" id="grid">{cards}</div>
 <p id="none" hidden style="text-align:center;color:#777;padding:30px">No jobs found. Try another job or country.</p>
 <button id="more">Show more jobs</button></main>
-<footer><p><b>PLUTOPRESS JOBS</b></p><p>Jobs are collected from Remote OK, Arbeitnow, Jobicy, Himalayas and Remotive. Plutopress does not employ you — always apply on the original website linked on each job.</p><p>Updated hourly · {updated}</p></footer>
+<footer><p><b>PLUTOPRESS JOBS</b></p><p>Jobs are collected from Remote OK, Arbeitnow, Jobicy, Himalayas, Remotive and Working Nomads. Plutopress does not employ you — always apply on the original website linked on each job.</p><p>Updated hourly · {updated}</p></footer>
 <script>
 let cat='All',country='all',limit=60;
 const cards=[...document.querySelectorAll('.card')],q=document.getElementById('q'),cq=document.getElementById('cq');
