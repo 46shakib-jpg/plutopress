@@ -6,7 +6,7 @@ Aggregates public job APIs, RSS/Atom feeds and robots-listed job sitemaps
 Every job links to the original website to apply."""
 import html, json, re, shutil, sys, urllib.request, urllib.parse, concurrent.futures
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 DOMAIN="plutopress.news"
@@ -28,6 +28,22 @@ KEYWORDS={
 "Finance":["finance","accounting","accountant","bookkeep","payroll","banking","insurance","buchhaltung","finanzen","steuer","comptable","contable","contabile","boekhouder"],
 "Engineering":["engineering","mechanical","electrical engineer","civil engineer","industrial","manufacturing","ingenieur","techniker","maschinenbau","ingénieur","ingeniero","ingegnere"],
 }
+
+_EXTRA={
+"Hospitality":["hotel","resort","spa","casino","tourism","tourist","travel","guest","front desk","concierge","sommelier","dishwasher","housekeep","room attendant","night auditor","banquet","catering","bakery","baker","pastry","pizzaiolo","gelato","ristorante","albergo","hotelero","hosteleria","hostelería","hôtellerie","restauration","hôtesse","gastgewerbe","hotellerie","zimmer","empfang","horeca","bediening","gastvrouw","receptioniste","turismo","viaggi","reception","cameriere","barman","bagnino","animatore"],
+"Healthcare":["care","carer","nursing","midwife","surgeon","physician","dentist","pharmacist","physiotherap","psycholog","radiolog","laboratory","lab technician","paramedic","ambulance","veterinary","vet ","optician","audiologist","social worker","support worker","healthcare assistant","altenpflege","krankenpflege","pflegekraft","gesundheit","medizin","soins","santé","infirmière","aide-soignant","salud","enfermería","cuidador","sanità","assistenza","infermiera","badante","gezondheid","verpleegkundige","verzorgende"],
+"IT/Tech":["developer","programmer","software","web ","app ","ios","android","devops","sysadmin","helpdesk","it support","technical support","data analyst","data scientist","machine learning","artificial intelligence"," ai ","cyber","qa ","tester","scrum","product owner","ux","ui designer","graphic designer","entwickler","informatiker","programmierer","développeur","informaticien","desarrollador","programador","sviluppatore","programmatore","ontwikkelaar"],
+"Construction":["construction","building","bricklayer","roofer","painter","decorator","plasterer","tiler","scaffolder","crane","excavator","foreman","site ","handyman","maintenance technician","facility technician","bauarbeiter","handwerker","maler","dachdecker","maurer","zimmermann","chantier","bâtiment","peintre","obrero","construcción","pintor","muratore","edilizia","imbianchino","bouwvakker","timmerman","schilder"],
+"Retail/Sales":["retail","sales","shop","store","cashier","merchandiser","promoter","telesales","business development","account executive","verkäuferin","einzelhandel","vertrieb","vendeuse","vente","comercial","ventas","dependiente","vendita","commesso","negocio","winkelmedewerker","verkoop"],
+"Office/Admin":["office","admin","reception","secretary","data entry","customer service","call centre","call center","operations","project manager","coordinator","assistant","clerk","receptionist","hr ","recruiter","recruitment","marketing","social media","content","copywriter","translator","interpreter","sachbearbeiter","bürokraft","sekretär","empfangskraft","accueil","secrétaire","administratif","oficina","secretaria","atención al cliente","ufficio","segretaria","impiegato","kantoor","secretaresse","klantenservice"],
+"Driving/Delivery":["driver","driving","delivery","courier","chauffeur","truck","van ","bus driver","taxi","rider","logistics","fahrer","kraftfahrer","lieferfahrer","livreur","chauffeur-livreur","repartidor","conductor","autista","corriere","bezorger","chauffeur"],
+"Cleaning":["cleaner","cleaning","housekeeper","janitor","domestic","laundry","reinigungskraft","putzkraft","hausdame","femme de ménage","nettoyage","limpiador","limpieza","addetto pulizie","pulizie","schoonmaker","schoonmaak"],
+"Warehouse":["warehouse","picker","packer","forklift","stock","inventory","dispatch","goods in","lagerarbeiter","lagermitarbeiter","kommissionierer","magasinier","préparateur","mozo de almacén","almacén","magazziniere","magazijnmedewerker","orderpicker"],
+"Education":["teacher","tutor","lecturer","professor","school","nursery","kindergarten","childcare","trainer","instructor","education","lehrer","erzieher","kinderpfleger","enseignant","professeur","animateur","profesor","maestro","educador","insegnante","educatore","leraar","docent","pedagogisch"],
+"Finance":["finance","accountant","accounting","bookkeeper","payroll","bank","insurance","auditor","tax ","buchhalter","steuerberater","finanz","comptable","finance","contable","finanzas","ragioniere","contabilità","boekhouder","financieel"],
+"Engineering":["engineer","engineering","mechanic","technician","maintenance","electrical","mechanical","industrial","manufacturing","production","machine operator","cnc","welder","fitter","ingenieur","techniker","mechaniker","elektroniker","ingénieur","technicien","mécanicien","ingeniero","técnico","mecánico","ingegnere","tecnico","meccanico","monteur","technicus"],
+}
+for _k,_v in _EXTRA.items(): KEYWORDS.setdefault(_k,[]).extend(_v)
 COUNTRIES=[
  ("Malta","🇲🇹",["malta","valletta","sliema","st julian","birkirkara"]),
  ("Germany","🇩🇪",["germany","deutschland","berlin","hamburg","munich","münchen","köln","cologne","frankfurt","stuttgart","düsseldorf","dortmund","essen","leipzig","bremen","dresden","hannover","nürnberg"]),
@@ -100,7 +116,18 @@ def add(jobs,**kw):
         t=str(kw["type"]).lower()
         kw["typekey"]="remote" if kw["remote"] or "remote" in t else ("part-time" if "part" in t else "full-time")
         if kw["typekey"]=="remote" and "remote" not in t: kw["type"]="Remote · "+str(kw["type"])
-        kw["categories"]=classify(kw); kw["country"],kw["flag"]=country_of(kw); jobs.append(kw)
+        kw["categories"]=classify(kw); kw["country"],kw["flag"]=country_of(kw)
+        loc=str(kw.get("location") or ""); city=loc.split(",")[0].strip()
+        kw["city"]=city if city and city.lower() not in (kw["country"].lower(),"remote","worldwide") and len(city)<40 else ""
+        text=(str(kw.get("title",""))+" "+str(kw.get("summary",""))+" "+" ".join(kw.get("tags",[]))).lower()
+        kw["visa"]=any(w in text for w in ["visa sponsorship","sponsor visa","work permit","visa support","relocation package","relocation support","sponsorship available"])
+        langs=[]
+        for lang,words in [("English",["english"]),("German",["german","deutsch"]),("French",["french","français"]),("Spanish",["spanish","español"]),("Italian",["italian","italiano"]),("Dutch",["dutch","nederlands"]),("Maltese",["maltese","malti"]),("Polish",["polish","polski"]),("Portuguese",["portuguese","português"])]:
+            if any(w in text for w in words): langs.append(lang)
+        kw["langs"]=langs
+        nums=[float(x.replace(",","")) for x in re.findall(r"\d[\d,]{2,}",str(kw.get("salary") or ""))]
+        kw["salarynum"]=max(nums) if nums else 0
+        jobs.append(kw)
 
 def slug_title(s):
     s=urllib.parse.unquote(s or "")
@@ -260,12 +287,19 @@ def collect():
                 report.append((name,0,f"{type(e).__name__}: {e}"))
     ALLOWED={"Malta","Germany","United Kingdom","USA","France","Netherlands","Switzerland","Canada","Spain","Italy","Ireland","Poland","Portugal","Austria","Belgium","Sweden","Norway","Denmark","Finland","Australia","UAE","New Zealand","Qatar","Saudi Arabia","Singapore","Japan","South Korea","Remote","Worldwide"}
     jobs=[j for j in jobs if j["country"] in ALLOWED]
+    cutoff=datetime.now(timezone.utc)-timedelta(days=45)
+    jobs=[j for j in jobs if not j["published"] or j["published"]>=cutoff]
+    epoch=datetime.min.replace(tzinfo=timezone.utc)
+    jobs.sort(key=lambda j:j["published"] or epoch,reverse=True)
     seen=set(); unique=[]
     for j in jobs:
         k=j["link"].lower().strip()
+        generic=any(w in j["company"].lower() for w in ["via ","client","employer","company"])
+        if not generic:
+            fk=re.sub(r"[^a-z0-9]+"," ",(j["title"]+" "+j["company"]+" "+j.get("city","")+" "+j["country"]).lower()).strip()
+            if fk in seen: continue
+            seen.add(fk)
         if k not in seen: seen.add(k); unique.append(j)
-    epoch=datetime.min.replace(tzinfo=timezone.utc)
-    unique.sort(key=lambda j:j["published"] or epoch,reverse=True)
     # Malta first (all), then guarantee top jobs per country, then newest overall
     selected=[]; chosen=set()
     def take(j):
@@ -330,6 +364,73 @@ PORTALS={
 "Remote":[("Remote OK","https://remoteok.com","🏠 Remote"),("We Work Remotely","https://weworkremotely.com","🏠 Remote"),("Remotive","https://remotive.com","🏠 Remote"),("Himalayas","https://himalayas.app","🏠 Remote"),("Jobicy","https://jobicy.com","🏠 Remote"),("Working Nomads","https://www.workingnomads.com","🏠 Remote"),("FlexJobs","https://www.flexjobs.com","🏠 Remote")],
 }
 
+def slugify(s):
+    s=re.sub(r"[^a-z0-9]+","-",str(s).lower().replace("/","-")).strip("-")
+    return s or "jobs"
+def job_json(j):
+    return dict(title=j["title"],company=j["company"],link=j["link"],location=j["location"],city=j.get("city",""),country=j["country"],flag=j["flag"],type=j["type"],typekey=j["typekey"],salary=j["salary"],salarynum=j.get("salarynum",0),visa=bool(j.get("visa")),langs=j.get("langs",[]),source=j["source"],ts=int(j["published"].timestamp()) if j["published"] else 0,cats=j["categories"],summary=j["summary"][:220],logo=j["logo"] if j["logo"].startswith("http") else "")
+def page_shell(title,desc,path,body):
+    url=f"https://{DOMAIN}{path}"
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary">
+<link rel="icon" href="/icon.svg"><link rel="manifest" href="/manifest.webmanifest">
+<style>body{{margin:0;font-family:Inter,system-ui,sans-serif;color:#17202a;background:#fff}}header,main,footer{{max-width:1100px;margin:auto;padding:20px}}a{{color:#c40000;font-weight:800;text-decoration:none}}h1{{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3.4rem);margin:.3em 0}}h2{{font-family:Georgia,serif}}.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}}.card{{border:1px solid #eee;border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:8px}}.card h3{{margin:0}}.company{{color:#c40000;font-weight:900;margin:0}}.meta{{color:#667;margin:0}}.summary{{color:#556;line-height:1.5}}.card-foot{{margin-top:auto;display:flex;justify-content:space-between;align-items:center}}.card-foot a{{background:#c40000;color:#fff;padding:10px 14px;border-radius:999px}}.logo,.save,.details,.badge{{display:none}}.salary{{color:#0f6b4f;font-weight:900}}.chips a{{display:inline-block;border:1px solid #f0dede;border-radius:999px;padding:8px 13px;margin:4px}}input,select,textarea{{width:100%;padding:13px;border:1px solid #ddd;border-radius:14px;font:inherit;margin:6px 0 14px}}label{{font-weight:900}}button{{background:#c40000;color:#fff;border:0;border-radius:999px;padding:14px 24px;font:inherit;font-weight:900;cursor:pointer}}footer{{color:#667;border-top:1px solid #eee;margin-top:40px}}@media(max-width:700px){{.grid{{grid-template-columns:1fr}}}}</style></head>
+<body><header><a href="/">◎ PLUTO<b>PRESS</b> JOBS</a> &nbsp; <a href="/jobs/">Countries</a> &nbsp; <a href="/alerts/">Job Alerts</a> &nbsp; <a href="/employers/">Post a Job</a></header><main>{body}</main>
+<footer><p><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/report/">Report a job / scam warning</a></p><p>Plutopress is a job aggregator, not the employer. Always apply on the original website. Never pay anyone to apply for a job.</p></footer>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{{}});</script></body></html>"""
+def seo_pages(jobs,now):
+    pages={}
+    cc=Counter(j["country"] for j in jobs)
+    countries=sorted(cc,key=lambda c:(c!="Malta",-cc[c]))
+    idx="<h1>Jobs by Country</h1><p>Fresh jobs in developed countries, collected from trusted job websites. Apply on the original site.</p><div class='chips'>"
+    idx+="".join(f'<a href="/jobs/{slugify(c)}/">{esc(c)} ({cc[c]:,})</a>' for c in countries)+"</div>"
+    pages["jobs/index.html"]=page_shell("Jobs by Country | Plutopress Jobs","Browse fresh jobs by country in Malta, Europe, UK, USA, Canada, Australia and UAE.","/jobs/",idx)
+    for c in countries:
+        cj=[j for j in jobs if j["country"]==c]
+        cats=[cat for cat in CATEGORIES if any(cat in j["categories"] for j in cj)]
+        body=f"<h1>Jobs in {esc(c)}</h1><p>{len(cj):,} fresh jobs in {esc(c)} — all kinds of jobs, updated twice daily. Tap Apply to go to the original job website.</p>"
+        body+="<div class='chips'>"+"".join(f'<a href="/jobs/{slugify(c)}/{slugify(cat)}/">{esc(cat)} jobs</a>' for cat in cats)+"</div>"
+        if c in PORTALS:
+            body+=f"<h2>{esc(c)} job portals</h2><div class='chips'>"+"".join(f'<a href="{u}" target="_blank" rel="noopener">{esc(t)} ↗</a>' for t,u,tag in PORTALS[c])+"</div>"
+        body+="<h2>Latest jobs</h2><div class='grid'>"+"".join(card(j,now) for j in cj[:60])+"</div>"
+        body+=f'<p><a href="/?country={urllib.parse.quote(c.lower())}#jobs">See all {len(cj):,} jobs in {esc(c)} with filters →</a></p>'
+        pages[f"jobs/{slugify(c)}/index.html"]=page_shell(f"Jobs in {c} — {len(cj):,} vacancies | Plutopress",f"Find {len(cj):,} fresh jobs in {c}: hospitality, healthcare, IT, construction, driving and more. Apply on the original website.",f"/jobs/{slugify(c)}/",body)
+        for cat in cats:
+            kj=[j for j in cj if cat in j["categories"]]
+            if len(kj)<3: continue
+            b=f"<h1>{esc(cat)} Jobs in {esc(c)}</h1><p>{len(kj):,} {esc(cat.lower())} jobs in {esc(c)}, updated twice daily. Apply safely on the original website.</p>"
+            b+="<div class='grid'>"+"".join(card(j,now) for j in kj[:60])+"</div>"
+            b+=f'<p><a href="/?country={urllib.parse.quote(c.lower())}&category={urllib.parse.quote(cat)}#jobs">Filter all {esc(cat)} jobs in {esc(c)} →</a> · <a href="/jobs/{slugify(c)}/">All jobs in {esc(c)}</a></p>'
+            pages[f"jobs/{slugify(c)}/{slugify(cat)}/index.html"]=page_shell(f"{cat} Jobs in {c} — {len(kj):,} vacancies | Plutopress",f"Browse {len(kj):,} {cat.lower()} jobs in {c}. Fresh listings from trusted job websites, apply on the original site.",f"/jobs/{slugify(c)}/{slugify(cat)}/",b)
+    return pages
+def trust_pages(jobs,now):
+    total=f"{len(jobs):,}"
+    alert_form="""<h1>🔔 Free Job Alerts</h1><p>Tell us the job you want. This form opens your email app with everything filled in — press Send and we add you manually. No account, no password. You can stop any time by replying STOP.</p>
+<form id="alertForm"><label>Your email</label><input name="email" type="email" required placeholder="you@email.com">
+<label>Job keyword</label><input name="keyword" required placeholder="Chef, Nurse, Driver…">
+<label>Country</label><input name="country" placeholder="Malta, Germany, UK…">
+<label>Category</label><input name="category" placeholder="Hospitality, Healthcare…">
+<label>How often?</label><select name="frequency"><option>Daily</option><option>Twice a week</option><option>Weekly</option></select>
+<button type="submit">📩 Send Job Alert Request</button></form>
+<script>document.getElementById('alertForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const body=[...f.entries()].map(([k,v])=>k+': '+v).join('\\n');location.href='mailto:hello@plutopress.news?subject='+encodeURIComponent('Job alert: '+f.get('keyword')+' in '+f.get('country'))+'&body='+encodeURIComponent(body);};</script>"""
+    employer_form="""<h1>📩 Post a Job on Plutopress</h1><p>Employers: fill this in, it opens your email app ready to send. We check every job before publishing. Never charge job seekers.</p>
+<form id="empForm"><label>Company name</label><input name="company" required><label>Job title</label><input name="title" required>
+<label>Country &amp; city</label><input name="location" required placeholder="Valletta, Malta"><label>Job type</label><select name="type"><option>Full-time</option><option>Part-time</option><option>Remote</option><option>Contract</option></select>
+<label>Salary (optional)</label><input name="salary" placeholder="€1,800/month"><label>Link to apply</label><input name="link" type="url" placeholder="https://…">
+<label>Job description</label><textarea name="description" rows="6" required></textarea><label>Your contact email</label><input name="email" type="email" required>
+<button type="submit">📩 Send Job by Email</button></form>
+<script>document.getElementById('empForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const body=[...f.entries()].map(([k,v])=>k+': '+v).join('\\n');location.href='mailto:hello@plutopress.news?subject='+encodeURIComponent('Post a job: '+f.get('title')+' — '+f.get('company'))+'&body='+encodeURIComponent(body);};</script>"""
+    return {
+ "about/index.html":page_shell("About Plutopress Jobs","Plutopress collects fresh jobs from trusted job websites in developed countries.","/about/",f"<h1>About Plutopress Jobs</h1><p>Plutopress Jobs collects {total} fresh job listings from trusted job websites, official job services and company boards in Malta, Europe, the UK, USA, Canada, Australia, UAE and other developed countries.</p><p>We show a short summary here and send you to the original website to apply. Plutopress is not the employer and never charges job seekers.</p><p>Jobs refresh twice daily, at 07:00 and 19:00 Malta time.</p>"),
+ "contact/index.html":page_shell("Contact Plutopress Jobs","Contact Plutopress Jobs by email.","/contact/",'<h1>Contact</h1><p>Email: <a href="mailto:hello@plutopress.news">hello@plutopress.news</a></p><p>Employers: <a href="/employers/">post a job</a>. Job seekers: <a href="/alerts/">free job alerts</a>.</p>'),
+ "privacy/index.html":page_shell("Privacy Policy | Plutopress Jobs","How Plutopress Jobs handles your data.","/privacy/","<h1>Privacy Policy</h1><p>Plutopress Jobs does not require an account. Saved jobs and alert preferences are stored only in your own browser (localStorage).</p><p>If you email us for job alerts or to post a job, we use your email only for that purpose. You can ask us to delete it any time.</p><p>When you tap Apply, you leave Plutopress and the original job website's privacy policy applies. Job listings link to third-party websites we do not control.</p><p>Questions: <a href='mailto:hello@plutopress.news'>hello@plutopress.news</a></p>"),
+ "terms/index.html":page_shell("Terms | Plutopress Jobs","Terms of use for Plutopress Jobs.","/terms/","<h1>Terms of Use</h1><p>Plutopress is a job aggregator. Listings come from third-party job websites; we do not guarantee a job is still open, and the employer makes all hiring decisions.</p><p>Always apply on the original website. Never pay anyone to apply for a job, and never send money, bank details or copies of ID to an unverified 'employer'.</p><p>Employers must post real jobs with honest pay and location. We may remove listings that break these rules.</p>"),
+ "report/index.html":page_shell("Report a Job / Scam Warning | Plutopress","Report a suspicious job listing.","/report/",'<h1>🚨 Report a Job / Scam Warning</h1><p><b>Real employers never ask you to pay to apply.</b> Warning signs: payment for training/visa/uniform before starting, salary too good to be true, contact only on WhatsApp/Telegram, asking for bank login or gift cards.</p><p>Report a suspicious listing: <a href="mailto:hello@plutopress.news?subject=Report%20a%20job">hello@plutopress.news</a> — include the job title and link.</p>'),
+ "alerts/index.html":page_shell("Free Job Alerts | Plutopress Jobs","Get new jobs by email: chef, nurse, driver and more in Malta and developed countries.","/alerts/",alert_form),
+ "employers/index.html":page_shell("Post a Job | Plutopress Jobs","Post your vacancy on Plutopress Jobs and reach job seekers in Malta, Europe and beyond.","/employers/",employer_form),
+    }
+
 def render(jobs,now,report):
     by={c:[j for j in jobs if c in j["categories"]] for c in CATEGORIES}
     cc=Counter((j["country"],j["flag"]) for j in jobs)
@@ -364,11 +465,18 @@ def render(jobs,now,report):
     cards="<p style=\"text-align:center;color:#777;padding:30px\">Loading jobs…</p>"
     updated=now.strftime("%d %b %Y, %H:%M UTC")
     sources=", ".join(sorted({j["source"] for j in jobs}))
+    real_companies=[c for c in Counter(j["company"] for j in jobs).most_common(200) if not any(w in c[0].lower() for w in ["via ","client","employer","company"])][:12]
+    company_cards="".join(f'<button class="cat-card company-card" data-q="{esc(c.lower())}"><span class="cat-icon">🏢</span><b>{esc(c)}</b><small>{n:,} jobs</small></button>' for c,n in real_companies)
+    salary_count=sum(1 for j in jobs if j["salary"]); visa_count=sum(1 for j in jobs if j.get("visa"))
+    seo_links="".join(f'<a class="pop" style="text-decoration:none;display:inline-block" href="/jobs/{slugify(n)}/">{f} Jobs in {esc(n)}</a>' for n,f,cnt in ordered[1:13])
     popular=["Nurse","Driver","Chef","Software Developer","Cleaner","Warehouse","Teacher","Remote","Hotel","Electrician"]
     pop="".join(f'<button class="pop" data-q="{p.lower()}">{p}</button>' for p in popular)
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plutopress Jobs — Jobs in Malta, Europe, UK, USA &amp; More</title>
 <meta name="description" content="Plutopress Jobs collects fresh jobs of all kinds from trusted job websites in Malta, Europe, UK, USA, Canada, Australia and UAE. Search by job, country or category, apply on the original site.">
+<link rel="canonical" href="https://plutopress.news/"><meta property="og:title" content="Plutopress Jobs — Find your next job"><meta property="og:description" content="Fresh jobs in Malta, Europe, UK, USA, Canada, Australia & UAE. Apply on the original website."><meta property="og:type" content="website"><meta property="og:url" content="https://plutopress.news/"><meta name="twitter:card" content="summary">
+<link rel="icon" href="/icon.svg"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#c40000">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"Plutopress Jobs","url":"https://plutopress.news/","potentialAction":{{"@type":"SearchAction","target":"https://plutopress.news/?q={{search_term_string}}","query-input":"required name=search_term_string"}}}}</script>
 <style>
 *{{box-sizing:border-box}}html{{scroll-behavior:smooth}}body{{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff;color:#17202a}}
 header{{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid #eee}}
@@ -470,9 +578,19 @@ footer a{{color:#ffb3b3;font-weight:800;text-decoration:none;margin:0 10px}}
 .footer-portal b{{color:#fff;display:block;margin-bottom:8px}}.footer-portal a{{display:block;margin:5px 0;color:#ffb3b3}}
 @media(max-width:760px){{.portal-grid{{display:flex;overflow-x:auto;padding:4px 2px 18px;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory}}.portal-card{{flex:0 0 86%;scroll-snap-align:start}}.portal-btns{{grid-template-columns:1fr 1fr}}}}
 @media(max-width:760px){{.topnav a:not(.post-btn){{display:none}}.hero-search{{grid-template-columns:1fr}}.grid{{grid-template-columns:1fr}}nav.cats{{top:66px}}.logo-main{{font-size:1.3rem}}}}
+
+:focus-visible{{outline:3px solid #c40000;outline-offset:2px}}
+.skip{{position:absolute;left:-999px}}.skip:focus{{left:12px;top:12px;background:#fff;padding:10px;z-index:99}}
+.filters{{position:sticky;top:118px;z-index:19;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);padding-bottom:12px;border-bottom:1px solid #f3e2e2}}
+.filters input{{border:1px solid #e5e5e5;border-radius:999px;padding:10px 14px;font:inherit;font-weight:700}}
+.similar{{margin-top:18px;border-top:1px solid #eee;padding-top:12px}}.similar button{{display:block;width:100%;text-align:left;border:1px solid #f0dede;background:#fffafa;border-radius:14px;padding:11px 13px;margin:7px 0;font:inherit;font-weight:800;cursor:pointer}}
+.alert-cta{{background:linear-gradient(135deg,#17202a,#263645);color:#fff;border-radius:28px;padding:34px 26px;text-align:center}}
+.alert-cta a{{display:inline-block;background:#c40000;color:#fff;font-weight:900;text-decoration:none;padding:14px 26px;border-radius:999px;margin:6px}}
+@media(prefers-reduced-motion:reduce){{*{{animation:none!important;transition:none!important;scroll-behavior:auto!important}}.ticker div{{animation:none!important}}}}
 </style></head><body>
+<a class="skip" href="#jobs">Skip to jobs</a>
 <header><div class="bar"><a class="logo-main" href="#"><span class="globe">◎</span><span>PLUTO<b>PRESS</b></span></a>
-<div class="topnav"><a href="#categories">Categories</a><a href="#countries">Countries</a><a href="#portals">Portals</a><a href="#jobs">Jobs</a><button id="savedBtn">♡ Saved <span id="savedCount"></span></button><a class="post-btn" href="mailto:hello@plutopress.news?subject=Post%20a%20job%20on%20Plutopress">Post a Job</a></div></div></header>
+<div class="topnav"><a href="#categories">Categories</a><a href="#countries">Countries</a><a href="#portals">Portals</a><a href="#jobs">Jobs</a><button id="savedBtn">♡ Saved <span id="savedCount"></span></button><a href="/alerts/">🔔 Alerts</a><a class="post-btn" href="/employers/">Post a Job</a></div></div></header>
 <section class="hero"><h1>Find your next <em>job</em>.</h1><p>All kinds of jobs in Malta, Europe, UK, USA, Canada, Australia &amp; UAE — collected from trusted job websites. Apply safely on the original website.</p>
 <form class="hero-search" id="heroSearch">
 <input id="q" placeholder="🔎 Job title or company…" aria-label="Job title or company">
@@ -496,6 +614,11 @@ footer a{{color:#ffb3b3;font-weight:800;text-decoration:none;margin:0 10px}}
 <div class="country-grid">{country_cards}</div></section>
 <section class="block" id="portals"><div class="sec-head"><h2>🔗 Job Portals by Country</h2><span>Official + major + hospitality / healthcare / IT</span></div>
 <div class="portal-grid">{portal_cards}</div></section>
+<section class="block" id="companies"><div class="sec-head"><h2>🏢 Top Companies Hiring</h2><span>{salary_count:,} jobs show salary · {visa_count:,} mention visa/relocation</span></div>
+<div class="cat-grid">{company_cards}</div>
+<p style="margin-top:16px"><button class="pop" id="salaryBtn">💰 Jobs with salary ({salary_count:,})</button><button class="pop" id="visaBtn">🛂 Visa / relocation jobs ({visa_count:,})</button></p></section>
+<section class="block"><div class="sec-head"><h2>Jobs by Country Pages</h2><span>For Google &amp; sharing</span></div><p>{seo_links}</p></section>
+<section class="cta"><div class="alert-cta"><h2 style="font-family:Georgia,serif">🔔 Never miss your job</h2><p>Free job alerts by email — chef, nurse, driver, hotel and more, in your country.</p><a href="/alerts/">Get Free Job Alerts</a><a href="/employers/" style="background:#fff;color:#17202a">Employer? Post a Job</a></div></section>
 <div class="flags"><div class="flags-in">{flags}</div></div>
 <nav class="cats"><div class="nav-in">{nav}</div></nav>
 <div class="filters">
@@ -504,38 +627,43 @@ footer a{{color:#ffb3b3;font-weight:800;text-decoration:none;margin:0 10px}}
 <select id="dateSel"><option value="0">Any date</option><option value="1">Last 24 hours</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select>
 <select id="salarySel"><option value="all">Salary: any</option><option value="yes">💰 With salary</option></select>
 <select id="sortSel"><option value="new">Sort: Newest first</option><option value="old">Sort: Oldest first</option><option value="salary">Sort: Salary first</option></select>
+<input id="cityInput" placeholder="🏙️ City…" aria-label="City" style="width:130px">
+<select id="visaSel" aria-label="Visa sponsorship"><option value="all">Visa: any</option><option value="yes">🛂 Visa / relocation mentioned</option></select>
+<select id="langSel" aria-label="Language"><option value="all">Language: any</option><option>English</option><option>German</option><option>French</option><option>Spanish</option><option>Italian</option><option>Dutch</option><option>Maltese</option><option>Polish</option><option>Portuguese</option></select>
+<select id="salaryMin" aria-label="Minimum salary amount"><option value="0">Salary amount: any</option><option value="1500">1,500+</option><option value="2500">2,500+</option><option value="4000">4,000+</option><option value="60000">60,000+ / year</option></select>
 </div>
 <main id="jobs"><div class="sec-head"><h2 id="title">Latest Jobs</h2><span id="count"></span></div>
 <div class="portal-links" id="portalLinks"></div><div class="grid" id="grid">{cards}</div>
 <p id="none" hidden style="text-align:center;color:#777;padding:30px">No jobs found. Try another job, country or category.</p>
 <button id="more">Show more jobs</button></main>
 <section class="cta"><div class="cta-in"><h2>Are you an employer?</h2><p>Post your job on Plutopress and reach job seekers in Malta, Europe and beyond.</p>
-<a href="mailto:hello@plutopress.news?subject=Post%20a%20job%20on%20Plutopress&amp;body=Company%3A%0AJob%20title%3A%0ALocation%3A%0ALink%20to%20apply%3A">📩 Post a Job — Email Us</a></div></section>
+<a href="/employers/">📩 Post a Job</a></div></section>
 <footer id="about"><p><b>PLUTOPRESS JOBS</b></p>
-<p><a href="#about">About</a><a href="mailto:hello@plutopress.news">Contact</a><a href="#privacy">Privacy</a><a href="#jobs">Jobs</a></p>
+<p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/report/">Report a job</a><a href="/alerts/">Job Alerts</a><a href="/jobs/">Countries</a></p>
 <p id="about-text">About: Plutopress Jobs is a job aggregator. We collect fresh job listings from trusted job websites and show a summary here. Plutopress is not the employer — always apply on the original website linked on each job. Never pay anyone to apply for a job.</p>
 <p id="privacy">Privacy: We do not collect your personal data on this page. Saved jobs are stored only in your own browser. When you tap Apply, you go to the original job website and their privacy policy applies.</p>
-<div class="footer-portals">{footer_portals}</div><p>Sources: {esc(sources)}.</p><p>Updated hourly · {updated}</p></footer>
-<div class="modal-back" id="modalBack"><div class="modal" role="dialog" aria-modal="true">
+<div class="footer-portals">{footer_portals}</div><p>Sources: {esc(sources)}.</p><p>Updated twice daily 07:00 &amp; 19:00 Malta time · {updated}</p></footer>
+<div class="modal-back" id="modalBack"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
 <button class="close" id="modalClose">✕</button>
 <p class="company" id="mCompany"></p><h2 id="mTitle"></h2>
 <p class="meta" id="mLocation"></p><p class="meta" id="mMeta"></p>
 <p class="salary" id="mSalary"></p><p id="mSummary" style="color:#445;line-height:1.6"></p>
 <a class="apply" id="mApply" href="#" target="_blank" rel="noopener">Apply on original site →</a>
-<button class="msave" id="mSave">♡ Save this job</button>
+<button class="msave" id="mSave">♡ Save this job</button><div class="similar" id="mSimilar"></div>
 </div></div>
 <script>
-let cat='All',country='all',limit=60,savedOnly=false,currentLink='',JOBS=[];
+let cat='All',country='all',limit=60,savedOnly=false,currentLink='',JOBS=[],loadedCountries=new Set(),MANIFEST=null;
 const PORTALS={json.dumps(PORTALS)};
 const ICONS={json.dumps(ICONS)};
 const grid=document.getElementById('grid');
 const q=document.getElementById('q'),countrySel=document.getElementById('countrySel'),catSel=document.getElementById('catSel');
 const typeSel=document.getElementById('typeSel'),dateSel=document.getElementById('dateSel'),salarySel=document.getElementById('salarySel'),sortSel=document.getElementById('sortSel');
+const cityInput=document.getElementById('cityInput'),visaSel=document.getElementById('visaSel'),langSel=document.getElementById('langSel'),salaryMin=document.getElementById('salaryMin');
 let saved=[];try{{saved=JSON.parse(localStorage.getItem('plutopress-saved')||'[]')}}catch(e){{saved=[]}}
 const escH=s=>String(s||'').replace(/[&<>"']/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c]));
 function ago(ts){{if(!ts)return'Recently';const s=Math.max(0,Date.now()/1000-ts);if(s<3600)return Math.max(1,Math.floor(s/60))+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago';}}
 function persist(){{try{{localStorage.setItem('plutopress-saved',JSON.stringify(saved))}}catch(e){{}}paintSaved();}}
-function paintSaved(){{document.querySelectorAll('#grid .card').forEach(c=>{{const b=c.querySelector('.save'),on=saved.includes(c.dataset.link);if(b){{b.classList.toggle('saved',on);b.textContent=on?'♥':'♡';}}}});
+function paintSaved(){{document.querySelectorAll('#grid .card').forEach(c=>{{const b=c.querySelector('.save'),on=saved.includes(c.dataset.link);if(b){{b.classList.toggle('saved',on);b.textContent=on?'♥':'♡';b.setAttribute('aria-label',on?'Saved job':'Save job');}}}});
  document.getElementById('savedCount').textContent=saved.length?'('+saved.length+')':'';
  document.getElementById('mSave').textContent=saved.includes(currentLink)?'♥ Saved':'♡ Save this job';}}
 function toggleSave(link){{saved=saved.includes(link)?saved.filter(x=>x!==link):[...saved,link];persist();if(savedOnly)apply();}}
@@ -545,7 +673,7 @@ function cardHTML(j){{
  return `<article class="card" data-link="${{escH(j.link)}}">
  <div class="card-top"><div class="logo">${{logo}}</div><span class="badge">${{escH(ICONS[j.cats[0]]||'💼')}} ${{escH(j.cats[0])}}</span><button class="save" aria-label="Save job">♡</button></div>
  <h3>${{escH(j.title)}}</h3><p class="company">${{escH(j.company)}}</p>
- <p class="meta">${{escH(j.flag)}} ${{escH(j.country)}} · 📍 ${{escH(j.location)}}</p>
+ <p class="meta">${{escH(j.flag)}} ${{escH(j.country)}} · 📍 ${{escH(j.location)}}${{j.visa?' · 🛂 Visa/relocation':''}}</p>
  <p class="meta">🕐 ${{escH(j.type)}} · ${{ago(j.ts)}}</p>
  ${{j.salary?`<p class="salary">💰 ${{escH(j.salary)}}</p>`:''}}
  <p class="summary">${{escH(j.summary)}}</p>
@@ -554,66 +682,138 @@ function cardHTML(j){{
 function paintPortals(){{
  const box=document.getElementById('portalLinks');
  const key=Object.keys(PORTALS).find(k=>k.toLowerCase()===country);
- if(!key){{box.innerHTML='';return;}}
- box.innerHTML=`<span style="font-weight:900;align-self:center">${{escH(key)}} job portals:</span>`+PORTALS[key].map(([t,u])=>`<a href="${{u}}" target="_blank" rel="noopener">${{escH(t)}} ↗</a>`).join('');
+ if(!key){{box.innerHTML='';box.classList.remove('show');return;}}
+ box.classList.add('show');
+ box.innerHTML=`<span class="pl-title">🔗 ${{escH(key)}} job portals:</span>`+PORTALS[key].map(([t,u])=>`<a href="${{u}}" target="_blank" rel="noopener">${{escH(t)}} ↗</a>`).join('');
+}}
+function syncURL(){{
+ const p=new URLSearchParams();
+ if(q.value.trim())p.set('q',q.value.trim());
+ if(country!=='all')p.set('country',country);
+ if(cat!=='All')p.set('category',cat);
+ if(typeSel.value!=='all')p.set('type',typeSel.value);
+ if(dateSel.value!=='0')p.set('date',dateSel.value);
+ if(salarySel.value!=='all')p.set('salary','yes');
+ if(cityInput.value.trim())p.set('city',cityInput.value.trim());
+ if(visaSel.value!=='all')p.set('visa','yes');
+ if(langSel.value!=='all')p.set('lang',langSel.value);
+ if(salaryMin.value!=='0')p.set('salarymin',salaryMin.value);
+ if(sortSel.value!=='new')p.set('sort',sortSel.value);
+ history.replaceState(null,'',location.pathname+(p.toString()?'?'+p.toString():'')+location.hash);
 }}
 function apply(){{
- const v=q.value.trim().toLowerCase(),type=typeSel.value,days=+dateSel.value,nowS=Date.now()/1000;
+ const v=q.value.trim().toLowerCase(),type=typeSel.value,days=+dateSel.value,nowS=Date.now()/1000,city=cityInput.value.trim().toLowerCase();
  let list=JOBS.filter(j=>{{
   return (cat==='All'||j.cats.includes(cat))&&(country==='all'||j.country.toLowerCase()===country)
   &&(!v||j.search.includes(v))&&(type==='all'||j.typekey===type)
   &&(!days||(j.ts>0&&nowS-j.ts<=days*86400))&&(salarySel.value==='all'||j.salary)
+  &&(!city||(j.city||'').toLowerCase().includes(city)||j.location.toLowerCase().includes(city))
+  &&(visaSel.value==='all'||j.visa)&&(langSel.value==='all'||(j.langs||[]).includes(langSel.value))
+  &&(!+salaryMin.value||(j.salarynum||0)>=+salaryMin.value)
   &&(!savedOnly||saved.includes(j.link));
  }});
  if(sortSel.value==='new')list.sort((a,b)=>b.ts-a.ts);
  if(sortSel.value==='old')list.sort((a,b)=>a.ts-b.ts);
- if(sortSel.value==='salary')list.sort((a,b)=>((b.salary?1:0)-(a.salary?1:0))||(b.ts-a.ts));
- grid.innerHTML=list.slice(0,limit).map(cardHTML).join('');
+ if(sortSel.value==='salary')list.sort((a,b)=>((b.salarynum||0)-(a.salarynum||0))||(b.ts-a.ts));
+ grid.innerHTML=list.slice(0,limit).map(cardHTML).join('')||'';
  grid.querySelectorAll('.card').forEach(c=>io.observe(c));
- document.getElementById('count').textContent=list.length.toLocaleString()+' jobs';
- document.getElementById('title').textContent=savedOnly?'♡ Saved Jobs':((cat==='All'?'Latest Jobs':cat+' Jobs')+(country!=='all'?' · '+country.replace(/\b\w/g,ch=>ch.toUpperCase()):''));
+ const total=MANIFEST?MANIFEST.total:JOBS.length;
+ document.getElementById('count').textContent=list.length.toLocaleString()+' jobs'+(JOBS.length<total?' (loading more countries…)':'');
+ document.getElementById('title').textContent=savedOnly?'♡ Saved Jobs':((cat==='All'?'Latest Jobs':cat+' Jobs')+(country!=='all'?' · '+country.replace(/\\b\\w/g,ch=>ch.toUpperCase()):''));
  document.getElementById('none').hidden=list.length>0;
  document.getElementById('more').style.display=list.length>limit?'block':'none';
- paintPortals();paintSaved();
+ paintPortals();paintSaved();syncURL();
 }}
 function setCat(c){{cat=c;catSel.value=c;limit=60;document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.filter===c));apply();}}
-function setCountry(c){{country=c;countrySel.value=c;limit=60;document.querySelectorAll('.flag-btn').forEach(x=>x.classList.toggle('active',x.dataset.country===c));apply();}}
+function setCountry(c){{country=c;countrySel.value=c;limit=60;document.querySelectorAll('.flag-btn').forEach(x=>x.classList.toggle('active',x.dataset.country===c));ensureCountry(c);apply();}}
 function goJobs(){{document.getElementById('jobs').scrollIntoView({{behavior:'smooth'}});}}
 document.querySelectorAll('.nav-btn').forEach(b=>b.onclick=()=>setCat(b.dataset.filter));
-document.querySelectorAll('.cat-card').forEach(b=>b.onclick=()=>{{setCat(b.dataset.filter);goJobs();}});
+document.querySelectorAll('.cat-card:not(.company-card)').forEach(b=>b.onclick=()=>{{setCat(b.dataset.filter);goJobs();}});
+document.querySelectorAll('.company-card').forEach(b=>b.onclick=()=>{{q.value=b.dataset.q;limit=60;apply();goJobs();}});
 document.querySelectorAll('.flag-btn').forEach(b=>b.onclick=()=>setCountry(b.dataset.country));
 document.querySelectorAll('.country-card').forEach(b=>b.onclick=()=>{{setCountry(b.dataset.country);goJobs();}});
-document.querySelectorAll('.pop').forEach(b=>b.onclick=()=>{{q.value=b.dataset.q;limit=60;apply();goJobs();}});
-document.getElementById('heroSearch').onsubmit=e=>{{e.preventDefault();country=countrySel.value;cat=catSel.value;limit=60;apply();goJobs();}};
+document.querySelectorAll('.pop[data-q]').forEach(b=>b.onclick=()=>{{q.value=b.dataset.q;limit=60;apply();goJobs();}});
+const sb=document.getElementById('salaryBtn');if(sb)sb.onclick=()=>{{salarySel.value='yes';limit=60;apply();goJobs();}};
+const vb=document.getElementById('visaBtn');if(vb)vb.onclick=()=>{{visaSel.value='yes';limit=60;apply();goJobs();}};
+document.getElementById('heroSearch').onsubmit=e=>{{e.preventDefault();country=countrySel.value;cat=catSel.value;limit=60;ensureCountry(country);apply();goJobs();}};
 q.oninput=()=>{{limit=60;apply();}};
+cityInput.oninput=()=>{{limit=60;apply();}};
 countrySel.onchange=()=>setCountry(countrySel.value);
 catSel.onchange=()=>setCat(catSel.value);
-[typeSel,dateSel,salarySel,sortSel].forEach(s=>s.onchange=()=>{{limit=60;apply();}});
+[typeSel,dateSel,salarySel,sortSel,visaSel,langSel,salaryMin].forEach(s=>s.onchange=()=>{{limit=60;apply();}});
 document.getElementById('more').onclick=()=>{{limit+=60;apply();}};
 document.getElementById('savedBtn').onclick=()=>{{savedOnly=!savedOnly;limit=60;apply();goJobs();}};
 document.addEventListener('click',e=>{{
+ const sim=e.target.closest('[data-similar]');if(sim){{const j=JOBS.find(x=>x.link===sim.dataset.similar);if(j)openModal(j,null);return;}}
  const cardEl=e.target.closest('.card');if(!cardEl)return;
  if(e.target.closest('.save')){{toggleSave(cardEl.dataset.link);return;}}
  if(e.target.closest('.details')){{const j=JOBS.find(x=>x.link===cardEl.dataset.link)||{{}};openModal(j,cardEl);}}
 }});
+let lastFocus=null;
 function openModal(j,c){{
- currentLink=j.link||c.dataset.link;
- document.getElementById('mTitle').textContent=j.title||c.dataset.title||'';
- document.getElementById('mCompany').textContent=j.company||c.dataset.company||'';
- document.getElementById('mLocation').textContent='📍 '+((j.flag||'')+' '+(j.country||'')+' · '+(j.location||c.dataset.location||''));
+ currentLink=j.link||(c&&c.dataset.link)||'';
+ document.getElementById('mTitle').textContent=j.title||(c&&c.dataset.title)||'';
+ document.getElementById('mCompany').textContent=j.company||(c&&c.dataset.company)||'';
+ document.getElementById('mLocation').textContent='📍 '+((j.flag||'')+' '+(j.country||'')+' · '+(j.location||(c&&c.dataset.location)||''));
  document.getElementById('mMeta').textContent='🕐 '+((j.type||'')+' · '+ago(j.ts)+' · via '+(j.source||''));
  document.getElementById('mSalary').textContent=j.salary?'💰 '+j.salary:'';
- document.getElementById('mSummary').textContent=j.summary||c.dataset.summary||'Open the original listing for full details and application.';
+ document.getElementById('mSummary').textContent=j.summary||(c&&c.dataset.summary)||'Open the original listing for full details and application.';
  document.getElementById('mApply').href=currentLink;
+ const sim=JOBS.filter(x=>x.link!==currentLink&&x.cats&&j.cats&&x.cats.some(k=>j.cats.includes(k))&&(x.country===j.country)).slice(0,5);
+ document.getElementById('mSimilar').innerHTML=sim.length?'<h3>Similar jobs</h3>'+sim.map(x=>`<button data-similar="${{escH(x.link)}}">${{escH(x.flag)}} ${{escH(x.title)}} — ${{escH(x.company)}}</button>`).join(''):'';
+ lastFocus=document.activeElement;
  document.getElementById('modalBack').classList.add('open');paintSaved();
+ document.getElementById('modalClose').focus();
 }}
-function closeModal(){{document.getElementById('modalBack').classList.remove('open');}}
+function closeModal(){{document.getElementById('modalBack').classList.remove('open');if(lastFocus)lastFocus.focus();}}
 document.getElementById('modalClose').onclick=closeModal;
 document.getElementById('modalBack').onclick=e=>{{if(e.target.id==='modalBack')closeModal();}};
-document.addEventListener('keydown',e=>{{if(e.key==='Escape')closeModal();}});
+document.addEventListener('keydown',e=>{{
+ if(e.key==='Escape')closeModal();
+ if(e.key==='Tab'&&document.getElementById('modalBack').classList.contains('open')){{
+  const f=[...document.querySelectorAll('.modal button,.modal a')].filter(x=>x.offsetParent!==null);
+  if(!f.length)return;const first=f[0],last=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===first){{e.preventDefault();last.focus();}}
+  else if(!e.shiftKey&&document.activeElement===last){{e.preventDefault();first.focus();}}
+ }}
+}});
 document.getElementById('mSave').onclick=()=>toggleSave(currentLink);
 document.querySelectorAll('.feat').forEach(c=>io.observe(c));
-fetch('jobs.json').then(r=>r.json()).then(d=>{{JOBS=d.jobs;JOBS.forEach(j=>j.search=(j.title+' '+j.company+' '+j.location+' '+j.country+' '+j.cats.join(' ')).toLowerCase());apply();}}).catch(()=>{{grid.innerHTML='<p style="text-align:center;color:#777;padding:30px">Jobs loading failed. Refresh page.</p>';}});
+// Read shareable URL params
+(function(){{const p=new URLSearchParams(location.search);
+ if(p.get('q'))q.value=p.get('q');
+ if(p.get('country'))country=p.get('country').toLowerCase();
+ if(p.get('category'))cat=p.get('category');
+ if(p.get('type'))typeSel.value=p.get('type');
+ if(p.get('date'))dateSel.value=p.get('date');
+ if(p.get('salary'))salarySel.value='yes';
+ if(p.get('city'))cityInput.value=p.get('city');
+ if(p.get('visa'))visaSel.value='yes';
+ if(p.get('lang'))langSel.value=p.get('lang');
+ if(p.get('salarymin'))salaryMin.value=p.get('salarymin');
+ if(p.get('sort'))sortSel.value=p.get('sort');
+ countrySel.value=country;catSel.value=cat;
+ document.querySelectorAll('.flag-btn').forEach(x=>x.classList.toggle('active',x.dataset.country===country));
+ document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.filter===cat));
+}})();
+function addJobs(list){{list.forEach(j=>{{j.search=(j.title+' '+j.company+' '+j.location+' '+(j.city||'')+' '+j.country+' '+j.cats.join(' ')).toLowerCase();}});JOBS=JOBS.concat(list);}}
+async function loadCountry(file){{if(loadedCountries.has(file))return;loadedCountries.add(file);
+ try{{const r=await fetch(file);const d=await r.json();addJobs(d.jobs);apply();}}catch(e){{}}}}
+function ensureCountry(c){{if(!MANIFEST)return;const e=MANIFEST.countries.find(x=>x.name.toLowerCase()===c);if(e)loadCountry(e.file);}}
+async function boot(){{
+ try{{
+  const r=await fetch('data/index.json');MANIFEST=await r.json();
+  const first=MANIFEST.countries.find(x=>x.name.toLowerCase()===country)||MANIFEST.countries.find(x=>x.name==='Malta')||MANIFEST.countries[0];
+  if(first)await loadCountry(first.file);
+  // background-load the rest, biggest last so Malta/selected shows fast
+  for(const e of MANIFEST.countries){{if(!loadedCountries.has(e.file))await loadCountry(e.file);}}
+ }}catch(e){{
+  try{{const r=await fetch('jobs.json');const d=await r.json();addJobs(d.jobs);apply();}}
+  catch(e2){{grid.innerHTML='<p style="text-align:center;color:#777;padding:30px">Jobs loading failed. Refresh page.</p>';}}
+ }}
+}}
+boot();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{{}});
 paintSaved();
 </script></body></html>"""
 
@@ -623,9 +823,39 @@ def main():
     if not jobs: print("No jobs fetched",file=sys.stderr)
     page=render(jobs,now,report)
     (ROOT/"index.html").write_text(page,encoding="utf-8")
-    data={"updated":now.isoformat(),"jobs":[dict(title=j["title"],company=j["company"],link=j["link"],location=j["location"],country=j["country"],flag=j["flag"],type=j["type"],typekey=j["typekey"],salary=j["salary"],source=j["source"],ts=int(j["published"].timestamp()) if j["published"] else 0,cats=j["categories"],summary=j["summary"][:160],logo=j["logo"] if j["logo"].startswith("http") else "") for j in jobs]}
+    dist=ROOT/"dist"
+    if dist.exists(): shutil.rmtree(dist)
+    dist.mkdir(parents=True)
+    (dist/"index.html").write_text(page,encoding="utf-8")
+    # Split jobs per country (Malta loads first, rest in background)
+    (dist/"data").mkdir()
+    cc=Counter(j["country"] for j in jobs)
+    manifest={"updated":now.isoformat(),"total":len(jobs),"countries":[]}
+    for c in sorted(cc,key=lambda c:(c!="Malta",-cc[c])):
+        fname=f"data/jobs-{slugify(c)}.json"
+        payload={"updated":now.isoformat(),"country":c,"jobs":[job_json(j) for j in jobs if j["country"]==c]}
+        (dist/fname).write_text(json.dumps(payload,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+        manifest["countries"].append({"name":c,"count":cc[c],"file":fname})
+    (dist/"data"/"index.json").write_text(json.dumps(manifest,ensure_ascii=False),encoding="utf-8")
+    # Back-compat single file (not loaded by homepage first)
+    data={"updated":now.isoformat(),"jobs":[job_json(j) for j in jobs]}
     (ROOT/"jobs.json").write_text(json.dumps(data,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
-    dist=ROOT/"dist"; dist.mkdir(exist_ok=True); (dist/"index.html").write_text(page,encoding="utf-8"); shutil.copyfile(ROOT/"jobs.json",dist/"jobs.json")
+    shutil.copyfile(ROOT/"jobs.json",dist/"jobs.json")
+    # SEO + trust pages
+    pages={**seo_pages(jobs,now),**trust_pages(jobs,now)}
+    for rel,content in pages.items():
+        fp=dist/rel; fp.parent.mkdir(parents=True,exist_ok=True); fp.write_text(content,encoding="utf-8")
+    # sitemap / robots / PWA
+    urls=["/","/jobs/","/about/","/contact/","/privacy/","/terms/","/report/","/alerts/","/employers/"]
+    urls+=["/"+rel.replace("index.html","") for rel in pages if rel.startswith("jobs/")]
+    lastmod=now.strftime("%Y-%m-%d")
+    sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    sm+="\n".join(f"<url><loc>https://{DOMAIN}{u}</loc><lastmod>{lastmod}</lastmod></url>" for u in sorted(set(urls)))+"\n</urlset>\n"
+    (dist/"sitemap.xml").write_text(sm,encoding="utf-8")
+    (dist/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: https://{DOMAIN}/sitemap.xml\n",encoding="utf-8")
+    (dist/"manifest.webmanifest").write_text(json.dumps({"name":"Plutopress Jobs","short_name":"Plutopress","start_url":"/","display":"standalone","background_color":"#ffffff","theme_color":"#c40000","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml"}]}),encoding="utf-8")
+    (dist/"icon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#c40000"/><text x="50" y="66" font-size="52" text-anchor="middle" fill="#fff" font-family="Georgia" font-weight="bold">P</text></svg>',encoding="utf-8")
+    (dist/"sw.js").write_text("const C='plutopress-v1';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/','/icon.svg','/manifest.webmanifest'])).then(()=>self.skipWaiting()))});self.addEventListener('activate',e=>e.waitUntil(clients.claim()));self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r;}).catch(()=>caches.match(e.request)))});",encoding="utf-8")
     menus=ROOT/"menus"
     if menus.exists(): shutil.copytree(menus,dist/"menus",dirs_exist_ok=True)
     cname=ROOT/"CNAME"
@@ -634,5 +864,5 @@ def main():
     by={c:sum(1 for j in jobs if c in j["categories"]) for c in CATEGORIES}
     bycountry=dict(Counter(j["country"] for j in jobs).most_common())
     print(f"Built {len(jobs)} unique jobs; countries={bycountry}")
-    print(f"categories={by}; {len(page.encode()):,} bytes")
+    print(f"categories={by}; pages={len(pages)}; {len(page.encode()):,} bytes")
 if __name__=="__main__": main()
