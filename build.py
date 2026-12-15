@@ -108,6 +108,24 @@ def country_of(job):
     if job.get("source")=="Arbeitnow": return "Germany","🇩🇪"
     if job.get("remote"): return "Remote","🏠"
     return "Worldwide","🌐"
+def parse_salarynum(salary):
+    s=re.sub(r"(\d),(\d)\s*([kK])\b",r"\1.\2\3",str(salary or "")); nums=[]
+    for m in re.finditer(r"(\d[\d,]*(?:\.\d+)?)\s*([kK])?\b",s):
+        try: v=float(m.group(1).replace(",",""))
+        except: continue
+        if m.group(2): v*=1000
+        nums.append(v)
+    return max(nums) if nums else 0
+def format_salary(salary):
+    s=re.sub(r"(\d),(\d)\s*([kK])\b",r"\1.\2\3",str(salary or ""))
+    def ksub(m):
+        v=float(m.group(1).replace(",",""))*1000
+        return f"{v:,.0f}"
+    s=re.sub(r"(\d[\d,]*(?:\.\d+)?)\s*[kK]\b",ksub,s)
+    def nsub(m):
+        v=float(m.group(0).replace(",",""))
+        return f"{v:,.0f}" if v>=1000 else m.group(0)
+    return re.sub(r"\d[\d,]*(?:\.\d+)?",nsub,s)
 def add(jobs,**kw):
     if kw.get("title") and kw.get("link","").startswith("http"):
         kw.setdefault("company","Company"); kw.setdefault("location","Remote"); kw.setdefault("type","Full-time")
@@ -125,8 +143,8 @@ def add(jobs,**kw):
         for lang,words in [("English",["english"]),("German",["german","deutsch"]),("French",["french","français"]),("Spanish",["spanish","español"]),("Italian",["italian","italiano"]),("Dutch",["dutch","nederlands"]),("Maltese",["maltese","malti"]),("Polish",["polish","polski"]),("Portuguese",["portuguese","português"])]:
             if any(w in text for w in words): langs.append(lang)
         kw["langs"]=langs
-        nums=[float(x.replace(",","")) for x in re.findall(r"\d[\d,]{2,}",str(kw.get("salary") or ""))]
-        kw["salarynum"]=max(nums) if nums else 0
+        kw["salarynum"]=parse_salarynum(kw.get("salary"))
+        kw["salary"]=format_salary(kw.get("salary"))
         jobs.append(kw)
 
 def slug_title(s):
@@ -330,7 +348,7 @@ def card(j,now,featured=False):
       <h3>{esc(j['title'])}</h3><p class="company">{esc(j['company'])}</p>
       <p class="meta">{esc(j['flag'])} {esc(j['country'])} · 📍 {esc(j['location'])}</p>
       <p class="meta">🕐 {esc(j['type'])} · {ago(j['published'],now)}</p>{sal}
-      <p class="summary">{esc(j['summary'][:170])}</p>
+      <p class="summary">{esc(j['summary'][:500])}</p>{'<button class="see-more" type="button" aria-expanded="false">See more</button>' if len(j['summary'])>110 else ''}
       <div class="card-foot"><span>via {esc(j['source'])}</span><span class="foot-btns"><button class="details">Details</button><a href="{esc(j['link'])}" target="_blank" rel="noopener">Apply →</a></span></div></article>'''
 
 PORTALS={
@@ -375,10 +393,10 @@ def page_shell(title,desc,path,body):
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary">
 <link rel="icon" href="/icon.svg"><link rel="manifest" href="/manifest.webmanifest">
-<style>body{{margin:0;font-family:Inter,system-ui,sans-serif;color:#17202a;background:#fff}}header,main,footer{{max-width:1100px;margin:auto;padding:20px}}a{{color:#c40000;font-weight:800;text-decoration:none}}h1{{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3.4rem);margin:.3em 0}}h2{{font-family:Georgia,serif}}.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}}.card{{border:1px solid #eee;border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:8px}}.card h3{{margin:0}}.company{{color:#c40000;font-weight:900;margin:0}}.meta{{color:#667;margin:0}}.summary{{color:#556;line-height:1.5}}.card-foot{{margin-top:auto;display:flex;justify-content:space-between;align-items:center}}.card-foot a{{background:#c40000;color:#fff;padding:10px 14px;border-radius:999px}}.logo,.save,.details,.badge{{display:none}}.salary{{color:#0f6b4f;font-weight:900}}.chips a{{display:inline-block;border:1px solid #f0dede;border-radius:999px;padding:8px 13px;margin:4px}}input,select,textarea{{width:100%;padding:13px;border:1px solid #ddd;border-radius:14px;font:inherit;margin:6px 0 14px}}label{{font-weight:900}}button{{background:#c40000;color:#fff;border:0;border-radius:999px;padding:14px 24px;font:inherit;font-weight:900;cursor:pointer}}footer{{color:#667;border-top:1px solid #eee;margin-top:40px}}@media(max-width:700px){{.grid{{grid-template-columns:1fr}}}}</style></head>
+<style>body{{margin:0;font-family:Inter,system-ui,sans-serif;color:#17202a;background:#fff}}header,main,footer{{max-width:1100px;margin:auto;padding:20px}}a{{color:#c40000;font-weight:800;text-decoration:none}}h1{{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3.4rem);margin:.3em 0}}h2{{font-family:Georgia,serif}}.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}}.card{{border:1px solid #eee;border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:8px}}.card h3{{margin:0}}.company{{color:#c40000;font-weight:900;margin:0}}.meta{{color:#667;margin:0}}.summary{{color:#556;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}}.summary.expanded{{-webkit-line-clamp:unset;overflow:visible}}.see-more{{align-self:flex-start;border:0;background:none;color:#c40000;font:inherit;font-weight:900;cursor:pointer;padding:0}}.card-foot{{margin-top:8px;display:flex;justify-content:space-between;align-items:center}}.card-foot a{{background:#c40000;color:#fff;padding:10px 14px;border-radius:999px}}.logo,.save,.details,.badge{{display:none}}.salary{{color:#0f6b4f;font-weight:900}}.chips a{{display:inline-block;border:1px solid #f0dede;border-radius:999px;padding:8px 13px;margin:4px}}input,select,textarea{{width:100%;padding:13px;border:1px solid #ddd;border-radius:14px;font:inherit;margin:6px 0 14px}}label{{font-weight:900}}button{{background:#c40000;color:#fff;border:0;border-radius:999px;padding:14px 24px;font:inherit;font-weight:900;cursor:pointer}}footer{{color:#667;border-top:1px solid #eee;margin-top:40px}}@media(max-width:700px){{.grid{{grid-template-columns:1fr}}}}</style></head>
 <body><header><a href="/">◎ PLUTO<b>PRESS</b> JOBS</a> &nbsp; <a href="/jobs/">Countries</a> &nbsp; <a href="/alerts/">Job Alerts</a> &nbsp; <a href="/employers/">Post a Job</a></header><main>{body}</main>
 <footer><p><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/report/">Report a job / scam warning</a></p><p>Plutopress is a job aggregator, not the employer. Always apply on the original website. Never pay anyone to apply for a job.</p></footer>
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{{}});</script></body></html>"""
+<script>document.addEventListener('click',e=>{{const b=e.target.closest('.see-more');if(!b)return;const p=b.previousElementSibling;const on=p.classList.toggle('expanded');b.textContent=on?'See less':'See more';b.setAttribute('aria-expanded',on);}});if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{{}});</script></body></html>"""
 def seo_pages(jobs,now):
     pages={}
     cc=Counter(j["country"] for j in jobs)
@@ -460,8 +478,19 @@ def render(jobs,now,report):
     cat_cards="".join(f'<button class="cat-card" data-filter="{c}"><span class="cat-icon">{ICONS[c]}</span><b>{c}</b><small>{len(by[c]):,} jobs</small></button>' for c in CATEGORIES)
     nav='<button class="nav-btn active" data-filter="All">All Jobs <small>'+f"{len(jobs):,}"+'</small></button>'+"".join(f'<button class="nav-btn" data-filter="{c}">{ICONS[c]} {c} <small>{len(by[c]):,}</small></button>' for c in CATEGORIES)
     ticker=" &nbsp;•&nbsp; ".join(esc(j["flag"]+" "+j["title"]+" — "+j["company"]) for j in jobs[:12])
-    featured=[j for j in jobs if j["country"]=="Malta"][:4]+[j for j in jobs if j["salary"] and j["country"]!="Malta"][:4]
-    feat_cards="".join(card(j,now,True) for j in featured[:8])
+    _dev_cur=("USD","EUR","GBP","CAD","AUD","NZD","CHF","JPY","SGD","AED","QAR","SAR","KRW","PLN","SEK","NOK","DKK","$","€","£")
+    _bad_loc=("nigeria","pakistan","india","bangladesh","philippines","kenya","ghana","egypt","indonesia","vietnam","brazil","mexico","colombia","argentina","south africa","sri lanka","nepal","latin america","africa","south america","central america")
+    feat_pool=[j for j in jobs if 100000<=j.get("salarynum",0)<=5000000 and "weekly" not in str(j["salary"]).lower() and "per week" not in str(j["salary"]).lower() and any(c in str(j["salary"]).upper() for c in _dev_cur) and not any(c in str(j["location"]).lower() for c in _bad_loc)]
+    feat_pool.sort(key=lambda j:(j["published"] or datetime.min.replace(tzinfo=timezone.utc)),reverse=True)
+    featured=[]; _seen=set(); _per={}
+    for _cap in (3,12):
+        for j in feat_pool:
+            k=(j["title"].lower(),j["company"].lower())
+            if k in _seen or _per.get(j["country"],0)>=_cap: continue
+            _seen.add(k); _per[j["country"]]=_per.get(j["country"],0)+1; featured.append(j)
+            if len(featured)>=12: break
+        if len(featured)>=12: break
+    feat_cards="".join(card(j,now,True) for j in featured)
     cards="<p style=\"text-align:center;color:#777;padding:30px\">Loading jobs…</p>"
     updated=now.strftime("%d %b %Y, %H:%M UTC")
     sources=", ".join(sorted({j["source"] for j in jobs}))
@@ -509,7 +538,7 @@ section.block{{max-width:1180px;margin:auto;padding:34px 20px 8px}}
 .cat-icon{{font-size:2rem;display:block;margin-bottom:8px}}.cat-card b,.country-card b{{display:block}}.cat-card small,.country-card small{{color:#888;font-weight:700}}
 .country-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}}
 .bigflag{{font-size:2.2rem;display:block;margin-bottom:6px}}
-.feat-row{{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,340px);gap:16px;overflow-x:auto;padding:4px 2px 16px;-webkit-overflow-scrolling:touch}}
+.feat-row{{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,300px);gap:14px;overflow-x:auto;padding:4px 2px 14px;-webkit-overflow-scrolling:touch;align-items:start;scroll-snap-type:x mandatory}}.feat-row .card{{scroll-snap-align:start}}
 .flags{{background:#fffaf5;border-top:1px solid #f0e2d0;border-bottom:1px solid #f0e2d0;margin-top:26px}}
 .flags-in{{max-width:1180px;margin:auto;padding:10px 16px;display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 .flag-btn{{border:1px solid #ead9c2;background:#fff;border-radius:999px;padding:8px 13px;font-weight:800;cursor:pointer;white-space:nowrap;font-size:.92rem;font-family:inherit}}
@@ -522,15 +551,15 @@ nav.cats{{background:#fff;border-bottom:1px solid #eee}}
 .filters select{{border:1px solid #e5e5e5;background:#fff;border-radius:999px;padding:10px 14px;font:inherit;font-weight:800;cursor:pointer}}
 .filters label{{font-weight:800;color:#556}}
 main{{max-width:1180px;margin:auto;padding:18px 20px 50px}}
-.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}}
-.card{{background:#fff;border:1px solid #ececec;border-radius:22px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:8px;transition:.25s;opacity:0;transform:translateY(16px)}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;align-items:start}}
+.card{{background:#fff;border:1px solid #ececec;border-radius:20px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:6px;transition:.25s;opacity:0;transform:translateY(16px);height:auto}}
 .card.in{{opacity:1;transform:none}}.card:hover{{transform:translateY(-4px);box-shadow:0 20px 44px rgba(0,0,0,.11)}}
 .card-top{{display:flex;justify-content:space-between;align-items:center;gap:8px}}.logo{{width:48px;height:48px;border-radius:14px;background:#fff5f5;display:grid;place-items:center;overflow:hidden;font-weight:900;color:#c40000;font-size:1.3rem;flex:none}}
 .logo img{{width:100%;height:100%;object-fit:contain}}.badge{{background:#17202a;color:#fff;padding:5px 10px;border-radius:999px;font-size:.72rem;font-weight:800}}
 .save{{border:1px solid #f0dede;background:#fff;width:38px;height:38px;border-radius:50%;font-size:1.15rem;cursor:pointer;color:#c40000;flex:none}}
 .save.saved{{background:#c40000;color:#fff}}
-.card h3{{margin:4px 0 0;font-size:1.18rem;line-height:1.25}}.company{{margin:0;font-weight:800;color:#c40000}}.meta{{margin:0;color:#667;font-size:.9rem}}
-.salary{{font-weight:900;color:#0f6b4f}}.summary{{color:#5b6770;line-height:1.5;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;margin:0}}
+.card h3{{margin:2px 0 0;font-size:1.08rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}.company{{margin:0;font-weight:800;color:#c40000}}.meta{{margin:0;color:#667;font-size:.9rem}}
+.salary{{font-weight:900;color:#0f6b4f;margin:0}}.summary{{color:#5b6770;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}}.summary.expanded{{-webkit-line-clamp:unset;overflow:visible}}.see-more{{align-self:flex-start;border:0;background:none;color:#c40000;font:inherit;font-weight:900;cursor:pointer;padding:0}}
 .card-foot{{margin-top:auto;display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid #f0f0f0;padding-top:14px}}
 .card-foot span{{color:#888;font-size:.82rem}}.foot-btns{{display:flex;gap:7px}}
 .details{{border:1px solid #ddd;background:#fff;border-radius:999px;padding:10px 13px;font:inherit;font-weight:800;cursor:pointer}}
@@ -590,7 +619,7 @@ footer a{{color:#ffb3b3;font-weight:800;text-decoration:none;margin:0 10px}}
 .filters select,.filters input{{width:100%;min-width:0;padding:10px 12px;font-size:.92rem}}
 #cityInput{{width:100%!important}}
 #filterDone{{display:block;grid-column:1/-1;border:0;background:#17202a;color:#fff;border-radius:999px;padding:12px;font:inherit;font-weight:900;cursor:pointer}}
-main{{padding-top:10px}}#jobs{{scroll-margin-top:8px}}}}
+main{{padding-top:10px}}#jobs{{scroll-margin-top:8px}}.feat-row{{grid-auto-columns:min(84vw,320px)}}section.block{{padding:24px 16px 4px}}.sec-head h2{{font-size:1.45rem}}}}
 
 :focus-visible{{outline:3px solid #c40000;outline-offset:2px}}
 .skip{{position:absolute;left:-999px}}.skip:focus{{left:12px;top:12px;background:#fff;padding:10px;z-index:99}}
@@ -623,7 +652,7 @@ main{{padding-top:10px}}#jobs{{scroll-margin-top:8px}}}}
 </div></section>
 <div class="ticker"><div>{ticker} &nbsp;•&nbsp; {ticker}</div></div>
 <section class="portal-strip-wrap" id="top-portals"><div class="portal-strip-head"><h2>🔗 Top Job Portals by Country</h2><a href="#portals">All portals ↓</a></div><div class="portal-strip">{top_portal_strip}</div></section>
-<section class="block" id="featured"><div class="sec-head"><h2>⭐ Featured Jobs</h2><span>Malta &amp; top-paid picks</span></div>
+<section class="block" id="featured"><div class="sec-head"><h2>⭐ Featured 100K+ Jobs</h2><span>{len(feat_pool):,} jobs · 100,000+ salary · worldwide</span></div>
 <div class="feat-row">{feat_cards}</div></section>
 <section class="block" id="categories"><div class="sec-head"><h2>Browse by Category</h2><span>All kinds of jobs</span></div>
 <div class="cat-grid">{cat_cards}</div></section>
@@ -681,6 +710,7 @@ const typeSel=document.getElementById('typeSel'),dateSel=document.getElementById
 const cityInput=document.getElementById('cityInput'),visaSel=document.getElementById('visaSel'),langSel=document.getElementById('langSel'),salaryMin=document.getElementById('salaryMin');
 let saved=[];try{{saved=JSON.parse(localStorage.getItem('plutopress-saved')||'[]')}}catch(e){{saved=[]}}
 const escH=s=>String(s||'').replace(/[&<>"']/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c]));
+function fmtSalary(s){{return String(s||'').replace(/(\d[\d,]*(?:\.\d+)?)\s*[kK]\b/g,(m,n)=>Math.round(parseFloat(n.replace(/,/g,''))*1000).toLocaleString('en-US')).replace(/\d[\d,]*(?:\.\d+)?/g,m=>{{const v=parseFloat(m.replace(/,/g,''));return v>=1000?Math.round(v).toLocaleString('en-US'):m;}});}}
 function ago(ts){{if(!ts)return'Recently';const s=Math.max(0,Date.now()/1000-ts);if(s<3600)return Math.max(1,Math.floor(s/60))+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago';}}
 function persist(){{try{{localStorage.setItem('plutopress-saved',JSON.stringify(saved))}}catch(e){{}}paintSaved();}}
 function paintSaved(){{document.querySelectorAll('#grid .card').forEach(c=>{{const b=c.querySelector('.save'),on=saved.includes(c.dataset.link);if(b){{b.classList.toggle('saved',on);b.textContent=on?'♥':'♡';b.setAttribute('aria-label',on?'Saved job':'Save job');}}}});
@@ -695,8 +725,8 @@ function cardHTML(j){{
  <h3>${{escH(j.title)}}</h3><p class="company">${{escH(j.company)}}</p>
  <p class="meta">${{escH(j.flag)}} ${{escH(j.country)}} · 📍 ${{escH(j.location)}}${{j.visa?' · 🛂 Visa/relocation':''}}</p>
  <p class="meta">🕐 ${{escH(j.type)}} · ${{ago(j.ts)}}</p>
- ${{j.salary?`<p class="salary">💰 ${{escH(j.salary)}}</p>`:''}}
- <p class="summary">${{escH(j.summary)}}</p>
+ ${{j.salary?`<p class="salary">💰 ${{escH(fmtSalary(j.salary))}}</p>`:''}}
+ <p class="summary">${{escH(j.summary)}}</p>${{j.summary&&j.summary.length>110?'<button class="see-more" type="button" aria-expanded="false">See more</button>':''}}
  <div class="card-foot"><span>via ${{escH(j.source)}}</span><span class="foot-btns"><button class="details">Details</button><a href="${{escH(j.link)}}" target="_blank" rel="noopener">Apply →</a></span></div></article>`;
 }}
 function paintPortals(){{
@@ -774,6 +804,7 @@ document.getElementById('more').onclick=()=>{{limit+=60;apply();}};
 document.getElementById('savedBtn').onclick=()=>{{savedOnly=!savedOnly;limit=60;apply();goJobs();}};
 document.addEventListener('click',e=>{{
  const sim=e.target.closest('[data-similar]');if(sim){{const j=JOBS.find(x=>x.link===sim.dataset.similar);if(j)openModal(j,null);return;}}
+ const sm=e.target.closest('.see-more');if(sm){{const p=sm.previousElementSibling;const on=p.classList.toggle('expanded');sm.textContent=on?'See less':'See more';sm.setAttribute('aria-expanded',on);return;}}
  const cardEl=e.target.closest('.card');if(!cardEl)return;
  if(e.target.closest('.save')){{toggleSave(cardEl.dataset.link);return;}}
  if(e.target.closest('.details')){{const j=JOBS.find(x=>x.link===cardEl.dataset.link)||{{}};openModal(j,cardEl);}}
@@ -785,7 +816,7 @@ function openModal(j,c){{
  document.getElementById('mCompany').textContent=j.company||(c&&c.dataset.company)||'';
  document.getElementById('mLocation').textContent='📍 '+((j.flag||'')+' '+(j.country||'')+' · '+(j.location||(c&&c.dataset.location)||''));
  document.getElementById('mMeta').textContent='🕐 '+((j.type||'')+' · '+ago(j.ts)+' · via '+(j.source||''));
- document.getElementById('mSalary').textContent=j.salary?'💰 '+j.salary:'';
+ document.getElementById('mSalary').textContent=j.salary?'💰 '+fmtSalary(j.salary):'';
  document.getElementById('mSummary').textContent=j.summary||(c&&c.dataset.summary)||'Open the original listing for full details and application.';
  document.getElementById('mApply').href=currentLink;
  const sim=JOBS.filter(x=>x.link!==currentLink&&x.cats&&j.cats&&x.cats.some(k=>j.cats.includes(k))&&(x.country===j.country)).slice(0,5);
