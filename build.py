@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 DOMAIN="plutopress.news"
 UA="Plutopress/1.0 (+https://plutopress.news) job aggregator"
-CAP=8000
+CAP=20000
 CATEGORIES=["Hospitality","Healthcare","IT/Tech","Construction","Retail/Sales","Office/Admin","Driving/Delivery","Cleaning","Warehouse","Education","Finance","Engineering","Remote","Other"]
 ICONS={"Hospitality":"🍽️","Healthcare":"🩺","IT/Tech":"💻","Construction":"🏗️","Retail/Sales":"🛍️","Office/Admin":"🗂️","Driving/Delivery":"🚚","Cleaning":"🧹","Warehouse":"📦","Education":"🎓","Finance":"💶","Engineering":"⚙️","Remote":"🏠","Other":"💼"}
 KEYWORDS={
@@ -62,7 +62,7 @@ COUNTRIES=[
  ("South Korea","🇰🇷",["south korea","korea","seoul","busan"]),
  ("Worldwide","🌐",["worldwide","anywhere","global","europe","emea","asia"]),
 ]
-def fetch_text(url,timeout=20,limit=6000000):
+def fetch_text(url,timeout=25,limit=14000000):
     req=urllib.request.Request(url,headers={"User-Agent":UA,"Accept":"application/json,application/xml,text/xml,*/*"})
     with urllib.request.urlopen(req,timeout=timeout) as r:
         return r.read(limit).decode("utf-8","ignore")
@@ -111,41 +111,40 @@ def slug_title(s):
 # Per-country sitemap sources: (name, country, url, regex, cap, company_label)
 # regex groups: title slug required; loc / company optional named groups.
 SITEMAP_SOURCES=[
- # United Kingdom
- ("Jobbird UK","United Kingdom","https://www.jobbird.com/uk/sitemaps/jobs.xml?page=1",r"/uk/job/\d+-(?P<title>[^/]+)",500,"Employer via Jobbird"),
- ("Randstad UK","United Kingdom","https://www.randstad.co.uk/sitemaps/jobs/sitemap-jobdetails.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_\d+/",400,"Randstad UK client"),
- # Germany
- ("Jobware","Germany","https://www.jobware.de/jobsearch/sitemap/sitemap-advertisements.xml",r"/job/(?P<title>.+)-\d{6,}$",500,"Employer via Jobware"),
- ("Jobbird DE","Germany","https://www.jobbird.com/de/sitemaps/jobs.xml?page=1",r"/de/stellenangebote/\d+-(?P<title>[^/]+)",300,"Employer via Jobbird"),
- # France
- ("Randstad France","France","https://www.randstad.fr/sitemaps/jobs/sitemap-jobdetails.xml",r"/emploi/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_[^/]+/",400,"Randstad France client"),
- ("Randstad France 2","France","https://www.randstad.fr/sitemaps/jobs/sitemap-jobdetails-2.xml",r"/emploi/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_[^/]+/",300,"Randstad France client"),
- # Italy
- ("Randstad Italy","Italy","https://www.randstad.it/sitemaps/jobs/it/sitemap-jobdetails.xml",r"/offerte-lavoro/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_[^/]+/",400,"Randstad Italy client"),
- ("Umana Italy","Italy","https://www.umana.it/jobs-sitemap.xml",r"/offerte-di-lavoro/(?P<title>[^/]+)/\d+/",400,"Umana client"),
- # Spain
- ("Turijobs Spain","Spain","https://www.turijobs.com/es-es/sitemap/active-offers.xml",r"/oferta-trabajo/(?P<loc>[^/]+)/(?P<title>[^/]+)/\d+",500,"Employer via Turijobs"),
- ("Hosteleo Spain","Spain","https://hosteleo.com/sitemap.xml",r"/es/[^/]+/(?P<loc>[^/]+)/\d+/(?P<title>[^/]+)",120,"Employer via Hosteleo"),
- ("Randstad Spain","Spain","https://www.randstad.es/candidate-offers_sitemap_1.xml",r"/oferta/(?P<title>.+)-\d+/",300,"Randstad Spain client"),
- # Netherlands
- ("Jobbird NL","Netherlands","https://www.jobbird.com/nl/sitemaps/jobs.xml?page=1",r"/nl/vacature/\d+-(?P<title>[^/]+)",500,"Employer via Jobbird"),
- # Ireland
- ("Recruit Ireland","Ireland","https://www.recruitireland.com/sitemap.xml",r"/company/(?P<company>[^/]+)/job/(?P<title>.+)-\d+$",400,"Employer via Recruit Ireland"),
- # UAE
- ("DrJobs UAE","UAE","https://drjobs.ae/sitemap-jd-uae-1.xml",r"/jobs/(?P<title>.+)-[A-Z0-9]{12,}$",500,"Employer via DrJobs"),
- # Canada
- ("CharityVillage Canada","Canada","https://www.charityvillage.com/sitemap.xml?page=1",r"/job/(?P<title>.+)-\d+/?$",300,"Nonprofit via CharityVillage"),
- ("CharityVillage Canada 2","Canada","https://www.charityvillage.com/sitemap.xml?page=2",r"/job/(?P<title>.+)-\d+/?$",200,"Nonprofit via CharityVillage"),
- # Australia
- ("Randstad Australia","Australia","https://www.randstad.com.au/sitemaps/jobs/en/sitemap-jobdetails.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_[^/]+/",500,"Randstad Australia client"),
- # India
- # Bangladesh
- # Pakistan
- # USA
- ("Idealist USA","USA","https://www.idealist.org/sitemap-jobs-en-1.xml",r"/en/[^/]+-job/[0-9a-f]{32}-(?P<title>[^/]+)",500,"Nonprofit via Idealist"),
- ("Authentic Jobs USA","USA","https://authenticjobs.com/job-sitemap.xml",r"/job/\d+/(?P<title>[^/]+)/",100,"Employer via Authentic Jobs"),
- # Malta (existing)
- ("Alfred Malta","Malta","https://alfred.com.mt/sitemap-jobs.xml",r"/job/(?P<title>[^/]+)",2000,"Malta employer via Alfred"),
+ ("Jobbird UK","United Kingdom","https://www.jobbird.com/uk/sitemaps/jobs.xml?page=1",r"/uk/job/\d+-(?P<title>[^/]+)",1200,"Employer via Jobbird"),
+ ("Jobbird UK 2","United Kingdom","https://www.jobbird.com/uk/sitemaps/jobs.xml?page=2",r"/uk/job/\d+-(?P<title>[^/]+)",1200,"Employer via Jobbird"),
+ ("Jobbird UK 3","United Kingdom","https://www.jobbird.com/uk/sitemaps/jobs.xml?page=3",r"/uk/job/\d+-(?P<title>[^/]+)",1200,"Employer via Jobbird"),
+ ("Randstad UK","United Kingdom","https://www.randstad.co.uk/sitemaps/jobs/sitemap-jobdetails.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_\d+/",1500,"Randstad UK client"),
+ ("Jobware","Germany","https://www.jobware.de/jobsearch/sitemap/sitemap-advertisements.xml",r"/job/(?P<title>.+)-\d{6,}$",2000,"Employer via Jobware"),
+ ("Jobbird DE","Germany","https://www.jobbird.com/de/sitemaps/jobs.xml?page=1",r"/de/stellenangebote/\d+-(?P<title>[^/]+)",1000,"Employer via Jobbird"),
+ ("Jobbird DE 2","Germany","https://www.jobbird.com/de/sitemaps/jobs.xml?page=2",r"/de/stellenangebote/\d+-(?P<title>[^/]+)",1000,"Employer via Jobbird"),
+ ("Jobbird DE 3","Germany","https://www.jobbird.com/de/sitemaps/jobs.xml?page=3",r"/de/stellenangebote/\d+-(?P<title>[^/]+)",1000,"Employer via Jobbird"),
+ ("Randstad DE","Germany","https://www.randstad.de/sitemaps/jobs/sitemap-jobdetails.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_[^/]+/",1500,"Randstad Germany client"),
+ ("Randstad DE 2","Germany","https://www.randstad.de/sitemaps/jobs/sitemap-jobdetails-2.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_[^/]+/",1500,"Randstad Germany client"),
+ ("Randstad DE 3","Germany","https://www.randstad.de/sitemaps/jobs/sitemap-jobdetails-3.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_[^/]+/",1000,"Randstad Germany client"),
+ ("Randstad France","France","https://www.randstad.fr/sitemaps/jobs/sitemap-jobdetails.xml",r"/emploi/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_[^/]+/",1800,"Randstad France client"),
+ ("Randstad France 2","France","https://www.randstad.fr/sitemaps/jobs/sitemap-jobdetails-2.xml",r"/emploi/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_[^/]+/",1800,"Randstad France client"),
+ ("Randstad Italy","Italy","https://www.randstad.it/sitemaps/jobs/it/sitemap-jobdetails.xml",r"/offerte-lavoro/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_[^/]+/",1500,"Randstad Italy client"),
+ ("Randstad Italy 2","Italy","https://www.randstad.it/sitemaps/jobs/it/sitemap-jobdetails-2.xml",r"/offerte-lavoro/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_[^/]+/",1500,"Randstad Italy client"),
+ ("Umana Italy","Italy","https://www.umana.it/jobs-sitemap.xml",r"/offerte-di-lavoro/(?P<title>[^/]+)/\d+/",1000,"Umana client"),
+ ("Umana Italy 2","Italy","https://www.umana.it/jobs-sitemap2.xml",r"/offerte-di-lavoro/(?P<title>[^/]+)/\d+/",1000,"Umana client"),
+ ("Turijobs Spain","Spain","https://www.turijobs.com/es-es/sitemap/active-offers.xml",r"/oferta-trabajo/(?P<loc>[^/]+)/(?P<title>[^/]+)/\d+",2000,"Employer via Turijobs"),
+ ("Hosteleo Spain","Spain","https://hosteleo.com/sitemap.xml",r"/es/[^/]+/(?P<loc>[^/]+)/\d+/(?P<title>[^/]+)",500,"Employer via Hosteleo"),
+ ("Randstad Spain","Spain","https://www.randstad.es/candidate-offers_sitemap_1.xml",r"/oferta/(?P<title>.+)-\d+/",500,"Randstad Spain client"),
+ ("Randstad Spain 2","Spain","https://www.randstad.es/candidate-offers_sitemap_2.xml",r"/oferta/(?P<title>.+)-\d+/",500,"Randstad Spain client"),
+ ("Randstad Spain 3","Spain","https://www.randstad.es/candidate-offers_sitemap_3.xml",r"/oferta/(?P<title>.+)-\d+/",500,"Randstad Spain client"),
+ ("Jobbird NL","Netherlands","https://www.jobbird.com/nl/sitemaps/jobs.xml?page=1",r"/nl/vacature/\d+-(?P<title>[^/]+)",1200,"Employer via Jobbird"),
+ ("Jobbird NL 2","Netherlands","https://www.jobbird.com/nl/sitemaps/jobs.xml?page=2",r"/nl/vacature/\d+-(?P<title>[^/]+)",1200,"Employer via Jobbird"),
+ ("Jobbird NL 3","Netherlands","https://www.jobbird.com/nl/sitemaps/jobs.xml?page=3",r"/nl/vacature/\d+-(?P<title>[^/]+)",1200,"Employer via Jobbird"),
+ ("Recruit Ireland","Ireland","https://www.recruitireland.com/sitemap.xml",r"/company/(?P<company>[^/]+)/job/(?P<title>.+)-\d+$",1500,"Employer via Recruit Ireland"),
+ ("DrJobs UAE","UAE","https://drjobs.ae/sitemap-jd-uae-1.xml",r"/jobs/(?P<title>.+)-[A-Z0-9]{12,}$",2500,"Employer via DrJobs"),
+ ("DrJobs UAE 2","UAE","https://drjobs.ae/sitemap-jd-uae-2.xml",r"/jobs/(?P<title>.+)-[A-Z0-9]{12,}$",2500,"Employer via DrJobs"),
+ ("CharityVillage Canada","Canada","https://www.charityvillage.com/sitemap.xml?page=1",r"/job/(?P<title>.+)-\d+/?$",1000,"Nonprofit via CharityVillage"),
+ ("Randstad Australia","Australia","https://www.randstad.com.au/sitemaps/jobs/en/sitemap-jobdetails.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_[^/]+/",2500,"Randstad Australia client"),
+ ("Randstad NZ","New Zealand","https://www.randstad.co.nz/sitemaps/jobs/sitemap-jobdetails.xml",r"/jobs/(?P<title>[^/_]+)_(?P<loc>[^/_]+)_[^/]+/",200,"Randstad NZ client"),
+ ("Idealist USA","USA","https://www.idealist.org/sitemap-jobs-en-1.xml",r"/en/[^/]+-job/[0-9a-f]{32}-(?P<title>[^/]+)",2500,"Nonprofit via Idealist"),
+ ("Authentic Jobs USA","USA","https://authenticjobs.com/job-sitemap.xml",r"/job/\d+/(?P<title>[^/]+)/",300,"Employer via Authentic Jobs"),
+ ("Alfred Malta","Malta","https://alfred.com.mt/sitemap-jobs.xml",r"/job/(?P<title>[^/]+)",2500,"Malta employer via Alfred"),
 ]
 def sitemap_jobs(spec):
     name,country,url,pattern,cap,company_label=spec
@@ -170,7 +169,7 @@ def sitemap_jobs(spec):
         company=slug_title(gd["company"]) if gd.get("company") else company_label
         out.append((mod,dict(title=title,company=company,link=link,location=loc,
             summary=f"{title} job in {loc}, listed on {name.split(' 2')[0]}. Open the original listing for company details, requirements and application.",
-            source=name.split(" 2")[0],published=mod,remote=("remote" in title.lower()))))
+            source=re.sub(r" \d+$","",name),published=mod,remote=("remote" in title.lower()))))
     out.sort(key=lambda x:x[0],reverse=True)
     return name,[kw for _,kw in out[:cap]]
 
@@ -186,7 +185,7 @@ def collect():
             sal=f"${j['salary_min']:,}–${j.get('salary_max',0):,}" if j.get("salary_min") else ""
             add(jobs,title=j.get("position"),company=j.get("company"),link=j.get("url"),location=j.get("location") or "Remote",salary=sal,logo=j.get("company_logo") or j.get("logo"),tags=j.get("tags") or [],summary=j.get("description"),source="Remote OK",published=j.get("date"),remote=True)
     def arbeitnow():
-        for page in range(1,6):
+        for page in range(1,16):
             d=fetch_json(f"https://www.arbeitnow.com/api/job-board-api?page={page}")
             if not d.get("data"): break
             for j in d["data"]:
@@ -200,7 +199,7 @@ def collect():
                 add(jobs,title=j.get("jobTitle"),company=j.get("companyName"),link=j.get("url"),location=j.get("jobGeo") or "Remote",type=", ".join(j.get("jobType") or []),logo=j.get("companyLogo"),tags=j.get("jobIndustry") or [],summary=j.get("jobExcerpt") or j.get("jobDescription"),source="Jobicy",published=j.get("pubDate"),remote=True)
     def himalayas():
         cursor=None
-        for _ in range(25):
+        for _ in range(40):
             url="https://himalayas.app/jobs/api?limit=20"+(f"&cursor={cursor}" if cursor else "")
             d=fetch_json(url)
             for j in d.get("jobs",[]):
@@ -276,7 +275,7 @@ def collect():
         if j["country"]=="Malta": take(j)
     per_country=Counter()
     for j in unique:
-        if per_country[j["country"]]<300:
+        if per_country[j["country"]]<1500:
             take(j); per_country[j["country"]]+=1
     for j in unique: take(j)
     selected.sort(key=lambda j:(j["country"]=="Malta",j["published"] or epoch),reverse=True)
@@ -300,6 +299,37 @@ def card(j,now,featured=False):
       <p class="summary">{esc(j['summary'][:170])}</p>
       <div class="card-foot"><span>via {esc(j['source'])}</span><span class="foot-btns"><button class="details">Details</button><a href="{esc(j['link'])}" target="_blank" rel="noopener">Apply →</a></span></div></article>'''
 
+PORTALS={
+"Malta":[("Alfred Jobs","https://alfred.com.mt"),("Jobsplus","https://jobsplus.gov.mt"),("Keepmeposted","https://keepmeposted.com.mt")],
+"Germany":[("Arbeitsagentur","https://www.arbeitsagentur.de/jobsuche"),("StepStone","https://www.stepstone.de"),("Indeed DE","https://de.indeed.com")],
+"United Kingdom":[("Reed","https://www.reed.co.uk"),("Totaljobs","https://www.totaljobs.com"),("Indeed UK","https://uk.indeed.com")],
+"France":[("France Travail","https://www.francetravail.fr"),("Indeed FR","https://fr.indeed.com"),("HelloWork","https://www.hellowork.com")],
+"Italy":[("Indeed IT","https://it.indeed.com"),("InfoJobs IT","https://www.infojobs.it"),("Randstad IT","https://www.randstad.it")],
+"Spain":[("InfoJobs","https://www.infojobs.net"),("Indeed ES","https://es.indeed.com"),("SEPE","https://www.sepe.es")],
+"Netherlands":[("Indeed NL","https://nl.indeed.com"),("Nationale Vacaturebank","https://www.nationalevacaturebank.nl"),("Werk.nl","https://www.werk.nl")],
+"Ireland":[("IrishJobs","https://www.irishjobs.ie"),("Jobs.ie","https://www.jobs.ie"),("Indeed IE","https://ie.indeed.com")],
+"UAE":[("Bayt","https://www.bayt.com/en/uae/jobs/"),("Naukrigulf","https://www.naukrigulf.com"),("Indeed AE","https://ae.indeed.com")],
+"Canada":[("Job Bank","https://www.jobbank.gc.ca"),("Indeed CA","https://ca.indeed.com"),("Workopolis","https://www.workopolis.com")],
+"Australia":[("SEEK","https://www.seek.com.au"),("Indeed AU","https://au.indeed.com"),("Jora","https://au.jora.com")],
+"USA":[("Indeed","https://www.indeed.com"),("LinkedIn Jobs","https://www.linkedin.com/jobs"),("USAJobs","https://www.usajobs.gov")],
+"Switzerland":[("jobs.ch","https://www.jobs.ch"),("Indeed CH","https://ch.indeed.com")],
+"Austria":[("AMS","https://www.ams.at"),("karriere.at","https://www.karriere.at")],
+"Belgium":[("VDAB","https://www.vdab.be"),("Indeed BE","https://be.indeed.com")],
+"Sweden":[("Arbetsförmedlingen","https://arbetsformedlingen.se/platsbanken"),("Indeed SE","https://se.indeed.com")],
+"Norway":[("NAV","https://www.nav.no"),("Finn Jobb","https://www.finn.no/job")],
+"Denmark":[("Jobnet","https://jobnet.dk"),("Indeed DK","https://dk.indeed.com")],
+"Finland":[("Työmarkkinatori","https://tyomarkkinatori.fi"),("Duunitori","https://duunitori.fi")],
+"Poland":[("Pracuj.pl","https://www.pracuj.pl"),("Indeed PL","https://pl.indeed.com")],
+"Portugal":[("Net-Empregos","https://www.net-empregos.com"),("Indeed PT","https://pt.indeed.com")],
+"New Zealand":[("SEEK NZ","https://www.seek.co.nz"),("Trade Me Jobs","https://www.trademe.co.nz/a/jobs")],
+"Qatar":[("Bayt Qatar","https://www.bayt.com/en/qatar/jobs/"),("Naukrigulf","https://www.naukrigulf.com")],
+"Saudi Arabia":[("Bayt Saudi","https://www.bayt.com/en/saudi-arabia/jobs/"),("Naukrigulf","https://www.naukrigulf.com")],
+"Singapore":[("MyCareersFuture","https://www.mycareersfuture.gov.sg"),("JobStreet","https://sg.jobstreet.com")],
+"Japan":[("Indeed JP","https://jp.indeed.com"),("GaijinPot Jobs","https://jobs.gaijinpot.com")],
+"South Korea":[("Saramin","https://www.saramin.co.kr"),("JobKorea","https://www.jobkorea.co.kr")],
+"Remote":[("Remote OK","https://remoteok.com"),("We Work Remotely","https://weworkremotely.com"),("Remotive","https://remotive.com")],
+}
+
 def render(jobs,now,report):
     by={c:[j for j in jobs if c in j["categories"]] for c in CATEGORIES}
     cc=Counter((j["country"],j["flag"]) for j in jobs)
@@ -311,6 +341,7 @@ def render(jobs,now,report):
         if name not in ("Remote","Malta"): ordered.append((name,flag,cnt))
     flags="".join(f'<button class="flag-btn{" active" if n=="All" else ""}" data-country="{esc(n.lower())}"><span class="flag">{f}</span>{esc(n)} <small>{cnt:,}</small></button>' for n,f,cnt in ordered)
     country_cards="".join(f'<button class="country-card" data-country="{esc(n.lower())}"><span class="bigflag">{f}</span><b>{esc(n)}</b><small>{cnt:,} jobs</small></button>' for n,f,cnt in ordered[1:])
+    portal_cards="".join(f'<div class="portal-card"><span class="bigflag">{dict((n,f) for n,f in [(x[0],x[1]) for x in COUNTRIES]).get(name,"🌍")}</span><b>{esc(name)}</b>'+"".join(f'<a href="{u}" target="_blank" rel="noopener">{esc(t)} ↗</a>' for t,u in links)+"</div>" for name,links in PORTALS.items())
     country_opts='<option value="all">🌍 All countries</option>'+"".join(f'<option value="{esc(n.lower())}">{f} {esc(n)} ({cnt:,})</option>' for n,f,cnt in ordered[1:])
     cat_opts='<option value="All">All categories</option>'+"".join(f'<option value="{c}">{ICONS[c]} {c} ({len(by[c]):,})</option>' for c in CATEGORIES)
     cat_cards="".join(f'<button class="cat-card" data-filter="{c}"><span class="cat-icon">{ICONS[c]}</span><b>{c}</b><small>{len(by[c]):,} jobs</small></button>' for c in CATEGORIES)
@@ -318,7 +349,7 @@ def render(jobs,now,report):
     ticker=" &nbsp;•&nbsp; ".join(esc(j["flag"]+" "+j["title"]+" — "+j["company"]) for j in jobs[:12])
     featured=[j for j in jobs if j["country"]=="Malta"][:4]+[j for j in jobs if j["salary"] and j["country"]!="Malta"][:4]
     feat_cards="".join(card(j,now,True) for j in featured[:8])
-    cards="".join(card(j,now) for j in jobs)
+    cards="<p style=\"text-align:center;color:#777;padding:30px\">Loading jobs…</p>"
     updated=now.strftime("%d %b %Y, %H:%M UTC")
     sources=", ".join(sorted({j["source"] for j in jobs}))
     popular=["Nurse","Driver","Chef","Software Developer","Cleaner","Warehouse","Teacher","Remote","Hotel","Electrician"]
@@ -401,7 +432,7 @@ footer a{{color:#ffb3b3;font-weight:800;text-decoration:none;margin:0 10px}}
 @media(max-width:760px){{.topnav a:not(.post-btn){{display:none}}.hero-search{{grid-template-columns:1fr}}.grid{{grid-template-columns:1fr}}nav.cats{{top:66px}}.logo-main{{font-size:1.3rem}}}}
 </style></head><body>
 <header><div class="bar"><a class="logo-main" href="#"><span class="globe">◎</span><span>PLUTO<b>PRESS</b></span></a>
-<div class="topnav"><a href="#categories">Categories</a><a href="#countries">Countries</a><a href="#jobs">Jobs</a><button id="savedBtn">♡ Saved <span id="savedCount"></span></button><a class="post-btn" href="mailto:hello@plutopress.news?subject=Post%20a%20job%20on%20Plutopress">Post a Job</a></div></div></header>
+<div class="topnav"><a href="#categories">Categories</a><a href="#countries">Countries</a><a href="#portals">Portals</a><a href="#jobs">Jobs</a><button id="savedBtn">♡ Saved <span id="savedCount"></span></button><a class="post-btn" href="mailto:hello@plutopress.news?subject=Post%20a%20job%20on%20Plutopress">Post a Job</a></div></div></header>
 <section class="hero"><h1>Find your next <em>job</em>.</h1><p>All kinds of jobs in Malta, Europe, UK, USA, Canada, Australia &amp; UAE — collected from trusted job websites. Apply safely on the original website.</p>
 <form class="hero-search" id="heroSearch">
 <input id="q" placeholder="🔎 Job title or company…" aria-label="Job title or company">
@@ -422,6 +453,8 @@ footer a{{color:#ffb3b3;font-weight:800;text-decoration:none;margin:0 10px}}
 <div class="cat-grid">{cat_cards}</div></section>
 <section class="block" id="countries"><div class="sec-head"><h2>Browse by Country</h2><span>Tap a flag</span></div>
 <div class="country-grid">{country_cards}</div></section>
+<section class="block" id="portals"><div class="sec-head"><h2>Browse Country Portals</h2><span>Main job websites</span></div>
+<div class="portal-grid">{portal_cards}</div></section>
 <div class="flags"><div class="flags-in">{flags}</div></div>
 <nav class="cats"><div class="nav-in">{nav}</div></nav>
 <div class="filters">
@@ -432,7 +465,7 @@ footer a{{color:#ffb3b3;font-weight:800;text-decoration:none;margin:0 10px}}
 <select id="sortSel"><option value="new">Sort: Newest first</option><option value="old">Sort: Oldest first</option><option value="salary">Sort: Salary first</option></select>
 </div>
 <main id="jobs"><div class="sec-head"><h2 id="title">Latest Jobs</h2><span id="count"></span></div>
-<div class="grid" id="grid">{cards}</div>
+<div class="portal-links" id="portalLinks"></div><div class="grid" id="grid">{cards}</div>
 <p id="none" hidden style="text-align:center;color:#777;padding:30px">No jobs found. Try another job, country or category.</p>
 <button id="more">Show more jobs</button></main>
 <section class="cta"><div class="cta-in"><h2>Are you an employer?</h2><p>Post your job on Plutopress and reach job seekers in Malta, Europe and beyond.</p>
@@ -451,46 +484,56 @@ footer a{{color:#ffb3b3;font-weight:800;text-decoration:none;margin:0 10px}}
 <button class="msave" id="mSave">♡ Save this job</button>
 </div></div>
 <script>
-let cat='All',country='all',limit=60,savedOnly=false,currentLink='';
+let cat='All',country='all',limit=60,savedOnly=false,currentLink='',JOBS=[];
+const PORTALS={json.dumps(PORTALS)};
+const ICONS={json.dumps(ICONS)};
 const grid=document.getElementById('grid');
-const cards=[...grid.querySelectorAll('.card')];
 const q=document.getElementById('q'),countrySel=document.getElementById('countrySel'),catSel=document.getElementById('catSel');
 const typeSel=document.getElementById('typeSel'),dateSel=document.getElementById('dateSel'),salarySel=document.getElementById('salarySel'),sortSel=document.getElementById('sortSel');
 let saved=[];try{{saved=JSON.parse(localStorage.getItem('plutopress-saved')||'[]')}}catch(e){{saved=[]}}
+const escH=s=>String(s||'').replace(/[&<>"']/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c]));
+function ago(ts){{if(!ts)return'Recently';const s=Math.max(0,Date.now()/1000-ts);if(s<3600)return Math.max(1,Math.floor(s/60))+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago';}}
 function persist(){{try{{localStorage.setItem('plutopress-saved',JSON.stringify(saved))}}catch(e){{}}paintSaved();}}
-function paintSaved(){{
- document.querySelectorAll('.card').forEach(c=>{{
-  const b=c.querySelector('.save'),on=saved.includes(c.dataset.link);
-  b.classList.toggle('saved',on);b.textContent=on?'♥':'♡';
- }});
+function paintSaved(){{document.querySelectorAll('#grid .card').forEach(c=>{{const b=c.querySelector('.save'),on=saved.includes(c.dataset.link);if(b){{b.classList.toggle('saved',on);b.textContent=on?'♥':'♡';}}}});
  document.getElementById('savedCount').textContent=saved.length?'('+saved.length+')':'';
- const ms=document.getElementById('mSave');
- ms.textContent=saved.includes(currentLink)?'♥ Saved':'♡ Save this job';
-}}
+ document.getElementById('mSave').textContent=saved.includes(currentLink)?'♥ Saved':'♡ Save this job';}}
 function toggleSave(link){{saved=saved.includes(link)?saved.filter(x=>x!==link):[...saved,link];persist();if(savedOnly)apply();}}
 const io=new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}}),{{threshold:.05}});
+function cardHTML(j){{
+ const logo=j.logo&&j.logo.startsWith('http')?`<img src="${{escH(j.logo)}}" alt="" loading="lazy" onerror="this.remove()">`:`<span class="initial">${{escH((j.company||'C')[0].toUpperCase())}}</span>`;
+ return `<article class="card" data-link="${{escH(j.link)}}">
+ <div class="card-top"><div class="logo">${{logo}}</div><span class="badge">${{escH(ICONS[j.cats[0]]||'💼')}} ${{escH(j.cats[0])}}</span><button class="save" aria-label="Save job">♡</button></div>
+ <h3>${{escH(j.title)}}</h3><p class="company">${{escH(j.company)}}</p>
+ <p class="meta">${{escH(j.flag)}} ${{escH(j.country)}} · 📍 ${{escH(j.location)}}</p>
+ <p class="meta">🕐 ${{escH(j.type)}} · ${{ago(j.ts)}}</p>
+ ${{j.salary?`<p class="salary">💰 ${{escH(j.salary)}}</p>`:''}}
+ <p class="summary">${{escH(j.summary)}}</p>
+ <div class="card-foot"><span>via ${{escH(j.source)}}</span><span class="foot-btns"><button class="details">Details</button><a href="${{escH(j.link)}}" target="_blank" rel="noopener">Apply →</a></span></div></article>`;
+}}
+function paintPortals(){{
+ const box=document.getElementById('portalLinks');
+ const key=Object.keys(PORTALS).find(k=>k.toLowerCase()===country);
+ if(!key){{box.innerHTML='';return;}}
+ box.innerHTML=`<span style="font-weight:900;align-self:center">${{escH(key)}} job portals:</span>`+PORTALS[key].map(([t,u])=>`<a href="${{u}}" target="_blank" rel="noopener">${{escH(t)}} ↗</a>`).join('');
+}}
 function apply(){{
  const v=q.value.trim().toLowerCase(),type=typeSel.value,days=+dateSel.value,nowS=Date.now()/1000;
- let list=cards.filter(c=>{{
-  const okCat=cat==='All'||c.dataset.categories.split(',').includes(cat);
-  const okCountry=country==='all'||c.dataset.country===country;
-  const okSearch=!v||c.dataset.search.includes(v);
-  const okType=type==='all'||c.dataset.type===type;
-  const okDate=!days||(+c.dataset.ts>0&&nowS-+c.dataset.ts<=days*86400);
-  const okSalary=salarySel.value==='all'||c.dataset.salary==='1';
-  const okSaved=!savedOnly||saved.includes(c.dataset.link);
-  return okCat&&okCountry&&okSearch&&okType&&okDate&&okSalary&&okSaved;
+ let list=JOBS.filter(j=>{{
+  return (cat==='All'||j.cats.includes(cat))&&(country==='all'||j.country.toLowerCase()===country)
+  &&(!v||j.search.includes(v))&&(type==='all'||j.typekey===type)
+  &&(!days||(j.ts>0&&nowS-j.ts<=days*86400))&&(salarySel.value==='all'||j.salary)
+  &&(!savedOnly||saved.includes(j.link));
  }});
- if(sortSel.value==='new')list.sort((a,b)=>+b.dataset.ts-+a.dataset.ts);
- if(sortSel.value==='old')list.sort((a,b)=>+a.dataset.ts-+b.dataset.ts);
- if(sortSel.value==='salary')list.sort((a,b)=>(+b.dataset.salary-+a.dataset.salary)||(+b.dataset.ts-+a.dataset.ts));
- const show=new Set(list.slice(0,limit));
- cards.forEach(c=>c.style.display='none');
- list.slice(0,limit).forEach(c=>{{grid.appendChild(c);c.style.display='flex';io.observe(c);}});
+ if(sortSel.value==='new')list.sort((a,b)=>b.ts-a.ts);
+ if(sortSel.value==='old')list.sort((a,b)=>a.ts-b.ts);
+ if(sortSel.value==='salary')list.sort((a,b)=>((b.salary?1:0)-(a.salary?1:0))||(b.ts-a.ts));
+ grid.innerHTML=list.slice(0,limit).map(cardHTML).join('');
+ grid.querySelectorAll('.card').forEach(c=>io.observe(c));
  document.getElementById('count').textContent=list.length.toLocaleString()+' jobs';
- document.getElementById('title').textContent=savedOnly?'♡ Saved Jobs':((cat==='All'?'Latest Jobs':cat+' Jobs')+(country!=='all'?' · '+country.replace(/\\b\\w/g,ch=>ch.toUpperCase()):''));
+ document.getElementById('title').textContent=savedOnly?'♡ Saved Jobs':((cat==='All'?'Latest Jobs':cat+' Jobs')+(country!=='all'?' · '+country.replace(/\b\w/g,ch=>ch.toUpperCase()):''));
  document.getElementById('none').hidden=list.length>0;
  document.getElementById('more').style.display=list.length>limit?'block':'none';
+ paintPortals();paintSaved();
 }}
 function setCat(c){{cat=c;catSel.value=c;limit=60;document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.filter===c));apply();}}
 function setCountry(c){{country=c;countrySel.value=c;limit=60;document.querySelectorAll('.flag-btn').forEach(x=>x.classList.toggle('active',x.dataset.country===c));apply();}}
@@ -500,7 +543,7 @@ document.querySelectorAll('.cat-card').forEach(b=>b.onclick=()=>{{setCat(b.datas
 document.querySelectorAll('.flag-btn').forEach(b=>b.onclick=()=>setCountry(b.dataset.country));
 document.querySelectorAll('.country-card').forEach(b=>b.onclick=()=>{{setCountry(b.dataset.country);goJobs();}});
 document.querySelectorAll('.pop').forEach(b=>b.onclick=()=>{{q.value=b.dataset.q;limit=60;apply();goJobs();}});
-document.getElementById('heroSearch').onsubmit=e=>{{e.preventDefault();setCountry(countrySel.value);setCat(catSel.value);limit=60;apply();goJobs();}};
+document.getElementById('heroSearch').onsubmit=e=>{{e.preventDefault();country=countrySel.value;cat=catSel.value;limit=60;apply();goJobs();}};
 q.oninput=()=>{{limit=60;apply();}};
 countrySel.onchange=()=>setCountry(countrySel.value);
 catSel.onchange=()=>setCat(catSel.value);
@@ -508,20 +551,18 @@ catSel.onchange=()=>setCat(catSel.value);
 document.getElementById('more').onclick=()=>{{limit+=60;apply();}};
 document.getElementById('savedBtn').onclick=()=>{{savedOnly=!savedOnly;limit=60;apply();goJobs();}};
 document.addEventListener('click',e=>{{
- const saveBtn=e.target.closest('.save');
- if(saveBtn){{toggleSave(saveBtn.closest('.card').dataset.link);return;}}
- const det=e.target.closest('.details');
- const cardEl=e.target.closest('.card');
- if(det&&cardEl)openModal(cardEl);
+ const cardEl=e.target.closest('.card');if(!cardEl)return;
+ if(e.target.closest('.save')){{toggleSave(cardEl.dataset.link);return;}}
+ if(e.target.closest('.details')){{const j=JOBS.find(x=>x.link===cardEl.dataset.link)||{{}};openModal(j,cardEl);}}
 }});
-function openModal(c){{
- currentLink=c.dataset.link;
- document.getElementById('mTitle').textContent=c.dataset.title;
- document.getElementById('mCompany').textContent=c.dataset.company;
- document.getElementById('mLocation').textContent='📍 '+c.dataset.location;
- document.getElementById('mMeta').textContent='🕐 '+c.dataset.meta;
- document.getElementById('mSalary').textContent=c.dataset.salarytext?'💰 '+c.dataset.salarytext:'';
- document.getElementById('mSummary').textContent=c.dataset.summary||'Open the original listing for full details and application.';
+function openModal(j,c){{
+ currentLink=j.link||c.dataset.link;
+ document.getElementById('mTitle').textContent=j.title||c.dataset.title||'';
+ document.getElementById('mCompany').textContent=j.company||c.dataset.company||'';
+ document.getElementById('mLocation').textContent='📍 '+((j.flag||'')+' '+(j.country||'')+' · '+(j.location||c.dataset.location||''));
+ document.getElementById('mMeta').textContent='🕐 '+((j.type||'')+' · '+ago(j.ts)+' · via '+(j.source||''));
+ document.getElementById('mSalary').textContent=j.salary?'💰 '+j.salary:'';
+ document.getElementById('mSummary').textContent=j.summary||c.dataset.summary||'Open the original listing for full details and application.';
  document.getElementById('mApply').href=currentLink;
  document.getElementById('modalBack').classList.add('open');paintSaved();
 }}
@@ -531,7 +572,8 @@ document.getElementById('modalBack').onclick=e=>{{if(e.target.id==='modalBack')c
 document.addEventListener('keydown',e=>{{if(e.key==='Escape')closeModal();}});
 document.getElementById('mSave').onclick=()=>toggleSave(currentLink);
 document.querySelectorAll('.feat').forEach(c=>io.observe(c));
-paintSaved();apply();
+fetch('jobs.json').then(r=>r.json()).then(d=>{{JOBS=d.jobs;JOBS.forEach(j=>j.search=(j.title+' '+j.company+' '+j.location+' '+j.country+' '+j.cats.join(' ')).toLowerCase());apply();}}).catch(()=>{{grid.innerHTML='<p style="text-align:center;color:#777;padding:30px">Jobs loading failed. Refresh page.</p>';}});
+paintSaved();
 </script></body></html>"""
 
 def main():
@@ -540,7 +582,9 @@ def main():
     if not jobs: print("No jobs fetched",file=sys.stderr)
     page=render(jobs,now,report)
     (ROOT/"index.html").write_text(page,encoding="utf-8")
-    dist=ROOT/"dist"; dist.mkdir(exist_ok=True); (dist/"index.html").write_text(page,encoding="utf-8")
+    data={"updated":now.isoformat(),"jobs":[dict(title=j["title"],company=j["company"],link=j["link"],location=j["location"],country=j["country"],flag=j["flag"],type=j["type"],typekey=j["typekey"],salary=j["salary"],source=j["source"],ts=int(j["published"].timestamp()) if j["published"] else 0,cats=j["categories"],summary=j["summary"][:160],logo=j["logo"] if j["logo"].startswith("http") else "") for j in jobs]}
+    (ROOT/"jobs.json").write_text(json.dumps(data,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+    dist=ROOT/"dist"; dist.mkdir(exist_ok=True); (dist/"index.html").write_text(page,encoding="utf-8"); shutil.copyfile(ROOT/"jobs.json",dist/"jobs.json")
     menus=ROOT/"menus"
     if menus.exists(): shutil.copytree(menus,dist/"menus",dirs_exist_ok=True)
     cname=ROOT/"CNAME"
