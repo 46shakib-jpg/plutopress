@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Plutopress Jobs builder — stdlib only. Aggregates public job APIs, links to originals."""
-import html, json, re, shutil, sys, urllib.request
+import html, json, re, shutil, sys, urllib.request, urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
@@ -125,14 +125,21 @@ def collect():
         d=fetch_json("https://www.workingnomads.com/api/exposed_jobs/")
         for j in d:
             add(jobs,title=j.get("title"),company=j.get("company_name"),link=j.get("url"),location=j.get("location") or "Remote",tags=[j.get("category_name","")],summary=j.get("description"),source="Working Nomads",published=j.get("pub_date"),remote=True)
-    for name,fn in [("Remote OK",remoteok),("Arbeitnow",arbeitnow),("Jobicy",jobicy),("Himalayas",himalayas),("Remotive",remotive),("Working Nomads",nomads)]:
+    def alfred():
+        req=urllib.request.Request("https://alfred.com.mt/sitemap-jobs.xml",headers={"User-Agent":UA})
+        xml=urllib.request.urlopen(req,timeout=20).read().decode("utf-8","ignore")
+        for link,mod in re.findall(r"<loc>(https://alfred\.com\.mt/job/[^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>",xml):
+            slug=urllib.parse.unquote(link.rstrip("/").split("/")[-1])
+            title=re.sub(r"-\d+$","",slug).replace("-"," ").title()
+            add(jobs,title=title,company="Malta employer via Alfred",link=link,location="Malta",summary="Malta job listed on Alfred. Open the original Alfred listing for company, details and application.",source="Alfred Malta",published=mod,remote=False)
+    for name,fn in [("Remote OK",remoteok),("Arbeitnow",arbeitnow),("Jobicy",jobicy),("Himalayas",himalayas),("Remotive",remotive),("Working Nomads",nomads),("Alfred Malta",alfred)]:
         run(name,fn)
     seen=set(); unique=[]
     for j in jobs:
-        k=(j["title"].lower().strip(),j["company"].lower().strip())
+        k=j["link"].lower().strip()
         if k not in seen: seen.add(k); unique.append(j)
-    unique.sort(key=lambda j:j["published"] or datetime.min.replace(tzinfo=timezone.utc),reverse=True)
-    return unique[:3000],report
+    unique.sort(key=lambda j:(j["country"]=="Malta",j["published"] or datetime.min.replace(tzinfo=timezone.utc)),reverse=True)
+    return unique[:3500],report
 def ago(dt,now):
     if not dt: return "Recently"
     s=max(0,int((now-dt).total_seconds()))
@@ -222,7 +229,7 @@ footer{{background:#141a20;color:#d8dee4;padding:38px 20px;text-align:center}}fo
 <div class="grid" id="grid">{cards}</div>
 <p id="none" hidden style="text-align:center;color:#777;padding:30px">No jobs found. Try another job or country.</p>
 <button id="more">Show more jobs</button></main>
-<footer><p><b>PLUTOPRESS JOBS</b></p><p>Jobs are collected from Remote OK, Arbeitnow, Jobicy, Himalayas, Remotive and Working Nomads. Plutopress does not employ you — always apply on the original website linked on each job.</p><p>Updated hourly · {updated}</p></footer>
+<footer><p><b>PLUTOPRESS JOBS</b></p><p>Jobs are collected from Remote OK, Arbeitnow, Jobicy, Himalayas, Remotive, Working Nomads and Alfred Malta. Plutopress does not employ you — always apply on the original website linked on each job.</p><p>Updated hourly · {updated}</p></footer>
 <script>
 let cat='All',country='all',limit=60;
 const cards=[...document.querySelectorAll('.card')],q=document.getElementById('q'),cq=document.getElementById('cq');
