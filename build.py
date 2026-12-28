@@ -91,6 +91,10 @@ COUNTRIES=[
  ("Worldwide","🌐",["worldwide","anywhere","global","europe","emea","asia"]),
 ]
 SCHENGEN=["Austria","Belgium","Croatia","Czechia","Denmark","Estonia","Finland","France","Germany","Greece","Hungary","Iceland","Italy","Latvia","Liechtenstein","Lithuania","Luxembourg","Malta","Netherlands","Norway","Poland","Portugal","Slovakia","Slovenia","Spain","Sweden","Switzerland"]
+# Fixed developed-country scope. Every country here always gets a page, so a
+# country/category URL Google has seen never turns into a 404 when its job
+# count drops to zero between refreshes (Search Console 404 report, Dec 2026).
+ALLOWED_COUNTRIES={"Malta","Germany","United Kingdom","USA","France","Netherlands","Switzerland","Canada","Spain","Italy","Ireland","Poland","Portugal","Austria","Belgium","Sweden","Norway","Denmark","Finland","Australia","UAE","New Zealand","Qatar","Saudi Arabia","Singapore","Japan","South Korea","Croatia","Czechia","Estonia","Greece","Hungary","Iceland","Latvia","Liechtenstein","Lithuania","Luxembourg","Slovakia","Slovenia","Remote","Worldwide"}
 def fetch_text(url,timeout=25,limit=14000000):
     req=urllib.request.Request(url,headers={"User-Agent":UA,"Accept":"application/json,application/xml,text/xml,*/*"})
     with urllib.request.urlopen(req,timeout=timeout) as r:
@@ -348,8 +352,7 @@ def collect():
                 report.append((name,len(kws),None))
             except Exception as e:
                 report.append((name,0,f"{type(e).__name__}: {e}"))
-    ALLOWED={"Malta","Germany","United Kingdom","USA","France","Netherlands","Switzerland","Canada","Spain","Italy","Ireland","Poland","Portugal","Austria","Belgium","Sweden","Norway","Denmark","Finland","Australia","UAE","New Zealand","Qatar","Saudi Arabia","Singapore","Japan","South Korea","Croatia","Czechia","Estonia","Greece","Hungary","Iceland","Latvia","Liechtenstein","Lithuania","Luxembourg","Slovakia","Slovenia","Remote","Worldwide"}
-    jobs=[j for j in jobs if j["country"] in ALLOWED]
+    jobs=[j for j in jobs if j["country"] in ALLOWED_COUNTRIES]
     cutoff=datetime.now(timezone.utc)-timedelta(days=45)
     jobs=[j for j in jobs if not j["published"] or j["published"]>=cutoff]
     epoch=datetime.min.replace(tzinfo=timezone.utc)
@@ -455,10 +458,10 @@ def job_json(j):
 
 COOKIE_NOTICE = """<style>#cookieNotice{position:fixed;left:50%;bottom:14px;transform:translate(-50%,140%);z-index:40;max-width:min(620px,calc(100vw - 24px));background:#fff;color:#17202a;border:1px solid #f0dede;border-radius:999px;box-shadow:0 18px 44px rgba(20,27,35,.22);padding:10px 12px 10px 18px;display:flex;gap:12px;align-items:center;font:600 14px/1.4 Inter,system-ui,sans-serif;transition:transform .5s cubic-bezier(.22,1,.36,1)}#cookieNotice.show{transform:translate(-50%,0)}#cookieNotice a{color:#c40000;font-weight:800}#cookieNotice button{background:#c40000;color:#fff;border:0;border-radius:999px;padding:9px 18px;font:inherit;font-weight:800;cursor:pointer;flex:none}@media(max-width:560px){#cookieNotice{border-radius:20px;font-size:13px}}@media(prefers-reduced-motion:reduce){#cookieNotice{transition:none}}</style><div id="cookieNotice" role="region" aria-label="Cookie notice"><span>🍪 No tracking cookies. Saved jobs stay in your browser only. <a href="/privacy/">Privacy</a></span><button type="button" id="cookieOk">OK</button></div><script>(function(){try{if(localStorage.getItem('pluto-cookie-ok'))return;}catch(e){}var n=document.getElementById('cookieNotice');setTimeout(function(){n.classList.add('show')},700);document.getElementById('cookieOk').onclick=function(){try{localStorage.setItem('pluto-cookie-ok','1')}catch(e){}n.classList.remove('show');setTimeout(function(){n.remove()},550);};})();</script>"""
 
-def page_shell(title,desc,path,body):
+def page_shell(title,desc,path,body,noindex=False):
     url=f"https://{DOMAIN}{path}"
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{url}">
+<title>{esc(title)}</title><meta name="description" content="{esc(desc)}">{"<meta name=\"robots\" content=\"noindex,follow\">" if noindex else ""}<link rel="canonical" href="{url}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&h=630&q=85&auto=format&fit=crop"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&h=630&q=85&auto=format&fit=crop">
 <!-- Bing placeholder: after the Bing Webmaster Tools account is created, add the msvalidate.01 meta tag with the code Bing gives, here in the head -->
 <!-- checklist-2026-12-15 -->
@@ -475,10 +478,13 @@ footer{{background:#10161d;color:#d8dee4;border-radius:20px;padding:24px;margin-
 <footer><p><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/report/">Report a job / scam warning</a></p><p>Plutopress is a job aggregator, not the employer. Always apply on the original website. Never pay anyone to apply for a job.</p></footer>
 <script>document.addEventListener('click',e=>{{const b=e.target.closest('.see-more');if(!b)return;const p=b.previousElementSibling;const on=p.classList.toggle('expanded');b.textContent=on?'See less':'See more';b.setAttribute('aria-expanded',on);}});if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{{}});</script>{COOKIE_NOTICE}</body></html>"""
 def seo_pages(jobs,now):
-    pages={}
+    # Returns (pages, sitemap_rels). A page is built for every allowed country
+    # and every category in it, so no /jobs/<country>/<category>/ URL ever
+    # 404s; thin pages (<3 jobs) are noindex and kept out of the sitemap.
+    pages={}; sitemap_rels={"jobs/index.html"}
     cc=Counter(j["country"] for j in jobs)
-    for _c in SCHENGEN+["Ireland"]: cc.setdefault(_c,0)
-    countries=sorted(cc,key=lambda c:(c!="Malta",-cc[c]))
+    for _c in ALLOWED_COUNTRIES: cc.setdefault(_c,0)
+    countries=sorted(ALLOWED_COUNTRIES,key=lambda c:(c!="Malta",-cc[c],c))
     idx="<h1>Jobs by Country</h1><p>Fresh jobs in developed countries, collected from trusted job websites. Apply on the original site.</p><div class='chips'>"
     idx+="".join(f'<a href="/jobs/{slugify(c)}/">{esc(c)} ({cc[c]:,})</a>' for c in countries)+"</div>"
     pages["jobs/index.html"]=page_shell("Jobs by Country | Plutopress Jobs","Browse fresh jobs by country in Malta, Europe, UK, USA, Canada, Australia and UAE.","/jobs/",idx)
@@ -491,15 +497,23 @@ def seo_pages(jobs,now):
             body+=f"<h2>{esc(c)} job portals</h2><div class='chips'>"+"".join(f'<a href="{u}" target="_blank" rel="noopener">{esc(t)} ↗</a>' for t,u,tag in PORTALS[c])+"</div>"
         body+="<h2>Latest jobs</h2><div class='grid'>"+"".join(card(j,now) for j in cj[:60])+"</div>"
         body+=f'<p><a href="/?country={urllib.parse.quote(c.lower())}#jobs">See all {len(cj):,} jobs in {esc(c)} with filters →</a></p>'
-        pages[f"jobs/{slugify(c)}/index.html"]=page_shell(f"Jobs in {c} — {len(cj):,} vacancies | Plutopress",f"Find {len(cj):,} fresh jobs in {c}: hospitality, healthcare, IT, construction, driving and more. Apply on the original website.",f"/jobs/{slugify(c)}/",body)
-        for cat in cats:
+        rel=f"jobs/{slugify(c)}/index.html"
+        pages[rel]=page_shell(f"Jobs in {c} — {len(cj):,} vacancies | Plutopress",f"Find {len(cj):,} fresh jobs in {c}: hospitality, healthcare, IT, construction, driving and more. Apply on the original website.",f"/jobs/{slugify(c)}/",body,noindex=not cj)
+        if cj: sitemap_rels.add(rel)
+        for cat in CATEGORIES:
             kj=[j for j in cj if cat in j["categories"]]
-            if len(kj)<3: continue
-            b=f"<h1>{esc(cat)} Jobs in {esc(c)}</h1><p>{len(kj):,} {esc(cat.lower())} jobs in {esc(c)}, updated twice daily. Apply safely on the original website.</p>"
-            b+="<div class='grid'>"+"".join(card(j,now) for j in kj[:60])+"</div>"
+            if kj:
+                b=f"<h1>{esc(cat)} Jobs in {esc(c)}</h1><p>{len(kj):,} {esc(cat.lower())} jobs in {esc(c)}, updated twice daily. Apply safely on the original website.</p>"
+                b+="<div class='grid'>"+"".join(card(j,now) for j in kj[:60])+"</div>"
+            else:
+                b=f"<h1>{esc(cat)} Jobs in {esc(c)}</h1><p>No {esc(cat.lower())} jobs in {esc(c)} right now. New jobs are added twice daily — check again soon, or browse all jobs in {esc(c)} below.</p>"
+                if c in PORTALS:
+                    b+=f"<h2>{esc(c)} job portals</h2><div class='chips'>"+"".join(f'<a href="{u}" target="_blank" rel="noopener">{esc(t)} ↗</a>' for t,u,tag in PORTALS[c])+"</div>"
             b+=f'<p><a href="/?country={urllib.parse.quote(c.lower())}&category={urllib.parse.quote(cat)}#jobs">Filter all {esc(cat)} jobs in {esc(c)} →</a> · <a href="/jobs/{slugify(c)}/">All jobs in {esc(c)}</a></p>'
-            pages[f"jobs/{slugify(c)}/{slugify(cat)}/index.html"]=page_shell(f"{cat} Jobs in {c} — {len(kj):,} vacancies | Plutopress",f"Browse {len(kj):,} {cat.lower()} jobs in {c}. Fresh listings from trusted job websites, apply on the original site.",f"/jobs/{slugify(c)}/{slugify(cat)}/",b)
-    return pages
+            rel=f"jobs/{slugify(c)}/{slugify(cat)}/index.html"
+            pages[rel]=page_shell(f"{cat} Jobs in {c} — {len(kj):,} vacancies | Plutopress",f"Browse {len(kj):,} {cat.lower()} jobs in {c}. Fresh listings from trusted job websites, apply on the original site.",f"/jobs/{slugify(c)}/{slugify(cat)}/",b,noindex=len(kj)<3)
+            if len(kj)>=3: sitemap_rels.add(rel)
+    return pages,sitemap_rels
 def trust_pages(jobs,now):
     total=f"{len(jobs):,}"
     alert_form="""<h1>🔔 Free Job Alerts</h1><p>Tell us the job you want. This form opens your email app with everything filled in — press Send and we add you manually. No account, no password. You can stop any time by replying STOP.</p>
@@ -1055,12 +1069,13 @@ def main():
     (ROOT/"jobs.json").write_text(json.dumps(data,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
     shutil.copyfile(ROOT/"jobs.json",dist/"jobs.json")
     # SEO + trust pages
-    pages={**seo_pages(jobs,now),**trust_pages(jobs,now)}
+    seo,seo_sitemap=seo_pages(jobs,now)
+    pages={**seo,**trust_pages(jobs,now)}
     for rel,content in pages.items():
         fp=dist/rel; fp.parent.mkdir(parents=True,exist_ok=True); fp.write_text(content,encoding="utf-8")
     # sitemap / robots / PWA
     urls=["/","/jobs/","/about/","/contact/","/privacy/","/terms/","/report/","/alerts/","/employers/"]
-    urls+=["/"+rel.replace("index.html","") for rel in pages if rel.startswith("jobs/")]
+    urls+=["/"+rel.replace("index.html","") for rel in seo_sitemap]
     lastmod=now.strftime("%Y-%m-%d")
     sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sm+="\n".join(f"<url><loc>https://{DOMAIN}{u}</loc><lastmod>{lastmod}</lastmod></url>" for u in sorted(set(urls)))+"\n</urlset>\n"
