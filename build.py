@@ -545,19 +545,16 @@ def render(jobs,now,report):
     by={c:[j for j in jobs if c in j["categories"]] for c in CATEGORIES}
     cc=Counter((j["country"],j["flag"]) for j in jobs)
     companies=len({j["company"].lower() for j in jobs})
-    ordered=[("All","🌍",len(jobs))]
-    for name,flag in [("Malta","🇲🇹"),("Remote","🏠")]:
-        if cc.get((name,flag)): ordered.append((name,flag,cc[(name,flag)]))
-    for (name,flag),cnt in cc.most_common():
-        if name not in ("Remote","Malta"): ordered.append((name,flag,cnt))
-    _have={n for n,_,_ in ordered}
+    # All countries equal: alphabetical, no country first or special.
+    _all={name:(flag,cnt) for (name,flag),cnt in cc.items()}
     for _n,_f,_k in COUNTRIES:
-        if (_n in SCHENGEN or _n=="Ireland") and _n not in _have: ordered.append((_n,_f,0))
+        if (_n in SCHENGEN or _n=="Ireland") and _n not in _all: _all[_n]=(_f,0)
+    ordered=[("All","🌍",len(jobs))]+[(n,_all[n][0],_all[n][1]) for n in sorted(_all)]
     flags="".join(f'<button class="flag-btn{" active" if n=="All" else ""}" data-country="{esc(n.lower())}"><span class="flag">{f}</span>{esc(n)} <small>{cnt:,}</small></button>' for n,f,cnt in ordered)
     country_cards="".join(f'<button class="country-card" data-country="{esc(n.lower())}"><span class="bigflag">{f}</span><b>{esc(n)}</b><small>{cnt:,} jobs</small></button>' for n,f,cnt in ordered[1:])
     flagmap={n:f for n,f,_ in COUNTRIES}; flagmap["Remote"]="🏠"
     countmap={n:cnt for (n,f),cnt in cc.items()}
-    portal_order=sorted(PORTALS.items(),key=lambda kv:(kv[0]!="Malta",-countmap.get(kv[0],0),kv[0]))
+    portal_order=sorted(PORTALS.items(),key=lambda kv:kv[0])
     def portal_btn(t,u,tag):
         initial=esc(t[0].upper())
         return f'<a class="portal-btn" href="{u}" target="_blank" rel="noopener"><span class="portal-logo">{initial}</span><span class="portal-name">{esc(t)}</span><small>{esc(tag)}</small><span class="portal-arrow">↗</span></a>'
@@ -565,7 +562,7 @@ def render(jobs,now,report):
         f'<div class="portal-card"><div class="portal-head"><span class="bigflag">{flagmap.get(name,"🌍")}</span><div><b>{esc(name)}</b><small>{countmap.get(name,0):,} jobs on Plutopress · {len(links)} portals</small></div></div><div class="portal-btns">'
         +"".join(portal_btn(t,u,tag) for t,u,tag in links)+"</div></div>"
         for name,links in portal_order)
-    top_portals=[("🇲🇹 Malta","Alfred Jobs","https://alfred.com.mt"),("🇩🇪 Germany","StepStone","https://www.stepstone.de"),("🇬🇧 UK","Reed","https://www.reed.co.uk"),("🇫🇷 France","France Travail","https://www.francetravail.fr"),("🇮🇹 Italy","Indeed IT","https://it.indeed.com"),("🇪🇸 Spain","InfoJobs","https://www.infojobs.net"),("🇳🇱 Netherlands","Nationale Vacaturebank","https://www.nationalevacaturebank.nl"),("🇦🇪 UAE","Bayt","https://www.bayt.com/en/uae/jobs/"),("🇨🇦 Canada","Job Bank","https://www.jobbank.gc.ca"),("🇦🇺 Australia","SEEK","https://www.seek.com.au"),("🇺🇸 USA","Indeed","https://www.indeed.com"),("🏠 Remote","Remote OK","https://remoteok.com")]
+    top_portals=[("🇦🇺 Australia","SEEK","https://www.seek.com.au"),("🇨🇦 Canada","Job Bank","https://www.jobbank.gc.ca"),("🇫🇷 France","France Travail","https://www.francetravail.fr"),("🇩🇪 Germany","StepStone","https://www.stepstone.de"),("🇮🇹 Italy","Indeed IT","https://it.indeed.com"),("🇲🇹 Malta","Alfred Jobs","https://alfred.com.mt"),("🇳🇱 Netherlands","Nationale Vacaturebank","https://www.nationalevacaturebank.nl"),("🏠 Remote","Remote OK","https://remoteok.com"),("🇪🇸 Spain","InfoJobs","https://www.infojobs.net"),("🇦🇪 UAE","Bayt","https://www.bayt.com/en/uae/jobs/"),("🇬🇧 UK","Reed","https://www.reed.co.uk"),("🇺🇸 USA","Indeed","https://www.indeed.com")]
     top_portal_strip="".join(f'<a class="top-portal" href="{u}" target="_blank" rel="noopener"><span>{c}</span><b>{esc(t)} ↗</b></a>' for c,t,u in top_portals)
     footer_portals="".join(f'<div class="footer-portal"><b>{flagmap.get(name,"🌍")} {esc(name)}</b>'+"".join(f'<a href="{u}" target="_blank" rel="noopener">{esc(t)}</a>' for t,u,tag in links[:5])+"</div>" for name,links in portal_order[:12])
     country_opts='<option value="all">🌍 All countries</option>'+"".join(f'<option value="{esc(n.lower())}">{f} {esc(n)} ({cnt:,})</option>' for n,f,cnt in ordered[1:])
@@ -596,10 +593,10 @@ def render(jobs,now,report):
     popular=["Nurse","Driver","Chef","Software Developer","Cleaner","Warehouse","Teacher","Remote","Hotel","Electrician"]
     pop="".join(f'<button class="pop" data-q="{p.lower()}">{p}</button>' for p in popular)
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plutopress Jobs — Jobs in Malta, Europe, UK, USA &amp; More</title>
-<meta name="description" content="Plutopress Jobs collects fresh jobs of all kinds from trusted job websites in Malta, Europe, UK, USA, Canada, Australia and UAE. Search by job, country or category, apply on the original site.">
+<title>Plutopress Jobs — Jobs in All Countries</title>
+<meta name="description" content="Plutopress Jobs collects fresh jobs of all kinds from trusted job websites across Europe, UK, USA, Canada, Australia, UAE and more. Search by job, country or category, apply on the original site.">
 <meta name="google-site-verification" content="azxVlAcE1YLsauAmTrZ9kQ83brLTqV8YNse1S4FwAG8" />
-<link rel="canonical" href="https://plutopress.news/"><meta property="og:title" content="Plutopress Jobs — Find your next job"><meta property="og:description" content="Fresh jobs in Malta, Europe, UK, USA, Canada, Australia & UAE. Apply on the original website."><meta property="og:type" content="website"><meta property="og:url" content="https://plutopress.news/"><meta property="og:image" content="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&h=630&q=85&auto=format&fit=crop"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&h=630&q=85&auto=format&fit=crop">
+<link rel="canonical" href="https://plutopress.news/"><meta property="og:title" content="Plutopress Jobs — Jobs in All Countries"><meta property="og:description" content="Fresh jobs across Europe, UK, USA, Canada, Australia, UAE and more. Apply on the original website."><meta property="og:type" content="website"><meta property="og:url" content="https://plutopress.news/"><meta property="og:image" content="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&h=630&q=85&auto=format&fit=crop"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&h=630&q=85&auto=format&fit=crop">
 <!-- Bing placeholder: after the Bing Webmaster Tools account is created, add the msvalidate.01 meta tag with the code Bing gives, here in the head -->
 <!-- checklist-2026-12-15 -->
 <!-- analytics placeholder: add GoatCounter script here after account is created; no visitor name/password/photo -->
@@ -785,44 +782,123 @@ footer p{{max-width:920px;margin:10px auto}}
  .footer-trust{{grid-template-columns:1fr}}
  .bar{{padding:9px 12px}}.logo-main small{{display:none}}
 }}
+
+/* 2026-12-28 redesign: bigger space, no headlines, all countries equal, smooth professional */
+.sr-only{{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+body{{background:#fff;color:#111}}
+header{{border-bottom:1px solid #f0f0f0;box-shadow:none}}
+.bar{{max-width:1120px;padding:16px 24px}}
+.logo-main{{font-family:Inter,system-ui,sans-serif;font-size:1.05rem;font-weight:900;letter-spacing:.01em}}
+.globe{{width:32px;height:32px;font-size:16px;background:#c40000;box-shadow:none}}
+.topnav a,.topnav button{{font-weight:700;color:#333;border-radius:999px;padding:9px 13px;transition:background .3s ease,color .3s ease}}
+.post-btn{{box-shadow:none}}
+.hero{{background:#fff;max-width:1120px;padding:104px 24px 72px;text-align:center;animation:rise .7s cubic-bezier(.22,1,.36,1) both}}
+.hero-search{{max-width:880px;margin:0 auto;padding:10px;gap:10px;border:1px solid #eee;border-radius:26px;box-shadow:0 24px 60px rgba(0,0,0,.08)}}
+.hero-search input,.hero-search select{{background:#fafafa;border-radius:18px;padding:19px 18px;font-size:1.02rem;transition:background .3s ease,box-shadow .3s ease}}
+.hero-search input:focus,.hero-search select:focus{{outline:none;background:#fff;box-shadow:inset 0 0 0 2px #111}}
+.hero-search button{{background:#c40000;border-radius:18px;padding:19px 34px;font-weight:800;transition:transform .25s ease,background .25s ease}}
+.hero-search button:hover{{background:#a80000;transform:translateY(-1px)}}
+.hero-search button:active{{transform:scale(.98)}}
+.popular{{margin-top:26px;color:#999;font-size:.92rem}}
+.pop{{border:1px solid #eee;color:#444;padding:8px 15px;transition:all .3s ease}}
+.pop:hover{{background:#111;border-color:#111;color:#fff}}
+.quiet-line{{margin:34px auto 0;color:#999;font-weight:600;font-size:.95rem}}
+section.block,.portal-strip-wrap{{max-width:1120px;padding:64px 24px 8px}}
+.sec-head{{border-bottom:1px solid #f0f0f0;padding-bottom:16px;margin-bottom:28px}}
+.sec-head:after{{display:none}}
+.sec-head h2,.portal-strip-head h2{{font-family:Inter,system-ui,sans-serif;font-size:.82rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:#111}}
+.sec-head span{{color:#999;font-size:.9rem;font-weight:600}}
+.cat-grid{{gap:16px}}.country-grid{{gap:16px}}
+.cat-card,.country-card{{background:#fff;border:1px solid #f2f2f2;border-radius:22px;padding:30px 14px;box-shadow:0 6px 24px rgba(0,0,0,.03);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}}
+.cat-card:hover,.country-card:hover{{transform:translateY(-3px);border-color:#eee;box-shadow:0 18px 40px rgba(0,0,0,.07)}}
+.cat-icon{{font-size:1.7rem}}.bigflag{{font-size:2rem}}
+.flags{{background:#fff;border-top:1px solid #f0f0f0;border-bottom:1px solid #f0f0f0;margin-top:64px}}
+.flags-in{{max-width:1120px;padding:16px 24px;gap:10px;scroll-behavior:smooth;scrollbar-width:none}}
+.flags-in::-webkit-scrollbar{{display:none}}
+.flag-btn{{border:1px solid #eee;background:#fff;padding:10px 16px;font-weight:700;box-shadow:none;transition:all .3s ease}}
+.flag-btn:hover{{border-color:#111}}
+.flag-btn.active{{background:#111;border-color:#111}}
+nav.cats{{border-bottom:1px solid #f0f0f0}}
+.nav-in{{max-width:1120px;padding:14px 24px;scroll-behavior:smooth}}
+.nav-btn{{border:1px solid #eee;font-weight:700;padding:9px 15px;box-shadow:none;transition:all .3s ease}}
+.nav-btn.active{{background:#c40000;border-color:#c40000}}
+.filters{{max-width:1120px;padding:22px 24px 0}}
+.filters select,.filters input{{border:1px solid #eee;font-weight:600}}
+main{{max-width:1120px;padding:28px 24px 72px}}
+.grid{{gap:22px}}
+.card{{background:#fff;border:1px solid #f2f2f2;border-radius:22px;padding:26px;gap:9px;box-shadow:0 6px 24px rgba(0,0,0,.03);transition:opacity .5s ease,transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}}
+.card:hover{{transform:translateY(-3px);border-color:#eee;box-shadow:0 20px 44px rgba(0,0,0,.08)}}
+.card:active{{transform:scale(.995)}}
+.logo{{background:#fafafa;border-radius:16px}}
+.badge{{background:#f5f5f5;color:#555}}
+.save{{border:1px solid #eee;color:#c40000;transition:all .25s ease}}
+.company{{color:#111;font-weight:700}}
+.meta{{color:#888}}
+.salary{{background:none;border:0;padding:0;color:#c40000;font-size:1.05rem;font-weight:900}}
+.summary{{color:#666}}
+.card-foot{{border-top:1px solid #f5f5f5;padding-top:18px}}
+.details{{border:1px solid #eee;font-weight:700;transition:all .25s ease}}
+.card-foot a{{background:#c40000;box-shadow:none;font-weight:800;transition:background .25s ease,transform .25s ease}}
+.card-foot a:hover{{background:#a80000}}
+.feat-row{{gap:18px;padding-bottom:20px;scroll-behavior:smooth}}
+.portal-strip{{gap:16px;padding-bottom:20px;scroll-behavior:smooth}}
+.top-portal{{background:#fff;color:#111;border:1px solid #f2f2f2;box-shadow:0 6px 24px rgba(0,0,0,.03);border-radius:22px;padding:24px;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}}
+.top-portal:hover{{transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,0,0,.07)}}
+.top-portal span{{color:#999}}
+.portal-grid{{gap:18px}}
+.portal-card{{background:#fff;border:1px solid #f2f2f2;border-radius:22px;padding:26px;box-shadow:0 6px 24px rgba(0,0,0,.03);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}}
+.portal-card:hover{{transform:translateY(-3px);border-color:#eee;box-shadow:0 18px 40px rgba(0,0,0,.07)}}
+.portal-btn{{border:1px solid #f2f2f2;border-radius:16px;transition:all .25s ease}}
+.portal-btn:hover{{background:#111;border-color:#111}}
+.portal-logo{{background:#fafafa;color:#c40000}}
+.cta{{max-width:1120px;margin:24px auto 64px;padding:0 24px}}
+.cta-in,.alert-cta{{background:#111;border-radius:28px;padding:52px 32px;box-shadow:none}}
+.cta h2,.alert-cta h2{{font-family:Inter,system-ui,sans-serif;font-size:1.5rem;letter-spacing:-.01em}}
+.alert-cta a{{background:#c40000}}
+footer{{background:#111;padding:64px 24px 44px}}
+footer a{{color:#ccc}}
+#more{{background:#111;padding:16px 34px;transition:transform .25s ease,background .25s ease}}
+#more:hover{{background:#c40000;transform:translateY(-1px)}}
+.modal h2{{font-family:Inter,system-ui,sans-serif;letter-spacing:-.01em}}
+@media(max-width:760px){{
+.bar{{padding:12px 16px}}.logo-main{{font-size:.98rem}}.globe{{width:30px;height:30px}}
+.hero{{padding:56px 16px 44px}}
+.hero-search{{grid-template-columns:1fr;padding:12px;border-radius:24px}}
+.hero-search input,.hero-search select,.hero-search button{{padding:17px}}
+.quiet-line{{line-height:1.7}}
+section.block,.portal-strip-wrap{{padding:44px 16px 4px}}
+.cat-card,.country-card{{padding:24px 10px}}
+.flags-in,.nav-in{{padding:14px 16px}}
+main{{padding:20px 16px 56px}}
+.card{{padding:22px}}
+.cta{{padding:0 16px}}.cta-in,.alert-cta{{padding:40px 22px}}
+}}
 </style></head><body>
 <a class="skip" href="#jobs">Skip to jobs</a>
-<header><div class="bar"><a class="logo-main" href="#"><span class="globe">◎</span><span>PLUTO<b>PRESS</b><small>JOBS · DEVELOPED COUNTRIES</small></span></a>
+<header><div class="bar"><a class="logo-main" href="#"><span class="globe">◎</span><span>PLUTO<b>PRESS</b><small>JOBS · ALL COUNTRIES</small></span></a>
 <div class="topnav"><a href="#categories">Categories</a><a href="#countries">Countries</a><a href="#portals">Portals</a><a href="#jobs">Jobs</a><button id="savedBtn">♡ Saved <span id="savedCount"></span></button><a href="/alerts/">🔔 Alerts</a><a class="post-btn" href="/employers/">Post a Job</a></div></div></header>
-<section class="hero"><div class="eyebrow">● Updated twice daily · Malta first</div><h1>Find your next <em>job</em>.</h1><p>All kinds of jobs in Malta, Europe, UK, USA, Canada, Australia &amp; UAE — collected from trusted job websites. Apply safely on the original website.</p>
+<section class="hero"><h1 class="sr-only">Jobs in all countries</h1>
 <form class="hero-search" id="heroSearch">
 <input id="q" placeholder="🔎 Job title or company…" aria-label="Job title or company">
 <select id="countrySel" aria-label="Country">{country_opts}</select>
 <select id="catSel" aria-label="Category">{cat_opts}</select>
 <button type="submit">Search Jobs</button></form>
 <div class="popular">Popular: {pop}</div>
-<div class="stats">
-<div class="stat"><b>{len(jobs):,}</b><span>Total jobs</span></div>
-<div class="stat"><b>{len(cc)}</b><span>Countries</span></div>
-<div class="stat"><b>{companies:,}</b><span>Companies</span></div>
-<div class="stat"><b>{len(CATEGORIES)}</b><span>Categories</span></div>
-</div>
-<div class="trust-strip">
-<div class="trust-item"><span>🕖</span>Fresh at 07:00 &amp; 19:00</div>
-<div class="trust-item"><span>↗</span>Apply on original site</div>
-<div class="trust-item"><span>🛡️</span>Never pay to apply</div>
-<div class="trust-item"><span>🌍</span>Developed countries only</div>
-</div></section>
-<div class="ticker"><div>{ticker} &nbsp;•&nbsp; {ticker}</div></div>
-<section class="portal-strip-wrap" id="top-portals"><div class="portal-strip-head"><h2>🔗 Top Job Portals by Country</h2><a href="#portals">All portals ↓</a></div><div class="portal-strip">{top_portal_strip}</div></section>
-<section class="block" id="featured"><div class="sec-head"><h2>⭐ Featured 100K+ Jobs</h2><span>{len(feat_pool):,} jobs · 100,000+ salary · worldwide</span></div>
+<p class="quiet-line">{len(jobs):,} jobs &nbsp;·&nbsp; {len(cc)} countries &nbsp;·&nbsp; {companies:,} companies &nbsp;·&nbsp; updated twice daily</p></section>
+<section class="portal-strip-wrap" id="top-portals"><div class="portal-strip-head"><h2>Top job portals</h2><a href="#portals">All portals ↓</a></div><div class="portal-strip">{top_portal_strip}</div></section>
+<section class="block" id="featured"><div class="sec-head"><h2>Featured 100K+ jobs</h2><span>{len(feat_pool):,} jobs · 100,000+ salary · worldwide</span></div>
 <div class="feat-row">{feat_cards}</div></section>
-<section class="block" id="categories"><div class="sec-head"><h2>Browse by Category</h2><span>All kinds of jobs</span></div>
+<section class="block" id="categories"><div class="sec-head"><h2>Categories</h2><span>All kinds of jobs</span></div>
 <div class="cat-grid">{cat_cards}</div></section>
-<section class="block" id="countries"><div class="sec-head"><h2>Browse by Country</h2><span>Tap a flag</span></div>
+<section class="block" id="countries"><div class="sec-head"><h2>Countries</h2><span>Tap a flag</span></div>
 <div class="country-grid">{country_cards}</div></section>
-<section class="block" id="portals"><div class="sec-head"><h2>🔗 Job Portals by Country</h2><span>Official + major + hospitality / healthcare / IT</span></div>
+<section class="block" id="portals"><div class="sec-head"><h2>Job portals by country</h2><span>Official + major + hospitality / healthcare / IT</span></div>
 <div class="portal-grid">{portal_cards}</div></section>
-<section class="block" id="companies"><div class="sec-head"><h2>🏢 Top Companies Hiring</h2><span>{salary_count:,} jobs show salary · {visa_count:,} mention visa/relocation</span></div>
+<section class="block" id="companies"><div class="sec-head"><h2>Companies hiring</h2><span>{salary_count:,} jobs show salary · {visa_count:,} mention visa/relocation</span></div>
 <div class="cat-grid">{company_cards}</div>
 <p style="margin-top:16px"><button class="pop" id="salaryBtn">💰 Jobs with salary ({salary_count:,})</button><button class="pop" id="visaBtn">🛂 Visa / relocation jobs ({visa_count:,})</button></p></section>
-<section class="block"><div class="sec-head"><h2>Jobs by Country Pages</h2><span>For Google &amp; sharing</span></div><p>{seo_links}</p></section>
-<section class="cta"><div class="alert-cta"><h2 style="font-family:Georgia,serif">🔔 Never miss your job</h2><p>Free job alerts by email — chef, nurse, driver, hotel and more, in your country.</p><a href="/alerts/">Get Free Job Alerts</a><a href="/employers/" style="background:#fff;color:#17202a">Employer? Post a Job</a></div></section>
+<section class="block"><div class="sec-head"><h2>Jobs by country</h2><span>For Google &amp; sharing</span></div><p>{seo_links}</p></section>
+<section class="cta"><div class="alert-cta"><h2>Job alerts</h2><p>Free job alerts by email — chef, nurse, driver, hotel and more, in your country.</p><a href="/alerts/">Get Free Job Alerts</a><a href="/employers/" style="background:#fff;color:#17202a">Employer? Post a Job</a></div></section>
 <div class="flags"><div class="flags-in">{flags}</div></div>
 <nav class="cats"><div class="nav-in">{nav}</div></nav>
 <div class="filter-bar"><button id="filterToggle" aria-expanded="false" aria-controls="filtersPanel">⚙️ Filters <span id="filterCount"></span></button><span id="activeFilterText">Tap to filter jobs</span></div>
@@ -838,11 +914,11 @@ footer p{{max-width:920px;margin:10px auto}}
 <select id="salaryMin" aria-label="Minimum salary amount"><option value="0">Salary amount: any</option><option value="1500">1,500+</option><option value="2500">2,500+</option><option value="4000">4,000+</option><option value="60000">60,000+ / year</option></select>
 <button id="filterDone" type="button">✓ Show jobs</button>
 </div>
-<main id="jobs"><div class="sec-head"><h2 id="title">Latest Jobs</h2><span id="count"></span></div>
+<main id="jobs"><div class="sec-head"><h2 id="title">Latest jobs</h2><span id="count"></span></div>
 <div class="portal-links" id="portalLinks"></div><div class="grid" id="grid">{cards}</div>
 <p id="none" hidden style="text-align:center;color:#6e6e6e;padding:30px">No jobs found. Try another job, country or category.</p>
 <button id="more">Show more jobs</button></main>
-<section class="cta"><div class="cta-in"><h2>Are you an employer?</h2><p>Post your job on Plutopress and reach job seekers in Malta, Europe and beyond.</p>
+<section class="cta"><div class="cta-in"><h2>For employers</h2><p>Post your job on Plutopress and reach job seekers in every country we cover.</p>
 <a href="/employers/">📩 Post a Job</a></div></section>
 <footer id="about"><p><b>PLUTOPRESS JOBS</b></p>
 <p><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/report/">Report a job</a><a href="/alerts/">Job Alerts</a><a href="/jobs/">Countries</a></p>
@@ -1027,9 +1103,9 @@ function ensureCountry(c){{if(!MANIFEST)return;const e=MANIFEST.countries.find(x
 async function boot(){{
  try{{
   const r=await fetch('data/index.json');MANIFEST=await r.json();
-  const first=MANIFEST.countries.find(x=>x.name.toLowerCase()===country)||MANIFEST.countries.find(x=>x.name==='Malta')||MANIFEST.countries[0];
+  const first=MANIFEST.countries.find(x=>x.name.toLowerCase()===country)||MANIFEST.countries[0];
   if(first)await loadCountry(first.file);
-  // background-load the rest, biggest last so Malta/selected shows fast
+  // background-load the rest after the selected/largest country
   for(const e of MANIFEST.countries){{if(!loadedCountries.has(e.file))await loadCountry(e.file);}}
  }}catch(e){{
   try{{const r=await fetch('jobs.json');const d=await r.json();addJobs(d.jobs);apply();}}
@@ -1054,11 +1130,11 @@ def main():
     if dist.exists(): shutil.rmtree(dist)
     dist.mkdir(parents=True)
     (dist/"index.html").write_text(page,encoding="utf-8")
-    # Split jobs per country (Malta loads first, rest in background)
+    # Split jobs per country (largest loads first, rest in background)
     (dist/"data").mkdir()
     cc=Counter(j["country"] for j in jobs)
     manifest={"updated":now.isoformat(),"total":len(jobs),"countries":[]}
-    for c in sorted(cc,key=lambda c:(c!="Malta",-cc[c])):
+    for c in sorted(cc,key=lambda c:-cc[c]):
         fname=f"data/jobs-{slugify(c)}.json"
         payload={"updated":now.isoformat(),"country":c,"jobs":[job_json(j) for j in jobs if j["country"]==c]}
         (dist/fname).write_text(json.dumps(payload,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
@@ -1081,8 +1157,8 @@ def main():
     sm+="\n".join(f"<url><loc>https://{DOMAIN}{u}</loc><lastmod>{lastmod}</lastmod></url>" for u in sorted(set(urls)))+"\n</urlset>\n"
     (dist/"sitemap.xml").write_text(sm,encoding="utf-8")
     (dist/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: https://{DOMAIN}/sitemap.xml\n",encoding="utf-8")
-    (dist/"404.html").write_text(page_shell("Page not found | Plutopress Jobs","This page moved. Search fresh jobs in Malta, Europe, UK, USA and more on Plutopress.","/404.html","<h1>Page not found</h1><p>This page moved or the job expired. Fresh jobs are added twice daily.</p><p><a href=\"/\">← Search all jobs</a> &nbsp; <a href=\"/jobs/\">Jobs by country</a> &nbsp; <a href=\"/alerts/\">Free job alerts</a></p>"),encoding="utf-8")
-    (dist/"llms.txt").write_text("# Plutopress Jobs\n> Fresh jobs of all kinds in Malta, Europe, UK, USA, Canada, Australia, UAE and other developed countries, collected twice daily from trusted job websites. Search by job, country or category and apply on the original website. Plutopress is an aggregator, not the employer, and never charges job seekers.\n\n## Pages\n- [Home](https://plutopress.news/): search all jobs\n- [Jobs by country](https://plutopress.news/jobs/)\n- [Job alerts](https://plutopress.news/alerts/) · [Post a job](https://plutopress.news/employers/)\n- [About](https://plutopress.news/about/) · [Privacy](https://plutopress.news/privacy/) · [Terms](https://plutopress.news/terms/) · [Report a job](https://plutopress.news/report/)\n- [Sitemap](https://plutopress.news/sitemap.xml)\n",encoding="utf-8")
+    (dist/"404.html").write_text(page_shell("Page not found | Plutopress Jobs","This page moved. Search fresh jobs in all countries on Plutopress.","/404.html","<h1>Page not found</h1><p>This page moved or the job expired. Fresh jobs are added twice daily.</p><p><a href=\"/\">← Search all jobs</a> &nbsp; <a href=\"/jobs/\">Jobs by country</a> &nbsp; <a href=\"/alerts/\">Free job alerts</a></p>"),encoding="utf-8")
+    (dist/"llms.txt").write_text("# Plutopress Jobs\n> Fresh jobs of all kinds across Europe, UK, USA, Canada, Australia, UAE and other developed countries, collected twice daily from trusted job websites. Search by job, country or category and apply on the original website. Plutopress is an aggregator, not the employer, and never charges job seekers.\n\n## Pages\n- [Home](https://plutopress.news/): search all jobs\n- [Jobs by country](https://plutopress.news/jobs/)\n- [Job alerts](https://plutopress.news/alerts/) · [Post a job](https://plutopress.news/employers/)\n- [About](https://plutopress.news/about/) · [Privacy](https://plutopress.news/privacy/) · [Terms](https://plutopress.news/terms/) · [Report a job](https://plutopress.news/report/)\n- [Sitemap](https://plutopress.news/sitemap.xml)\n",encoding="utf-8")
     (dist/"og-image.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#ffffff"/><circle cx="600" cy="190" r="80" fill="#c40000"/><text x="600" y="225" font-size="90" text-anchor="middle" fill="#fff" font-family="Georgia" font-weight="bold">P</text><text x="600" y="380" font-size="76" text-anchor="middle" fill="#17202a" font-family="Georgia" font-weight="bold">PLUTOPRESS JOBS</text><text x="600" y="455" font-size="36" text-anchor="middle" fill="#c40000" font-family="Arial">Jobs in Malta, Europe, UK, USA &amp; more</text></svg>',encoding="utf-8")
     (dist/"manifest.webmanifest").write_text(json.dumps({"name":"Plutopress Jobs","short_name":"Plutopress","start_url":"/","display":"standalone","background_color":"#ffffff","theme_color":"#c40000","icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml"}]}),encoding="utf-8")
     (dist/"icon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#c40000"/><text x="50" y="66" font-size="52" text-anchor="middle" fill="#fff" font-family="Georgia" font-weight="bold">P</text></svg>',encoding="utf-8")
